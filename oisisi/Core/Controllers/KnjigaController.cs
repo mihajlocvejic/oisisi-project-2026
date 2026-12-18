@@ -3,6 +3,7 @@ using Core.Models;
 using Core.Services;
 using Core.Utils;
 using Core.Validation;
+using Core.Observer;
 
 namespace Core.Controllers
 {
@@ -112,6 +113,10 @@ namespace Core.Controllers
         }
 
         public Knjiga? GetByISBN(string isbn) => _dao.GetByISBN(isbn);
+        public void Subscribe(IObserver observer) => _dao.KnjigaSubject.Subscribe(observer);
+
+        public void Unsubscribe(IObserver observer) => _dao.KnjigaSubject.Unsubscribe(observer);
+
         public List<Knjiga> GetAll() => _dao.GetAll();
         public List<Autor> GetAutoriKnjige(string isbn) => _service.GetAutoriKnjige(isbn);
         public List<string> GetAutoriZaKnjigu(string isbn) => _service.GetAutoriZaKnjigu(isbn);
