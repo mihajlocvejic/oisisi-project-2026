@@ -47,7 +47,8 @@ namespace WpfClient
         private void New_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
             e.CanExecute = AutoriTab?.IsSelected == true
-                || PosetiociTab?.IsSelected == true;
+                || PosetiociTab?.IsSelected == true
+                || KnjigeTab?.IsSelected == true;
         }
 
         private void New_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -59,7 +60,13 @@ namespace WpfClient
             }
 
             if (AutoriTab.IsSelected)
+            {
                 ShowAuthorDialog(null);
+                return;
+            }
+
+            if (KnjigeTab.IsSelected)
+                ShowBookDialog(null);
         }
 
         private void Delete_CanExecute(object sender, CanExecuteRoutedEventArgs e)
@@ -149,7 +156,10 @@ namespace WpfClient
                  AutoriGrid.SelectedItem is AutorDTO)
                 ||
                 (PosetiociTab?.IsSelected == true &&
-                 PosetiociGrid.SelectedItem is PosetilacDTO);
+                 PosetiociGrid.SelectedItem is PosetilacDTO)
+                ||
+                (KnjigeTab?.IsSelected == true &&
+                 KnjigeGrid.SelectedItem is KnjigaDTO);
         }
 
         private void Edit_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -172,14 +182,19 @@ namespace WpfClient
                 var author = _context.AutorController
                     .GetById(authorRow.BrojLicneKarte);
 
-                if (author == null)
-                {
-                    AutoriGrid.Update();
-                    MessageBox.Show(this, "Izabrani autor više ne postoji.");
-                    return;
-                }
+                if (author != null)
+                    ShowAuthorDialog(author);
 
-                ShowAuthorDialog(author);
+                return;
+            }
+
+            if (KnjigeTab.IsSelected &&
+                KnjigeGrid.SelectedItem is KnjigaDTO bookRow)
+            {
+                var book = _context.KnjigaController.GetByISBN(bookRow.ISBN);
+
+                if (book != null)
+                    ShowBookDialog(book);
             }
         }
 
@@ -291,6 +306,19 @@ namespace WpfClient
             DateTime now = DateTime.Now;
             DateStatus.Content = now.ToString("dd.MM.yyyy.");
             TimeStatus.Content = now.ToString("HH:mm:ss");
+        }
+
+        private void ShowBookDialog(Core.Models.Knjiga? book)
+        {
+            var dialog = new Views.Knjiga.KnjigaWindow(
+                _context.KnjigaController,
+                _context.IzdavacController,
+                book)
+            {
+                Owner = this
+            };
+
+            dialog.ShowDialog();
         }
     }
 }
