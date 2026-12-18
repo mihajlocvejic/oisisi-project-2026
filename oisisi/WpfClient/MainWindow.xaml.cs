@@ -231,6 +231,7 @@ namespace WpfClient
             var dialog = new Views.Posetilac.PosetilacDialog(
                 _context.PosetilacController,
                 _context.AdresaController,
+                _context.KnjigaController,
                 visitor)
             {
                 Owner = this
