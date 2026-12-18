@@ -1,5 +1,6 @@
 ﻿using Core;
 using System;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Windows;
@@ -344,8 +345,32 @@ namespace WpfClient
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            _context.SaveAll();
-            MessageBox.Show("Podaci su uspešno sačuvani.");
+            if (TrySaveAll())
+                MessageBox.Show(this, "Podaci su uspešno sačuvani.");
+        }
+
+        protected override void OnClosing(CancelEventArgs e)
+        {
+            base.OnClosing(e);
+
+            if (!e.Cancel && !TrySaveAll())
+                e.Cancel = true;
+        }
+
+        private bool TrySaveAll()
+        {
+            try
+            {
+                _context.SaveAll();
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(this,
+                    "Podaci nisu u potpunosti sacuvani. Proverite pristup CSV datotekama i pokusajte ponovo.",
+                    "Greska pri cuvanju", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
+            }
         }
 
         private void UpdateDateTime()
