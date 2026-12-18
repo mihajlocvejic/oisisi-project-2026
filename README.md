@@ -20,7 +20,7 @@ Book Fair Management System developed as part of the OISISI course at the Facult
 
 - **Core** — Domain models, controllers, DAO classes, services, validation and CSV persistence.
 - **ConsoleClient** — Console-based user interface.
-- **WpfClient** — WPF graphical user interface under development.
+- **WpfClient** - WPF graphical user interface for managing visitors, authors and books.
 
 ## First Checkpoint
 
@@ -30,6 +30,27 @@ Book Fair Management System developed as part of the OISISI course at the Facult
 - Referential integrity and cascading deletion
 - Shared backend initialization
 - Successfully passed 34 automated backend tests
+
+## Second Checkpoint (Sections 8.5-8.12)
+
+### Student 1 - Mihajlo Cvejic
+- 8.6 - Menu bar (entity navigation, publisher window, Save, Close and About)
+- 8.8 - Status bar
+- 8.9 - Visitor table
+- 8.10 - Visitor and book creation
+- 8.11 - Visitor editing, including the Information, Purchased Books and Wishlist tabs, and book editing
+- 8.12 - Visitor deletion
+- Saving application data on close
+
+### Student 2 - Luka Gligoric
+- 8.5 - Main window and entity tabs
+- 8.7 - Toolbar and search controls
+- 8.9 - Author and book tables
+- 8.10 - Author creation
+- 8.11 - Author editing
+- 8.12 - Author and book deletion
+
+Both students share the Core backend. The second checkpoint includes input validation, table refresh and referential integrity for the associated operations. Keyboard accelerators are outside the scope of this checkpoint.
 
 ## Technologies
 
@@ -44,5 +65,7 @@ Book Fair Management System developed as part of the OISISI course at the Facult
 
 1. Clone the repository.
 2. Open the solution in Visual Studio.
-3. Set ConsoleClient as the startup project.
+3. Set WpfClient as the startup project for the graphical application, or ConsoleClient for the console interface.
 4. Build and run the application.
+
+Publisher records must exist before creating books. They can be added through ConsoleClient if the CSV files are empty. Both clients use the CSV files in `oisisi/Core/Data`.
