@@ -4,6 +4,7 @@
         xmlns:controls="clr-namespace:WpfClient.Controls"
         xmlns:authors="clr-namespace:WpfClient.Views.Autor"
         xmlns:books="clr-namespace:WpfClient.Views.Knjiga"
+        xmlns:visitors="clr-namespace:WpfClient.Views.Posetilac"
         Title="Sajam knjiga"
         WindowStartupLocation="CenterScreen">
 
@@ -15,7 +16,11 @@
         <CommandBinding Command="ApplicationCommands.New" CanExecute="New_CanExecute"
                         Executed="New_Executed"/>
         <CommandBinding Command="ApplicationCommands.Find"
-                        Executed="Search_Executed"/>
+                    Executed="Search_Executed"/>
+        <CommandBinding Command="ApplicationCommands.New"
+                    Executed="AddVisitor_Executed"/>
+        <CommandBinding Command="ApplicationCommands.Properties"
+                    Executed="EditVisitor_Executed"/>
     </Window.CommandBindings>
 
     <Window.Resources>
@@ -85,9 +90,7 @@
                     Margin="8"
                     SelectedIndex="0">
             <TabItem x:Name="PosetiociTab" Header="Posetioci">
-                <DataGrid x:Name="PosetiociGrid"
-                          IsReadOnly="True"
-                          SelectionMode="Single"/>
+                <visitors:PosetilacGrid x:Name="PosetiociGrid"/>
             </TabItem>
 
             <TabItem x:Name="AutoriTab" Header="Autori">
