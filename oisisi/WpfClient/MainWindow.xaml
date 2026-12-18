@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:WpfClient.Controls"
         xmlns:authors="clr-namespace:WpfClient.Views.Autor"
+        xmlns:books="clr-namespace:WpfClient.Views.Knjiga"
         Title="Sajam knjiga" WindowStartupLocation="CenterScreen">
 
     <Window.CommandBindings>
@@ -112,7 +113,7 @@
                 <authors:AutorGrid x:Name="AutoriGrid"/>
             </TabItem>
             <TabItem x:Name="KnjigeTab" Header="Knjige">
-                <DataGrid x:Name="KnjigeGrid" IsReadOnly="True" SelectionMode="Single"/>
+                <books:KnjigaGrid x:Name="KnjigeGrid"/>
             </TabItem>
         </TabControl>
 

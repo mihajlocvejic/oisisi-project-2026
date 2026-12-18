@@ -26,6 +26,7 @@ namespace WpfClient
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
             _context = new ApplicationContext();
             AutoriGrid.Connect(_context.AutorController);
+            KnjigeGrid.Connect(_context.KnjigaController);
         }
 
         private void Search_Executed(object sender, ExecutedRoutedEventArgs e)
