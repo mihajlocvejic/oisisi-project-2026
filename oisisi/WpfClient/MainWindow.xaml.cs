@@ -25,6 +25,7 @@ namespace WpfClient
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
             _context = new ApplicationContext();
+            AutoriGrid.Connect(_context.AutorController);
         }
 
         private void Search_Executed(object sender, ExecutedRoutedEventArgs e)
