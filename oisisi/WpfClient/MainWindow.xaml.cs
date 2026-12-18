@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using Core;
+using System.Data;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,7 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using Core;
+using System.Windows.Threading;
 
 namespace WpfClient
 {
@@ -18,11 +20,22 @@ namespace WpfClient
     public partial class MainWindow : Window
     {
         private readonly ApplicationContext _context;
+        private readonly DispatcherTimer _timer = new();
 
         public MainWindow()
         {
             InitializeComponent();
             _context = new ApplicationContext();
+
+            PosetiociPanel.Refresh(_context.PosetilacController);
+
+            UpdateDateTime();
+
+            _timer.Interval = TimeSpan.FromSeconds(1);
+            _timer.Tick += (sender, e) => UpdateDateTime();
+            _timer.Start();
+
+            Closed += (sender, e) => _timer.Stop();
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)
@@ -47,6 +60,14 @@ namespace WpfClient
         {
             _context.SaveAll();
             MessageBox.Show("Podaci su uspešno sačuvani.");
+        }
+
+        private void UpdateDateTime()
+        {
+            DateTime now = DateTime.Now;
+
+            DateStatus.Content = now.ToString("dd.MM.yyyy.");
+            TimeStatus.Content = now.ToString("HH:mm:ss");
         }
     }
 }
