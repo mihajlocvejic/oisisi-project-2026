@@ -1,78 +1,88 @@
-﻿<Window x:Class="WpfClient.Views.Posetilac.PosetilacDialog"
+<Window x:Class="WpfClient.Views.Posetilac.PosetilacDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Posetilac"
-        Height="520"
-        Width="440"
-        WindowStartupLocation="CenterOwner"
-        ResizeMode="NoResize">
-    <Grid Margin="18">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="145"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-
-        <TextBlock Grid.Row="0" Text="Broj članske karte" Margin="0,6"/>
-        <TextBox x:Name="BrojClanskeKarteTextBox" Grid.Row="0" Grid.Column="1" Margin="0,4"/>
-
-        <TextBlock Grid.Row="1" Text="Ime" Margin="0,6"/>
-        <TextBox x:Name="ImeTextBox" Grid.Row="1" Grid.Column="1" Margin="0,4"/>
-
-        <TextBlock Grid.Row="2" Text="Prezime" Margin="0,6"/>
-        <TextBox x:Name="PrezimeTextBox" Grid.Row="2" Grid.Column="1" Margin="0,4"/>
-
-        <TextBlock Grid.Row="3" Text="Datum rođenja" Margin="0,6"/>
-        <DatePicker x:Name="DatumRodjenjaPicker" Grid.Row="3" Grid.Column="1" Margin="0,4"/>
-
-        <TextBlock Grid.Row="4" Text="Telefon" Margin="0,6"/>
-        <TextBox x:Name="TelefonTextBox" Grid.Row="4" Grid.Column="1" Margin="0,4"/>
-
-        <TextBlock Grid.Row="5" Text="E-mail" Margin="0,6"/>
-        <TextBox x:Name="EmailTextBox" Grid.Row="5" Grid.Column="1" Margin="0,4"/>
-
-        <TextBlock Grid.Row="6" Text="Godina članstva" Margin="0,6"/>
-        <TextBox x:Name="GodinaClanstvaTextBox" Grid.Row="6" Grid.Column="1" Margin="0,4"/>
-
-        <TextBlock Grid.Row="7" Text="Status" Margin="0,6"/>
-        <ComboBox x:Name="StatusComboBox" Grid.Row="7" Grid.Column="1" Margin="0,4"/>
-
-        <TextBlock Grid.Row="8" Text="Adresa" Margin="0,6"/>
-        <ComboBox x:Name="AdresaComboBox" Grid.Row="8" Grid.Column="1" Margin="0,4">
-            <ComboBox.ItemTemplate>
-                <DataTemplate>
-                    <TextBlock>
-                <Run Text="{Binding Ulica}"/>
-                <Run Text=" "/>
-                <Run Text="{Binding Broj}"/>
-                <Run Text=", "/>
-                <Run Text="{Binding Grad}"/>
-                <Run Text=", "/>
-                <Run Text="{Binding Drzava}"/>
-                    </TextBlock>
-                </DataTemplate>
-            </ComboBox.ItemTemplate>
-        </ComboBox>
-
-        <StackPanel Grid.Row="9" Grid.ColumnSpan="2"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Right"
-                    Margin="0,18,0,0">
-            <Button Content="Sačuvaj" Width="95" Margin="0,0,8,0"
-                    Click="Save_Click"/>
-            <Button Content="Otkaži" Width="95" IsCancel="True"/>
+        Title="Dodavanje posetioca" WindowStartupLocation="CenterOwner"
+        Width="590" Height="680" MinWidth="450" MinHeight="420"
+        Background="White" Foreground="#20344A" FontSize="14"
+        FocusManager.FocusedElement="{Binding ElementName=BrojClanskeKarteTextBox}">
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel Margin="22,16">
+        <StackPanel DockPanel.Dock="Bottom">
+            <TextBlock x:Name="Feedback" Foreground="#943A20" TextWrapping="Wrap" Margin="0,8" MinHeight="22"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Odustani" Padding="18,6" Margin="0,0,10,0" IsCancel="True"/>
+                <Button x:Name="Confirm" Content="Potvrdi" Padding="22,6"
+                        Background="#155991" Foreground="White" IsEnabled="False"
+                        IsDefault="True" Click="Save_Click"/>
+            </StackPanel>
         </StackPanel>
-    </Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock x:Name="Heading" Text="Novi posetilac" FontSize="23" FontWeight="SemiBold"/>
+                <TextBlock Text="Sva polja su obavezna." Foreground="#526578" Margin="0,3,0,14"/>
+                <UniformGrid Columns="2">
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="Broj članske karte" Margin="0,0,0,4"/>
+                        <TextBox x:Name="BrojClanskeKarteTextBox" AutomationProperties.Name="Broj članske karte"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="Godina članstva" Margin="0,0,0,4"/>
+                        <TextBox x:Name="GodinaClanstvaTextBox" AutomationProperties.Name="Godina članstva"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="Ime" Margin="0,0,0,4"/>
+                        <TextBox x:Name="ImeTextBox" AutomationProperties.Name="Ime"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="Prezime" Margin="0,0,0,4"/>
+                        <TextBox x:Name="PrezimeTextBox" AutomationProperties.Name="Prezime"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="Datum rođenja" Margin="0,0,0,4"/>
+                        <DatePicker x:Name="DatumRodjenjaPicker" Height="30" Language="sr-Latn-RS"
+                                    SelectedDateFormat="Short" AutomationProperties.Name="Datum rođenja"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="Status" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="StatusComboBox" Height="30" AutomationProperties.Name="Status"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="Telefon" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TelefonTextBox" AutomationProperties.Name="Telefon"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="E-mail" Margin="0,0,0,4"/>
+                        <TextBox x:Name="EmailTextBox" AutomationProperties.Name="E-mail"/>
+                    </StackPanel>
+                </UniformGrid>
+                <TextBlock Text="Adresa" FontSize="17" FontWeight="SemiBold" Margin="0,6"/>
+                <ComboBox x:Name="AdresaComboBox" Height="30" Margin="0,0,14,10"
+                          AutomationProperties.Name="Izbor adrese"/>
+                <UniformGrid x:Name="AddressFields" Columns="2">
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="Ulica" Margin="0,0,0,4"/>
+                        <TextBox x:Name="UlicaTextBox" AutomationProperties.Name="Ulica"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="Broj" Margin="0,0,0,4"/>
+                        <TextBox x:Name="BrojTextBox" AutomationProperties.Name="Broj"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="Grad" Margin="0,0,0,4"/>
+                        <TextBox x:Name="GradTextBox" AutomationProperties.Name="Grad"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,14,10">
+                        <TextBlock Text="Država" Margin="0,0,0,4"/>
+                        <TextBox x:Name="DrzavaTextBox" AutomationProperties.Name="Država"/>
+                    </StackPanel>
+                </UniformGrid>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
 </Window>

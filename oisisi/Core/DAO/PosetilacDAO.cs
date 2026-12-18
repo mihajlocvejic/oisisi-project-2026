@@ -41,8 +41,9 @@ namespace Core.DAO
                 return false;
 
             posetilac.Adresa = adresa;
+            var updated = new List<Posetilac>(_posetioci) { posetilac };
+            _serializer.ToCSV(_fileName, updated);
             _posetioci.Add(posetilac);
-            Save();
 
             PosetilacSubject.NotifyObservers();
             return true;
@@ -61,16 +62,27 @@ namespace Core.DAO
             if (adresa == null)
                 return false;
 
-            postojeci.Ime = posetilac.Ime;
-            postojeci.Prezime = posetilac.Prezime;
-            postojeci.DatumRodjenja = posetilac.DatumRodjenja;
-            postojeci.Adresa = adresa;
-            postojeci.KontaktTelefon = posetilac.KontaktTelefon;
-            postojeci.Email = posetilac.Email;
-            postojeci.GodinaClanstva = posetilac.GodinaClanstva;
-            postojeci.Status = posetilac.Status;
+            var prethodniPodaci = (postojeci.Ime, postojeci.Prezime,
+                postojeci.DatumRodjenja, postojeci.Adresa, postojeci.KontaktTelefon,
+                postojeci.Email, postojeci.GodinaClanstva, postojeci.Status);
+            (postojeci.Ime, postojeci.Prezime, postojeci.DatumRodjenja,
+                postojeci.Adresa, postojeci.KontaktTelefon, postojeci.Email,
+                postojeci.GodinaClanstva, postojeci.Status) =
+                (posetilac.Ime, posetilac.Prezime, posetilac.DatumRodjenja,
+                adresa, posetilac.KontaktTelefon, posetilac.Email,
+                posetilac.GodinaClanstva, posetilac.Status);
 
-            Save();
+            try
+            {
+                Save();
+            }
+            catch
+            {
+                (postojeci.Ime, postojeci.Prezime, postojeci.DatumRodjenja,
+                    postojeci.Adresa, postojeci.KontaktTelefon, postojeci.Email,
+                    postojeci.GodinaClanstva, postojeci.Status) = prethodniPodaci;
+                throw;
+            }
             PosetilacSubject.NotifyObservers();
             return true;
         }
