@@ -57,34 +57,49 @@ namespace WpfClient
 
         private void Delete_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
-            e.CanExecute = AutoriTab?.IsSelected == true && AutoriGrid.SelectedItem is DTO.AutorDTO;
+            e.CanExecute = (AutoriTab?.IsSelected == true && AutoriGrid.SelectedItem is AutorDTO)
+                || (KnjigeTab?.IsSelected == true && KnjigeGrid.SelectedItem is KnjigaDTO);
         }
 
         private void Delete_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            if (!AutoriTab.IsSelected || AutoriGrid.SelectedItem is not DTO.AutorDTO row) return;
+            if (KnjigeTab.IsSelected && KnjigeGrid.SelectedItem is KnjigaDTO book)
+            {
+                ConfirmDelete("Brisanje knjige",
+                    $"Da li želite da obrišete knjigu „{book.Naziv}“ (ISBN: {book.ISBN})?\n\n" +
+                    "Biće uklonjene i sve kupovine ove knjige, unosi na listama želja i veze sa autorima. " +
+                    "Autori ostaju u sistemu.",
+                    () => _context.KnjigaController.Remove(book.ISBN), KnjigeGrid.Update);
+            }
+            else if (AutoriTab.IsSelected && AutoriGrid.SelectedItem is AutorDTO row)
+            {
+                ConfirmDelete("Brisanje autora",
+                    $"Da li želite da obrišete autora {row.Ime} {row.Prezime} " +
+                    $"(broj lične karte: {row.BrojLicneKarte})?\n\n" +
+                    "Veze sa knjigama i izdavačima biće uklonjene. Knjige ostaju u sistemu.",
+                    () => _context.AutorController.Remove(row.BrojLicneKarte), AutoriGrid.Update);
+            }
+        }
 
-            const string title = "Brisanje autora";
-            string question = $"Da li želite da obrišete autora {row.Ime} {row.Prezime} " +
-                $"(broj lične karte: {row.BrojLicneKarte})?\n\n" +
-                "Veze sa knjigama i izdavačima biće uklonjene. Knjige ostaju u sistemu.";
+        private void ConfirmDelete(string title, string question, Func<bool> remove, Action refresh)
+        {
             if (MessageBox.Show(this, question, title, MessageBoxButton.YesNo,
                 MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
                 return;
 
             try
             {
-                if (!_context.AutorController.Remove(row.BrojLicneKarte))
+                if (!remove())
                 {
-                    AutoriGrid.Update();
-                    MessageBox.Show(this, "Autor nije obrisan. Proverite izabrani red.", title,
+                    refresh();
+                    MessageBox.Show(this, "Brisanje nije završeno. Proverite izabrani red.", title,
                         MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 MessageBox.Show(this, "Nisu sačuvane sve izmene. Proverite pristup CSV datotekama " +
-                    "i stanje autora i izdavača.", title, MessageBoxButton.OK, MessageBoxImage.Error);
+                    "i stanje povezanih podataka.", title, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
