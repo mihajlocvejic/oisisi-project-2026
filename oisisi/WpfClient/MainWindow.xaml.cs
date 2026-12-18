@@ -72,6 +72,9 @@ namespace WpfClient
         private void Delete_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
             e.CanExecute =
+                (PosetiociTab?.IsSelected == true &&
+                 PosetiociGrid.SelectedItem is PosetilacDTO)
+                ||
                 (AutoriTab?.IsSelected == true &&
                  AutoriGrid.SelectedItem is AutorDTO)
                 ||
@@ -81,14 +84,27 @@ namespace WpfClient
 
         private void Delete_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            if (KnjigeTab.IsSelected && KnjigeGrid.SelectedItem is KnjigaDTO book)
+            if (PosetiociTab.IsSelected &&
+                PosetiociGrid.SelectedItem is PosetilacDTO visitor)
+            {
+                ConfirmDelete(
+                    "Brisanje posetioca",
+                    $"Da li želite da obrišete posetioca {visitor.Ime} {visitor.Prezime} " +
+                    $"(broj članske karte: {visitor.BrojClanskeKarte})?\n\n" +
+                    "Povezane kupovine biće uklonjene.",
+                    () => _context.PosetilacController.Remove(
+                        visitor.BrojClanskeKarte),
+                    PosetiociGrid.Update);
+            }
+            else if (KnjigeTab.IsSelected &&
+                     KnjigeGrid.SelectedItem is KnjigaDTO book)
             {
                 ConfirmDelete(
                     "Brisanje knjige",
                     $"Da li želite da obrišete knjigu „{book.Naziv}“ " +
                     $"(ISBN: {book.ISBN})?\n\n" +
-                    "Biće uklonjene i sve kupovine ove knjige, unosi na " +
-                    "listama želja i veze sa autorima. Autori ostaju u sistemu.",
+                    "Biće uklonjene i kupovine, unosi na listama želja i veze sa autorima. " +
+                    "Autori ostaju u sistemu.",
                     () => _context.KnjigaController.Remove(book.ISBN),
                     KnjigeGrid.Update);
             }
@@ -99,8 +115,7 @@ namespace WpfClient
                     "Brisanje autora",
                     $"Da li želite da obrišete autora {author.Ime} {author.Prezime} " +
                     $"(broj lične karte: {author.BrojLicneKarte})?\n\n" +
-                    "Veze sa knjigama i izdavačima biće uklonjene. " +
-                    "Knjige ostaju u sistemu.",
+                    "Veze sa knjigama i izdavačima biće uklonjene. Knjige ostaju u sistemu.",
                     () => _context.AutorController.Remove(author.BrojLicneKarte),
                     AutoriGrid.Update);
             }
