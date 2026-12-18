@@ -82,6 +82,13 @@ namespace WpfClient
         private void EntityTabs_SelectionChanged(
             object sender, SelectionChangedEventArgs e)
         {
+            if (e.OriginalSource != EntityTabs) return;
+
+            if (e.RemovedItems.Contains(AutoriTab))
+                AutoriGrid.UnselectAll();
+            if (e.RemovedItems.Contains(KnjigeTab))
+                KnjigeGrid.UnselectAll();
+
             UpdateActiveTabStatus();
         }
 
