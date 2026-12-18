@@ -49,7 +49,30 @@ namespace WpfClient
         private void New_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             if (!AutoriTab.IsSelected) return;
-            var dialog = new Views.Autor.AddAutorWindow(_context.AutorController, _context.AdresaController)
+            ShowAuthorDialog(null);
+        }
+
+        private void Edit_CanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = AutoriTab?.IsSelected == true && AutoriGrid.SelectedItem is DTO.AutorDTO;
+        }
+
+        private void Edit_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (!AutoriTab.IsSelected || AutoriGrid.SelectedItem is not DTO.AutorDTO row) return;
+            var author = _context.AutorController.GetById(row.BrojLicneKarte);
+            if (author == null)
+            {
+                AutoriGrid.Update();
+                MessageBox.Show(this, "Izabrani autor više ne postoji.");
+                return;
+            }
+            ShowAuthorDialog(author);
+        }
+
+        private void ShowAuthorDialog(Core.Models.Autor? author)
+        {
+            var dialog = new Views.Autor.AutorWindow(_context.AutorController, _context.AdresaController, author)
             {
                 Owner = this
             };

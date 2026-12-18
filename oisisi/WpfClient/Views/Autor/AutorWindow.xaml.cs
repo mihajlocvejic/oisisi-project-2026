@@ -9,17 +9,20 @@ using WpfClient.DTO;
 
 namespace WpfClient.Views.Autor;
 
-public partial class AddAutorWindow : Window
+public partial class AutorWindow : Window
 {
     private readonly AutorController _authors;
     private readonly AdresaController _addresses;
     private DateTime _birthDate;
 
-    public AddAutorWindow(AutorController authors, AdresaController addresses)
+    private readonly string? _editingId;
+
+    public AutorWindow(AutorController authors, AdresaController addresses, Core.Models.Autor? author = null)
     {
         InitializeComponent();
         _authors = authors;
         _addresses = addresses;
+        _editingId = author?.BrojLicneKarte;
         Birth.DisplayDateEnd = DateTime.Today;
         Birth.SelectedDateChanged += (_, _) =>
         {
@@ -31,6 +34,20 @@ public partial class AddAutorWindow : Window
         foreach (var address in addresses.GetAll())
             Addresses.Items.Add(address);
         Addresses.SelectedIndex = 0;
+        if (author != null)
+        {
+            Title = Heading.Text = "Izmena autora";
+            Card.IsReadOnly = true;
+            Card.Text = author.BrojLicneKarte;
+            FirstName.Text = author.Ime;
+            LastName.Text = author.Prezime;
+            Birth.SelectedDate = author.DatumRodjenja;
+            Phone.Text = author.Telefon;
+            Email.Text = author.Email;
+            Experience.Text = author.GodineIskustva.ToString();
+            Addresses.SelectedItem = author.Adresa;
+            ValidateForm();
+        }
     }
 
     private void InputChanged(object sender, TextChangedEventArgs e)
@@ -55,7 +72,7 @@ public partial class AddAutorWindow : Window
         var form = new AutorFormDTO(FirstName.Text.Trim(), LastName.Text.Trim(), Card.Text.Trim(),
             _birthDate, Phone.Text.Trim(), Email.Text.Trim(), Experience.Text.Trim(), address);
         string error = form.Validate();
-        if (form.BrojLicneKarte.Length > 0 && _authors.GetById(form.BrojLicneKarte) != null)
+        if (_editingId == null && form.BrojLicneKarte.Length > 0 && _authors.GetById(form.BrojLicneKarte) != null)
             error = "Autor sa tim brojem lične karte već postoji.";
 
         Feedback.Text = error;
@@ -69,7 +86,11 @@ public partial class AddAutorWindow : Window
         if (form == null) return;
         try
         {
-            if (_authors.AddWithAddress(form.ToAutor(), _addresses, out string error))
+            string error;
+            bool saved = _editingId == null
+                ? _authors.AddWithAddress(form.ToAutor(), _addresses, out error)
+                : _authors.UpdateWithAddress(_editingId, form.ToAutor(), _addresses, out error);
+            if (saved)
                 DialogResult = true;
             else
                 Feedback.Text = error;
