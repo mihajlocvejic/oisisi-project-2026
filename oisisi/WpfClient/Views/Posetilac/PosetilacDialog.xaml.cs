@@ -36,7 +36,7 @@ public partial class PosetilacDialog : Window
 
         if (postojeci != null)
         {
-            Title = Heading.Text = "Izmena posetioca";
+            Title = "Izmena posetioca";
             BrojClanskeKarteTextBox.Text = postojeci.BrojClanskeKarte;
             BrojClanskeKarteTextBox.IsReadOnly = true;
             ImeTextBox.Text = postojeci.Ime;
@@ -73,7 +73,7 @@ public partial class PosetilacDialog : Window
         // Ista forma se koristi za dodavanje i za tab Informacije pri izmeni.
         AddFormHost.Content = null;
         AddFormHost.Visibility = Visibility.Collapsed;
-        InformationForm.MaxWidth = 620;
+        InformationForm.MaxWidth = 440;
         InformationTab.Content = InformationForm;
         EditTabs.Visibility = Visibility.Visible;
         EditTabs.SelectedItem = InformationTab;

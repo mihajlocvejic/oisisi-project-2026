@@ -35,7 +35,7 @@ public partial class KnjigaWindow : Window
         }
         else
         {
-            Title = Heading.Text = "Izmena knjige";
+            Title = "Izmena knjige";
             ISBNTextBox.Text = _postojeca.ISBN;
             ISBNTextBox.IsReadOnly = true;
             NazivTextBox.Text = _postojeca.Naziv;
