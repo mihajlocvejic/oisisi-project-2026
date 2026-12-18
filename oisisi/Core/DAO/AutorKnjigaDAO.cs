@@ -90,5 +90,10 @@ namespace Core.DAO
 
             _serializer.ToCSV(_filePath, veze);
         }
+
+        public void Save()
+        {
+            Save(_veze);
+        }
     }
 }

@@ -72,5 +72,10 @@ namespace Core.DAO
             if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
             _serializer.ToCSV(_filePath, adrese);
         }
+
+        public void Save()
+        {
+            Save(_adrese);
+        }
     }
 }

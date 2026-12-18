@@ -104,7 +104,7 @@ namespace Core.DAO
                 EntityComparison.SameISBN(k.ISBN, isbn)).ToList();
         }
 
-        private void Save()
+        public void Save()
         {
             _serializer.ToCSV(_fileName, _kupovine);
         }
