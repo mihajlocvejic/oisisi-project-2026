@@ -4,11 +4,14 @@
         xmlns:controls="clr-namespace:WpfClient.Controls"
         xmlns:authors="clr-namespace:WpfClient.Views.Autor"
         xmlns:books="clr-namespace:WpfClient.Views.Knjiga"
-        Title="Sajam knjiga" WindowStartupLocation="CenterScreen">
+        Title="Sajam knjiga"
+        WindowStartupLocation="CenterScreen">
 
     <Window.CommandBindings>
-        <CommandBinding Command="ApplicationCommands.Find" Executed="Search_Executed"/>
+        <CommandBinding Command="ApplicationCommands.Find"
+                        Executed="Search_Executed"/>
     </Window.CommandBindings>
+
     <Window.Resources>
         <Style x:Key="MenuIconStyle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
@@ -32,45 +35,21 @@
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE710;"/>
                     </MenuItem.Icon>
                 </MenuItem>
-
                 <MenuItem Header="Save" Click="Save_Click">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE74E;"/>
                     </MenuItem.Icon>
                 </MenuItem>
-
                 <MenuItem Header="Open">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE8E5;"/>
                     </MenuItem.Icon>
-
-                    <MenuItem Header="Posetioci">
-                        <MenuItem.Icon>
-                            <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE716;"/>
-                        </MenuItem.Icon>
-                    </MenuItem>
-
-                    <MenuItem Header="Knjige">
-                        <MenuItem.Icon>
-                            <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE82D;"/>
-                        </MenuItem.Icon>
-                    </MenuItem>
-
-                    <MenuItem Header="Autori">
-                        <MenuItem.Icon>
-                            <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE77B;"/>
-                        </MenuItem.Icon>
-                    </MenuItem>
-
-                    <MenuItem Header="Izdavači">
-                        <MenuItem.Icon>
-                            <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE731;"/>
-                        </MenuItem.Icon>
-                    </MenuItem>
+                    <MenuItem Header="Posetioci"/>
+                    <MenuItem Header="Knjige"/>
+                    <MenuItem Header="Autori"/>
+                    <MenuItem Header="Izdavači"/>
                 </MenuItem>
-
                 <Separator/>
-
                 <MenuItem Header="Close" Click="Close_Click">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE8BB;"/>
@@ -79,44 +58,47 @@
             </MenuItem>
 
             <MenuItem Header="Edit">
-                <MenuItem Header="Edit">
-                    <MenuItem.Icon>
-                        <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE70F;"/>
-                    </MenuItem.Icon>
-                </MenuItem>
-
-                <MenuItem Header="Delete">
-                    <MenuItem.Icon>
-                        <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE74D;"/>
-                    </MenuItem.Icon>
-                </MenuItem>
+                <MenuItem Header="Edit"/>
+                <MenuItem Header="Delete"/>
             </MenuItem>
 
             <MenuItem Header="Help">
-                <MenuItem Header="About" Click="About_Click">
-                    <MenuItem.Icon>
-                        <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE946;"/>
-                    </MenuItem.Icon>
-                </MenuItem>
+                <MenuItem Header="About" Click="About_Click"/>
             </MenuItem>
         </Menu>
 
-        <ToolBarTray x:Name="MainToolBarTray" Grid.Row="1" IsLocked="True">
+        <ToolBarTray x:Name="MainToolBarTray"
+                     Grid.Row="1"
+                     IsLocked="True">
             <controls:EntityToolbar/>
         </ToolBarTray>
 
-        <TabControl x:Name="EntityTabs" Grid.Row="2" Margin="8" SelectedIndex="0">
+        <TabControl x:Name="EntityTabs"
+                    Grid.Row="2"
+                    Margin="8"
+                    SelectedIndex="0">
             <TabItem x:Name="PosetiociTab" Header="Posetioci">
-                <DataGrid x:Name="PosetiociGrid" IsReadOnly="True" SelectionMode="Single"/>
+                <DataGrid x:Name="PosetiociGrid"
+                          IsReadOnly="True"
+                          SelectionMode="Single"/>
             </TabItem>
+
             <TabItem x:Name="AutoriTab" Header="Autori">
                 <authors:AutorGrid x:Name="AutoriGrid"/>
             </TabItem>
+
             <TabItem x:Name="KnjigeTab" Header="Knjige">
                 <books:KnjigaGrid x:Name="KnjigeGrid"/>
             </TabItem>
         </TabControl>
 
-        <StatusBar x:Name="MainStatusBar" Grid.Row="3"/>
+        <StatusBar x:Name="MainStatusBar" Grid.Row="3">
+            <StatusBarItem Content="Uprava sajma knjiga"/>
+            <Separator/>
+            <StatusBarItem/>
+            <Separator/>
+            <StatusBarItem x:Name="DateStatus"/>
+            <StatusBarItem x:Name="TimeStatus"/>
+        </StatusBar>
     </Grid>
 </Window>
