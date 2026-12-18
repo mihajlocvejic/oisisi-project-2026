@@ -39,6 +39,62 @@ namespace Core.Controllers
             return _dao.Update(brojClanskeKarte, posetilac);
         }
 
+        public bool AddWithAddress(Posetilac posetilac, AdresaController adrese, out string error)
+            => SaveWithAddress(null, posetilac, adrese, out error);
+
+        public bool UpdateWithAddress(string brojClanskeKarte, Posetilac posetilac,
+            AdresaController adrese, out string error)
+            => SaveWithAddress(brojClanskeKarte, posetilac, adrese, out error);
+
+        private bool SaveWithAddress(string? brojClanskeKarte, Posetilac posetilac,
+            AdresaController adrese, out string error)
+        {
+            error = "Proverite podatke posetioca.";
+            if (!PosetilacValidator.IsValid(posetilac))
+                return false;
+
+            if (brojClanskeKarte == null)
+            {
+                if (GetById(posetilac.BrojClanskeKarte) != null)
+                {
+                    error = "Posetilac sa tim brojem članske karte već postoji.";
+                    return false;
+                }
+            }
+            else if (GetById(brojClanskeKarte)?.BrojClanskeKarte != posetilac.BrojClanskeKarte)
+            {
+                error = "Posetilac nije pronađen ili je promenjen broj članske karte.";
+                return false;
+            }
+
+            Adresa originalnaAdresa = posetilac.Adresa;
+            Adresa? adresa = adrese.GetAll().FirstOrDefault(a =>
+                EntityComparison.SameAddress(a, originalnaAdresa));
+            bool novaAdresa = adresa == null;
+            if (novaAdresa && !adrese.Add(originalnaAdresa, out adresa, out error))
+                return false;
+
+            bool sacuvan = false;
+            try
+            {
+                posetilac.Adresa = adresa!;
+                sacuvan = brojClanskeKarte == null
+                    ? Add(posetilac)
+                    : Update(brojClanskeKarte, posetilac);
+                error = sacuvan ? string.Empty : "Posetilac nije sačuvan.";
+                return sacuvan;
+            }
+            finally
+            {
+                if (!sacuvan)
+                {
+                    posetilac.Adresa = originalnaAdresa;
+                    if (novaAdresa)
+                        adrese.Remove(adresa!.Id);
+                }
+            }
+        }
+
         public bool Remove(string brojClanskeKarte)
         {
             Posetilac? posetilac = _dao.GetById(brojClanskeKarte);
