@@ -16,27 +16,35 @@ namespace Core
         public KnjigaController KnjigaController { get; }
         public KupovinaController KupovinaController { get; }
 
+        private readonly AdresaDAO adresaDAO;
+        private readonly AutorDAO autorDAO;
+        private readonly PosetilacDAO posetilacDAO;
+        private readonly IzdavacDAO izdavacDAO;
+        private readonly KnjigaDAO knjigaDAO;
+        private readonly KupovinaDAO kupovinaDAO;
+        private readonly AutorKnjigaDAO autorKnjigaDAO;
+
         public ApplicationContext()
         {
-            AdresaDAO adresaDAO = new(
+            adresaDAO = new(
                 DataPaths.GetPath("adrese.csv"));
 
-            AutorDAO autorDAO = new(
+            autorDAO = new(
                 DataPaths.GetPath("autori.csv"), adresaDAO);
 
-            PosetilacDAO posetilacDAO = new(
+            posetilacDAO = new(
                 DataPaths.GetPath("posetioci.csv"), adresaDAO);
 
-            IzdavacDAO izdavacDAO = new(
+            izdavacDAO = new(
                 DataPaths.GetPath("izdavaci.csv"), autorDAO);
 
-            KnjigaDAO knjigaDAO = new(
+            knjigaDAO = new(
                 DataPaths.GetPath("knjige.csv"));
 
-            KupovinaDAO kupovinaDAO = new(
+            kupovinaDAO = new(
                 DataPaths.GetPath("kupovine.csv"));
 
-            AutorKnjigaDAO autorKnjigaDAO = new(
+            autorKnjigaDAO = new(
                 DataPaths.GetPath("autor_knjiga.csv"));
 
             foreach (var posetilac in posetilacDAO.GetAll())
@@ -91,6 +99,18 @@ namespace Core
 
             AdresaController = new(
                 adresaDAO, autorDAO, PosetilacController);
+        }
+
+        public void SaveAll()
+        {
+            // Sve DAO klase moraju imati javnu metodu Save().
+            adresaDAO.Save();
+            autorDAO.Save();
+            posetilacDAO.Save();
+            izdavacDAO.Save();
+            knjigaDAO.Save();
+            kupovinaDAO.Save();
+            autorKnjigaDAO.Save();
         }
     }
 }
