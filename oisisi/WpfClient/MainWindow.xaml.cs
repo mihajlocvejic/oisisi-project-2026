@@ -1,10 +1,10 @@
 ﻿using Core;
 using System;
 using System.Linq;
-using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Threading;
 
 namespace WpfClient
@@ -22,6 +22,9 @@ namespace WpfClient
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
 
             _context = new ApplicationContext();
+
+            AutoriGrid.Connect(_context.AutorController);
+            KnjigeGrid.Connect(_context.KnjigaController);
 
             Loaded += (sender, e) =>
             {
@@ -54,53 +57,29 @@ namespace WpfClient
             }
         }
 
-        private void SearchButton_Click(object sender, RoutedEventArgs e)
+        private void Search_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            SearchActiveGrid();
-        }
-
-        private void SearchTextBox_KeyDown(
-            object sender, System.Windows.Input.KeyEventArgs e)
-        {
-            if (e.Key == System.Windows.Input.Key.Enter)
-                SearchActiveGrid();
-        }
-
-        private void SearchActiveGrid()
-        {
-            DataGrid grid = EntityTabs.SelectedIndex switch
+            if (EntityTabs.SelectedContent is not DataGrid grid ||
+                !grid.Items.CanFilter)
             {
-                0 => PosetiociGrid,
-                1 => AutoriGrid,
-                2 => KnjigeGrid,
-                _ => null
-            };
-
-            if (grid == null)
                 return;
+            }
 
-            string query = SearchTextBox.Text.Trim();
+            string query = (e.Parameter as string)?.Trim() ?? string.Empty;
 
-            grid.Items.Filter = string.IsNullOrWhiteSpace(query)
+            var columns = grid.Columns
+                .OfType<DataGridBoundColumn>()
+                .Where(column => column.Visibility == Visibility.Visible)
+                .ToArray();
+
+            grid.Items.Filter = query.Length == 0
                 ? null
-                : item => item != null &&
-                    item.GetType()
-                        .GetProperties(BindingFlags.Public | BindingFlags.Instance)
-                        .Where(property => property.CanRead)
-                        .Any(property =>
-                        {
-                            try
-                            {
-                                return property.GetValue(item)?.ToString()
-                                    ?.Contains(
-                                        query,
-                                        StringComparison.OrdinalIgnoreCase) == true;
-                            }
-                            catch
-                            {
-                                return false;
-                            }
-                        });
+                : item => columns.Any(column =>
+                    column.OnCopyingCellClipboardContent(item)?
+                        .ToString()?
+                        .Contains(
+                            query,
+                            StringComparison.CurrentCultureIgnoreCase) == true);
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)

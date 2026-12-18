@@ -2,11 +2,14 @@
 using Core.Utils;
 using Core.Serialization;
 using Core.Validation;
+using Core.Observer;
 
 namespace Core.DAO
 {
     public class KnjigaDAO
     {
+        public Subject KnjigaSubject { get; } = new();
+
         private readonly List<Knjiga> _knjige;
         private readonly Serializer<Knjiga> _serializer = new();
         private readonly string _filePath;
@@ -31,6 +34,7 @@ namespace Core.DAO
             List<Knjiga> updated = new(_knjige) { stored };
             Save(updated);
             _knjige.Add(stored);
+            KnjigaSubject.NotifyObservers();
         }
 
         public void Update(Knjiga knjiga)
@@ -50,6 +54,7 @@ namespace Core.DAO
             existing.Cena = stored.Cena;
             existing.BrojStrana = stored.BrojStrana;
             existing.SifraIzdavaca = stored.SifraIzdavaca;
+            KnjigaSubject.NotifyObservers();
         }
 
         private static Knjiga Copy(Knjiga data, Knjiga relatedData) => new(
@@ -65,6 +70,7 @@ namespace Core.DAO
             updated.Remove(existing);
             Save(updated);
             _knjige.Remove(existing);
+            KnjigaSubject.NotifyObservers();
         }
 
         public void Save() => Save(_knjige);

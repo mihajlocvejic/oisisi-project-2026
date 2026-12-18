@@ -1,8 +1,16 @@
 ﻿<Window x:Class="WpfClient.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:WpfClient.Controls"
+        xmlns:authors="clr-namespace:WpfClient.Views.Autor"
+        xmlns:books="clr-namespace:WpfClient.Views.Knjiga"
         Title="Sajam knjiga"
         WindowStartupLocation="CenterScreen">
+
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Find"
+                        Executed="Search_Executed"/>
+    </Window.CommandBindings>
 
     <Window.Resources>
         <Style x:Key="MenuIconStyle" TargetType="TextBlock">
@@ -59,66 +67,28 @@
             </MenuItem>
         </Menu>
 
-        <ToolBarTray x:Name="MainToolBarTray" Grid.Row="1">
-            <ToolBar>
-                <Button x:Name="AddButton"
-                ToolTip="Dodaj entitet">
-                    <TextBlock FontFamily="Segoe MDL2 Assets"
-                       FontSize="16"
-                       Text="&#xE710;"/>
-                </Button>
-
-                <Button x:Name="EditButton"
-                ToolTip="Izmeni izabrani entitet">
-                    <TextBlock FontFamily="Segoe MDL2 Assets"
-                       FontSize="16"
-                       Text="&#xE70F;"/>
-                </Button>
-
-                <Button x:Name="DeleteButton"
-                ToolTip="Obriši izabrani entitet">
-                    <TextBlock FontFamily="Segoe MDL2 Assets"
-                       FontSize="16"
-                       Text="&#xE74D;"/>
-                </Button>
-
-                <Separator/>
-
-                <TextBox x:Name="SearchTextBox"
-                 Width="220"
-                 Height="25"
-                 VerticalContentAlignment="Center"
-                 ToolTip="Unesi kriterijum pretrage"
-                 KeyDown="SearchTextBox_KeyDown"/>
-
-                <Button x:Name="SearchButton"
-                ToolTip="Pretraži aktivnu tabelu"
-                Click="SearchButton_Click">
-                    <TextBlock FontFamily="Segoe MDL2 Assets"
-                       FontSize="16"
-                       Text="&#xE721;"/>
-                </Button>
-            </ToolBar>
+        <ToolBarTray x:Name="MainToolBarTray"
+                     Grid.Row="1"
+                     IsLocked="True">
+            <controls:EntityToolbar/>
         </ToolBarTray>
 
         <TabControl x:Name="EntityTabs"
-            Grid.Row="2"
-            Margin="8"
-            SelectedIndex="0">
+                    Grid.Row="2"
+                    Margin="8"
+                    SelectedIndex="0">
             <TabItem x:Name="PosetiociTab" Header="Posetioci">
                 <DataGrid x:Name="PosetiociGrid"
                           IsReadOnly="True"
                           SelectionMode="Single"/>
             </TabItem>
+
             <TabItem x:Name="AutoriTab" Header="Autori">
-                <DataGrid x:Name="AutoriGrid"
-                          IsReadOnly="True"
-                          SelectionMode="Single"/>
+                <authors:AutorGrid x:Name="AutoriGrid"/>
             </TabItem>
+
             <TabItem x:Name="KnjigeTab" Header="Knjige">
-                <DataGrid x:Name="KnjigeGrid"
-                          IsReadOnly="True"
-                          SelectionMode="Single"/>
+                <books:KnjigaGrid x:Name="KnjigeGrid"/>
             </TabItem>
         </TabControl>
 
