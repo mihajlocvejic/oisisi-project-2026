@@ -53,7 +53,14 @@ namespace Core.DAO
             List<Autor> updated = new(_autori);
             updated[index] = stored;
             Save(updated);
-            _autori[index] = stored;
+            // Zadrzavamo objekat koji vec koriste povezani izdavaci.
+            existing.Ime = stored.Ime;
+            existing.Prezime = stored.Prezime;
+            existing.DatumRodjenja = stored.DatumRodjenja;
+            existing.Adresa = stored.Adresa;
+            existing.Telefon = stored.Telefon;
+            existing.Email = stored.Email;
+            existing.GodineIskustva = stored.GodineIskustva;
             AutorSubject.NotifyObservers();
         }
 
