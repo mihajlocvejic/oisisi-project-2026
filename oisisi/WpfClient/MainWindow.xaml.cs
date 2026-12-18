@@ -1,5 +1,6 @@
 ﻿using Core;
 using System;
+using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -43,9 +44,87 @@ namespace WpfClient
             Closed += (sender, e) => _timer.Stop();
         }
 
+        private void New_CanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = AutoriTab?.IsSelected == true;
+        }
+
+        private void New_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (!AutoriTab.IsSelected) return;
+            ShowAuthorDialog(null);
+        }
+
+        private void Delete_CanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = AutoriTab?.IsSelected == true && AutoriGrid.SelectedItem is DTO.AutorDTO;
+        }
+
+        private void Delete_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (!AutoriTab.IsSelected || AutoriGrid.SelectedItem is not DTO.AutorDTO row) return;
+
+            const string title = "Brisanje autora";
+            string question = $"Da li želite da obrišete autora {row.Ime} {row.Prezime} " +
+                $"(broj lične karte: {row.BrojLicneKarte})?\n\n" +
+                "Veze sa knjigama i izdavačima biće uklonjene. Knjige ostaju u sistemu.";
+            if (MessageBox.Show(this, question, title, MessageBoxButton.YesNo,
+                MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                if (!_context.AutorController.Remove(row.BrojLicneKarte))
+                {
+                    AutoriGrid.Update();
+                    MessageBox.Show(this, "Autor nije obrisan. Proverite izabrani red.", title,
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(this, "Nisu sačuvane sve izmene. Proverite pristup CSV datotekama " +
+                    "i stanje autora i izdavača.", title, MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void Edit_CanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = AutoriTab?.IsSelected == true && AutoriGrid.SelectedItem is DTO.AutorDTO;
+        }
+
+        private void Edit_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (!AutoriTab.IsSelected || AutoriGrid.SelectedItem is not DTO.AutorDTO row) return;
+            var author = _context.AutorController.GetById(row.BrojLicneKarte);
+            if (author == null)
+            {
+                AutoriGrid.Update();
+                MessageBox.Show(this, "Izabrani autor više ne postoji.");
+                return;
+            }
+            ShowAuthorDialog(author);
+        }
+
+        private void ShowAuthorDialog(Core.Models.Autor? author)
+        {
+            var dialog = new Views.Autor.AutorWindow(_context.AutorController, _context.AdresaController, author)
+            {
+                Owner = this
+            };
+            dialog.ShowDialog();
+        }
+
         private void EntityTabs_SelectionChanged(
             object sender, SelectionChangedEventArgs e)
         {
+            if (e.OriginalSource != EntityTabs) return;
+
+            if (e.RemovedItems.Contains(AutoriTab))
+                AutoriGrid.UnselectAll();
+            if (e.RemovedItems.Contains(KnjigeTab))
+                KnjigeGrid.UnselectAll();
+
             UpdateActiveTabStatus();
         }
 
