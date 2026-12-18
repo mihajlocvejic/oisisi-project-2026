@@ -1,7 +1,7 @@
 ﻿<Window x:Class="WpfClient.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Sajam knjiga" WindowStartupLocation="CenterScreen">
 
     <Window.Resources>
         <Style x:Key="MenuIconStyle" TargetType="TextBlock">
@@ -14,7 +14,9 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <Menu Grid.Row="0">
@@ -92,5 +94,21 @@
                 </MenuItem>
             </MenuItem>
         </Menu>
+
+        <ToolBarTray x:Name="MainToolBarTray" Grid.Row="1"/>
+
+        <TabControl x:Name="EntityTabs" Grid.Row="2" Margin="8" SelectedIndex="0">
+            <TabItem x:Name="PosetiociTab" Header="Posetioci">
+                <DataGrid x:Name="PosetiociGrid" IsReadOnly="True" SelectionMode="Single"/>
+            </TabItem>
+            <TabItem x:Name="AutoriTab" Header="Autori">
+                <DataGrid x:Name="AutoriGrid" IsReadOnly="True" SelectionMode="Single"/>
+            </TabItem>
+            <TabItem x:Name="KnjigeTab" Header="Knjige">
+                <DataGrid x:Name="KnjigeGrid" IsReadOnly="True" SelectionMode="Single"/>
+            </TabItem>
+        </TabControl>
+
+        <StatusBar x:Name="MainStatusBar" Grid.Row="3"/>
     </Grid>
 </Window>
