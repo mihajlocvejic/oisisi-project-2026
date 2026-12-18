@@ -3,6 +3,7 @@ using Core.Models;
 using Core.Services;
 using Core.Utils;
 using Core.Validation;
+using Core.Observer;
 
 namespace Core.Controllers
 {
@@ -86,6 +87,10 @@ namespace Core.Controllers
 
         public Autor? GetById(string brojLicneKarte) =>
             AutorValidator.IsValidIdentityCard(brojLicneKarte) ? _dao.GetById(brojLicneKarte) : null;
+
+        public void Subscribe(IObserver observer) => _dao.AutorSubject.Subscribe(observer);
+
+        public void Unsubscribe(IObserver observer) => _dao.AutorSubject.Unsubscribe(observer);
 
         public List<Autor> GetAll() => _dao.GetAll();
 

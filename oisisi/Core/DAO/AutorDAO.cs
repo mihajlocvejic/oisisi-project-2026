@@ -2,11 +2,14 @@
 using Core.Utils;
 using Core.Serialization;
 using Core.Validation;
+using Core.Observer;
 
 namespace Core.DAO
 {
     public class AutorDAO
     {
+        public Subject AutorSubject { get; } = new();
+
         private readonly AdresaDAO _adresaDAO;
         private readonly List<Autor> _autori;
         private readonly Serializer<Autor> _serializer = new();
@@ -37,6 +40,7 @@ namespace Core.DAO
             List<Autor> updated = new(_autori) { stored };
             Save(updated);
             _autori.Add(stored);
+            AutorSubject.NotifyObservers();
         }
 
         public void Update(Autor autor)
@@ -50,6 +54,7 @@ namespace Core.DAO
             updated[index] = stored;
             Save(updated);
             _autori[index] = stored;
+            AutorSubject.NotifyObservers();
         }
 
         public void Remove(string brojLicneKarte)
@@ -60,6 +65,7 @@ namespace Core.DAO
             updated.Remove(existing);
             Save(updated);
             _autori.Remove(existing);
+            AutorSubject.NotifyObservers();
         }
 
         private Autor CopyForStorage(Autor autor, string brojLicneKarte)
