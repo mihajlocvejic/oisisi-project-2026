@@ -1,42 +1,40 @@
-﻿using System;
 using System.Globalization;
-using System.Linq;
+using System.IO;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using Core.Controllers;
-using Core.Models;
 using Core.Utils;
+using WpfClient.DTO;
 using AutorModel = Core.Models.Autor;
 using IzdavacModel = Core.Models.Izdavac;
 using KnjigaModel = Core.Models.Knjiga;
 
-namespace WpfClient.Views.Knjiga
+namespace WpfClient.Views.Knjiga;
+
+public partial class KnjigaWindow : Window
 {
-    public partial class KnjigaWindow : Window
+    private readonly KnjigaController _knjigaController;
+    private readonly IzdavacController _izdavacController;
+    private readonly KnjigaModel? _postojeca;
+
+    public KnjigaWindow(KnjigaController knjigaController,
+        IzdavacController izdavacController, KnjigaModel? postojeca = null)
     {
-        private readonly KnjigaController _knjigaController;
-        private readonly IzdavacController _izdavacController;
-        private readonly KnjigaModel? _postojeca;
+        InitializeComponent();
+        _knjigaController = knjigaController;
+        _izdavacController = izdavacController;
+        _postojeca = postojeca;
 
-        public KnjigaWindow(
-            KnjigaController knjigaController,
-            IzdavacController izdavacController,
-            KnjigaModel? postojeca = null)
+        var izdavaci = _izdavacController.GetAll();
+        IzdavacComboBox.ItemsSource = izdavaci;
+
+        if (_postojeca == null)
         {
-            InitializeComponent();
-
-            _knjigaController = knjigaController;
-            _izdavacController = izdavacController;
-            _postojeca = postojeca;
-
-            IzdavacComboBox.ItemsSource = _izdavacController.GetAll();
             AutoriListBox.ItemsSource = _izdavacController.GetAllAutori();
-
-            if (_postojeca == null)
-            {
-                Title = "Dodavanje knjige";
-                return;
-            }
-
+        }
+        else
+        {
             Title = "Izmena knjige";
             ISBNTextBox.Text = _postojeca.ISBN;
             ISBNTextBox.IsReadOnly = true;
@@ -45,84 +43,61 @@ namespace WpfClient.Views.Knjiga
             GodinaTextBox.Text = _postojeca.GodinaIzdanja.ToString();
             CenaTextBox.Text = _postojeca.Cena.ToString(CultureInfo.CurrentCulture);
             BrojStranaTextBox.Text = _postojeca.BrojStrana.ToString();
-
-            IzdavacComboBox.SelectedItem = _izdavacController
-                .GetAll()
-                .FirstOrDefault(i =>
-                    EntityComparison.SameIdentifier(
-                        i.Sifra, _postojeca.SifraIzdavaca));
-
+            IzdavacComboBox.SelectedItem = izdavaci.FirstOrDefault(i =>
+                EntityComparison.SameIdentifier(i.Sifra, _postojeca.SifraIzdavaca));
+            AutoriLabel.Text = "Autori";
+            AutoriListBox.ItemsSource = _knjigaController.GetAutoriKnjige(_postojeca.ISBN);
             AutoriListBox.IsEnabled = false;
         }
 
-        private void Save_Click(object sender, RoutedEventArgs e)
+        AddHandler(TextBoxBase.TextChangedEvent, new TextChangedEventHandler((_, _) => ValidateForm()), true);
+        IzdavacComboBox.SelectionChanged += (_, _) => ValidateForm();
+        AutoriListBox.SelectionChanged += (_, _) => ValidateForm();
+        ValidateForm();
+    }
+
+    private KnjigaFormDTO? ValidateForm()
+    {
+        var form = new KnjigaFormDTO(ISBNTextBox.Text.Trim(), NazivTextBox.Text.Trim(),
+            ZanrTextBox.Text.Trim(), GodinaTextBox.Text.Trim(), CenaTextBox.Text.Trim(),
+            BrojStranaTextBox.Text.Trim(), (IzdavacComboBox.SelectedItem as IzdavacModel)?.Sifra);
+
+        string error = form.Validate();
+        if (error.Length == 0 && _postojeca == null && _knjigaController.GetByISBN(form.ISBN) != null)
+            error = "Knjiga sa tim ISBN brojem već postoji.";
+        if (error.Length == 0 && _izdavacController.GetById(form.SifraIzdavaca!) == null)
+            error = "Izabrani izdavač ne postoji.";
+        if (error.Length == 0 && _postojeca == null && AutoriListBox.SelectedItems
+            .Cast<AutorModel>().Any(a => !_knjigaController.AutorPostoji(a.BrojLicneKarte)))
+            error = "Izabrani autor ne postoji.";
+
+        Feedback.Text = error;
+        Confirm.IsEnabled = error.Length == 0;
+        return Confirm.IsEnabled ? form : null;
+    }
+
+    private void Save_Click(object sender, RoutedEventArgs e)
+    {
+        var form = ValidateForm();
+        if (form == null)
+            return;
+
+        try
         {
-            if (!int.TryParse(GodinaTextBox.Text, out int godina) ||
-                !int.TryParse(BrojStranaTextBox.Text, out int brojStrana) ||
-                !decimal.TryParse(
-                    CenaTextBox.Text,
-                    NumberStyles.Number,
-                    CultureInfo.CurrentCulture,
-                    out decimal cena))
-            {
-                ShowValidationError(
-                    "Godina, cena ili broj strana nisu ispravni.");
-                return;
-            }
+            var knjiga = form.ToKnjiga(_postojeca);
+            bool saved = _postojeca == null
+                ? _knjigaController.Add(knjiga, AutoriListBox.SelectedItems
+                    .Cast<AutorModel>().Select(a => a.BrojLicneKarte).ToList())
+                : _knjigaController.Update(_postojeca.ISBN, knjiga);
 
-            if (IzdavacComboBox.SelectedItem is not IzdavacModel izdavac)
-            {
-                ShowValidationError("Izaberi izdavača.");
-                return;
-            }
-
-            var knjiga = new KnjigaModel(
-                ISBNTextBox.Text.Trim(),
-                NazivTextBox.Text.Trim(),
-                ZanrTextBox.Text.Trim(),
-                godina,
-                cena,
-                brojStrana,
-                izdavac.Sifra,
-                _postojeca?.KupciClanskeKarte ?? new(),
-                _postojeca?.ListaZeljaClanskeKarte ?? new());
-
-            bool uspesno;
-
-            if (_postojeca == null)
-            {
-                var autori = AutoriListBox.SelectedItems
-                    .Cast<AutorModel>()
-                    .Select(a => a.BrojLicneKarte)
-                    .ToList();
-
-                uspesno = _knjigaController.Add(knjiga, autori);
-            }
+            if (saved)
+                DialogResult = true;
             else
-            {
-                uspesno = _knjigaController.Update(
-                    _postojeca.ISBN, knjiga);
-            }
-
-            if (!uspesno)
-            {
-                ShowValidationError(
-                    "Knjiga nije sačuvana. Proveri ISBN i ostale podatke.");
-                return;
-            }
-
-            DialogResult = true;
-            Close();
+                Feedback.Text = "Knjiga nije sačuvana. Proverite ISBN i ostale podatke.";
         }
-
-        private void ShowValidationError(string message)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            MessageBox.Show(
-                this,
-                message,
-                "Neispravan unos",
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning);
+            Feedback.Text = "Čuvanje nije uspelo. Proverite pristup CSV datotekama i pokušajte ponovo.";
         }
     }
 }

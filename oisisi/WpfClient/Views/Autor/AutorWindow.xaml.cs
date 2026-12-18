@@ -36,7 +36,7 @@ public partial class AutorWindow : Window
         Addresses.SelectedIndex = 0;
         if (author != null)
         {
-            Title = Heading.Text = "Izmena autora";
+            Title = "Izmena autora";
             Card.IsReadOnly = true;
             Card.Text = author.BrojLicneKarte;
             FirstName.Text = author.Ime;
