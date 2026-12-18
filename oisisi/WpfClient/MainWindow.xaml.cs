@@ -27,6 +27,21 @@ namespace WpfClient
             _context = new ApplicationContext();
         }
 
+        private void Search_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (EntityTabs.SelectedContent is not DataGrid grid || !grid.Items.CanFilter)
+                return;
+
+            string query = (e.Parameter as string)?.Trim() ?? string.Empty;
+            var columns = grid.Columns.OfType<DataGridBoundColumn>()
+                .Where(column => column.Visibility == Visibility.Visible)
+                .ToArray();
+
+            grid.Items.Filter = query.Length == 0 ? null : item =>
+                columns.Any(column => column.OnCopyingCellClipboardContent(item)?
+                    .ToString()?.Contains(query, StringComparison.CurrentCultureIgnoreCase) == true);
+        }
+
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Close();
