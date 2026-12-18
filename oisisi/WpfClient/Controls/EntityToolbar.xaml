@@ -1,0 +1,22 @@
+<ToolBar x:Class="WpfClient.Controls.EntityToolbar"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ToolBar.Resources>
+        <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="CommandTarget" Value="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="Padding" Value="9,6"/>
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+            <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}"/>
+        </Style>
+    </ToolBar.Resources>
+    <Button Style="{StaticResource IconButton}" Content="&#xE710;" ToolTip="Dodaj" Command="ApplicationCommands.New"/>
+    <Button Style="{StaticResource IconButton}" Content="&#xE70F;" ToolTip="Izmeni" Command="ApplicationCommands.Properties"/>
+    <Button Style="{StaticResource IconButton}" Content="&#xE74D;" ToolTip="Obriši" Command="ApplicationCommands.Delete"/>
+    <Separator/>
+    <TextBox x:Name="SearchBox" Width="200" VerticalContentAlignment="Center"
+             ToolTip="Pretraga aktivne tabele" AutomationProperties.Name="Pretraga aktivne tabele"/>
+    <Button Style="{StaticResource IconButton}" Content="&#xE721;" ToolTip="Pretraži"
+            Command="ApplicationCommands.Find" CommandParameter="{Binding Text, ElementName=SearchBox}"/>
+</ToolBar>

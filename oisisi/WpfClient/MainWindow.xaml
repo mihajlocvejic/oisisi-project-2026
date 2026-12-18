@@ -1,8 +1,12 @@
 ﻿<Window x:Class="WpfClient.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:WpfClient.Controls"
         Title="Sajam knjiga" WindowStartupLocation="CenterScreen">
 
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Find" Executed="Search_Executed"/>
+    </Window.CommandBindings>
     <Window.Resources>
         <Style x:Key="MenuIconStyle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
@@ -95,7 +99,9 @@
             </MenuItem>
         </Menu>
 
-        <ToolBarTray x:Name="MainToolBarTray" Grid.Row="1"/>
+        <ToolBarTray x:Name="MainToolBarTray" Grid.Row="1" IsLocked="True">
+            <controls:EntityToolbar/>
+        </ToolBarTray>
 
         <TabControl x:Name="EntityTabs" Grid.Row="2" Margin="8" SelectedIndex="0">
             <TabItem x:Name="PosetiociTab" Header="Posetioci">
