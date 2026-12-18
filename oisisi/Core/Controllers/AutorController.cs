@@ -35,6 +35,39 @@ namespace Core.Controllers
             catch (InvalidOperationException) { return false; }
         }
 
+        public bool AddWithAddress(Autor autor, AdresaController addresses, out string error)
+        {
+            error = "Proverite podatke autora.";
+            if (!AutorValidator.IsValid(autor)) return false;
+            if (_dao.GetById(autor.BrojLicneKarte) != null)
+            {
+                error = "Autor sa tim brojem lične karte već postoji.";
+                return false;
+            }
+
+            var address = addresses.GetAll().FirstOrDefault(a => EntityComparison.SameAddress(a, autor.Adresa));
+            bool isNew = address == null;
+            if (isNew && !addresses.Add(autor.Adresa, out address, out error)) return false;
+
+            bool saved = false;
+            var original = autor.Adresa;
+            try
+            {
+                autor.Adresa = address!;
+                saved = Add(autor);
+                error = saved ? string.Empty : "Autor nije sačuvan.";
+                return saved;
+            }
+            finally
+            {
+                if (!saved)
+                {
+                    autor.Adresa = original;
+                    if (isNew) addresses.Remove(address!.Id);
+                }
+            }
+        }
+
         public bool Update(string brojLicneKarte, Autor? autor)
         {
             if (!AutorValidator.IsValidIdentityCard(brojLicneKarte)

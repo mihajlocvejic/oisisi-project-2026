@@ -8,6 +8,8 @@
         WindowStartupLocation="CenterScreen">
 
     <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.New" CanExecute="New_CanExecute"
+                        Executed="New_Executed"/>
         <CommandBinding Command="ApplicationCommands.Find"
                         Executed="Search_Executed"/>
     </Window.CommandBindings>
@@ -30,7 +32,7 @@
 
         <Menu Grid.Row="0">
             <MenuItem Header="File">
-                <MenuItem Header="New">
+                <MenuItem Header="New" Command="ApplicationCommands.New">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE710;"/>
                     </MenuItem.Icon>

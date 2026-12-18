@@ -41,6 +41,21 @@ namespace WpfClient
             Closed += (sender, e) => _timer.Stop();
         }
 
+        private void New_CanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = AutoriTab?.IsSelected == true;
+        }
+
+        private void New_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (!AutoriTab.IsSelected) return;
+            var dialog = new Views.Autor.AddAutorWindow(_context.AutorController, _context.AdresaController)
+            {
+                Owner = this
+            };
+            dialog.ShowDialog();
+        }
+
         private void EntityTabs_SelectionChanged(
             object sender, SelectionChangedEventArgs e)
         {
