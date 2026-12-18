@@ -11,12 +11,23 @@
             <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}"/>
         </Style>
     </ToolBar.Resources>
+    <ToolBar.Template>
+        <ControlTemplate TargetType="ToolBar">
+            <Border Padding="10,3" BorderThickness="0,1" BorderBrush="#CCD4DE" Background="#F5F8FB">
+                <ItemsPresenter/>
+            </Border>
+        </ControlTemplate>
+    </ToolBar.Template>
+    <ToolBar.ItemsPanel>
+        <ItemsPanelTemplate>
+            <DockPanel/>
+        </ItemsPanelTemplate>
+    </ToolBar.ItemsPanel>
     <Button Style="{StaticResource IconButton}" Content="&#xE710;" ToolTip="Dodaj" Command="ApplicationCommands.New"/>
     <Button Style="{StaticResource IconButton}" Content="&#xE70F;" ToolTip="Izmeni" Command="ApplicationCommands.Properties"/>
     <Button Style="{StaticResource IconButton}" Content="&#xE74D;" ToolTip="Obriši" Command="ApplicationCommands.Delete"/>
-    <Separator/>
-    <TextBox x:Name="SearchBox" Width="200" VerticalContentAlignment="Center"
-             ToolTip="Pretraga aktivne tabele" AutomationProperties.Name="Pretraga aktivne tabele"/>
-    <Button Style="{StaticResource IconButton}" Content="&#xE721;" ToolTip="Pretraži"
+    <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE721;" ToolTip="Pretraži"
             Command="ApplicationCommands.Find" CommandParameter="{Binding Text, ElementName=SearchBox}"/>
+    <TextBox x:Name="SearchBox" Width="200" HorizontalAlignment="Right" VerticalContentAlignment="Center"
+             ToolTip="Pretraga aktivne tabele" AutomationProperties.Name="Pretraga aktivne tabele"/>
 </ToolBar>

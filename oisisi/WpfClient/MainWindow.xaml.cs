@@ -64,24 +64,47 @@ namespace WpfClient
 
         private void Delete_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
-            e.CanExecute = AutoriTab?.IsSelected == true
-                && AutoriGrid.SelectedItem is DTO.AutorDTO;
+            e.CanExecute =
+                (AutoriTab?.IsSelected == true &&
+                 AutoriGrid.SelectedItem is AutorDTO)
+                ||
+                (KnjigeTab?.IsSelected == true &&
+                 KnjigeGrid.SelectedItem is KnjigaDTO);
         }
 
         private void Delete_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            if (!AutoriTab.IsSelected ||
-                AutoriGrid.SelectedItem is not DTO.AutorDTO row)
+            if (KnjigeTab.IsSelected && KnjigeGrid.SelectedItem is KnjigaDTO book)
             {
-                return;
+                ConfirmDelete(
+                    "Brisanje knjige",
+                    $"Da li želite da obrišete knjigu „{book.Naziv}“ " +
+                    $"(ISBN: {book.ISBN})?\n\n" +
+                    "Biće uklonjene i sve kupovine ove knjige, unosi na " +
+                    "listama želja i veze sa autorima. Autori ostaju u sistemu.",
+                    () => _context.KnjigaController.Remove(book.ISBN),
+                    KnjigeGrid.Update);
             }
+            else if (AutoriTab.IsSelected &&
+                     AutoriGrid.SelectedItem is AutorDTO author)
+            {
+                ConfirmDelete(
+                    "Brisanje autora",
+                    $"Da li želite da obrišete autora {author.Ime} {author.Prezime} " +
+                    $"(broj lične karte: {author.BrojLicneKarte})?\n\n" +
+                    "Veze sa knjigama i izdavačima biće uklonjene. " +
+                    "Knjige ostaju u sistemu.",
+                    () => _context.AutorController.Remove(author.BrojLicneKarte),
+                    AutoriGrid.Update);
+            }
+        }
 
-            const string title = "Brisanje autora";
-            string question =
-                $"Da li želite da obrišete autora {row.Ime} {row.Prezime} " +
-                $"(broj lične karte: {row.BrojLicneKarte})?\n\n" +
-                "Veze sa knjigama i izdavačima biće uklonjene. Knjige ostaju u sistemu.";
-
+        private void ConfirmDelete(
+            string title,
+            string question,
+            Func<bool> remove,
+            Action refresh)
+        {
             if (MessageBox.Show(
                     this,
                     question,
@@ -95,12 +118,12 @@ namespace WpfClient
 
             try
             {
-                if (!_context.AutorController.Remove(row.BrojLicneKarte))
+                if (!remove())
                 {
-                    AutoriGrid.Update();
+                    refresh();
                     MessageBox.Show(
                         this,
-                        "Autor nije obrisan. Proverite izabrani red.",
+                        "Brisanje nije završeno. Proverite izabrani red.",
                         title,
                         MessageBoxButton.OK,
                         MessageBoxImage.Warning);
@@ -112,7 +135,7 @@ namespace WpfClient
                 MessageBox.Show(
                     this,
                     "Nisu sačuvane sve izmene. Proverite pristup CSV datotekama " +
-                    "i stanje autora i izdavača.",
+                    "i stanje povezanih podataka.",
                     title,
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
@@ -123,7 +146,7 @@ namespace WpfClient
         {
             e.CanExecute =
                 (AutoriTab?.IsSelected == true &&
-                 AutoriGrid.SelectedItem is DTO.AutorDTO)
+                 AutoriGrid.SelectedItem is AutorDTO)
                 ||
                 (PosetiociTab?.IsSelected == true &&
                  PosetiociGrid.SelectedItem is PosetilacDTO);
@@ -144,7 +167,7 @@ namespace WpfClient
             }
 
             if (AutoriTab.IsSelected &&
-                AutoriGrid.SelectedItem is DTO.AutorDTO authorRow)
+                AutoriGrid.SelectedItem is AutorDTO authorRow)
             {
                 var author = _context.AutorController
                     .GetById(authorRow.BrojLicneKarte);
