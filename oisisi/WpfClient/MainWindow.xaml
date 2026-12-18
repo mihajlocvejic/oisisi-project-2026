@@ -85,7 +85,22 @@
                     Grid.Row="2"
                     Margin="16,12,16,14" Padding="12"
                     SelectedIndex="0">
-            <TabItem x:Name="PosetiociTab" Header="Posetioci" Margin="16,0,0,0">
+            <TabControl.Template>
+                <ControlTemplate TargetType="TabControl">
+                    <DockPanel>
+                        <TabPanel DockPanel.Dock="Top" IsItemsHost="True" Panel.ZIndex="1"
+                                  Margin="16,2,2,0" KeyboardNavigation.TabIndex="1"/>
+                        <Border BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter x:Name="PART_SelectedContentHost"
+                                              ContentSource="SelectedContent"/>
+                        </Border>
+                    </DockPanel>
+                </ControlTemplate>
+            </TabControl.Template>
+            <TabItem x:Name="PosetiociTab" Header="Posetioci">
                 <visitors:PosetilacGrid x:Name="PosetiociGrid"/>
             </TabItem>
 
