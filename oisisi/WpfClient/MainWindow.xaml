@@ -79,17 +79,13 @@
             </MenuItem>
         </Menu>
 
-        <ToolBarTray x:Name="MainToolBarTray"
-                     Grid.Row="1"
-                     IsLocked="True">
-            <controls:EntityToolbar/>
-        </ToolBarTray>
+        <controls:EntityToolbar Grid.Row="1"/>
 
         <TabControl x:Name="EntityTabs"
                     Grid.Row="2"
-                    Margin="8"
+                    Margin="16,12,16,14" Padding="12"
                     SelectedIndex="0">
-            <TabItem x:Name="PosetiociTab" Header="Posetioci">
+            <TabItem x:Name="PosetiociTab" Header="Posetioci" Margin="16,0,0,0">
                 <visitors:PosetilacGrid x:Name="PosetiociGrid"/>
             </TabItem>
 
