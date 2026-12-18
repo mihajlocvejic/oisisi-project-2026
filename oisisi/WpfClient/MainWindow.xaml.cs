@@ -292,6 +292,31 @@ namespace WpfClient
                             StringComparison.CurrentCultureIgnoreCase) == true);
         }
 
+        private void OpenVisitors_Click(object sender, RoutedEventArgs e)
+        {
+            EntityTabs.SelectedItem = PosetiociTab;
+        }
+
+        private void OpenBooks_Click(object sender, RoutedEventArgs e)
+        {
+            EntityTabs.SelectedItem = KnjigeTab;
+        }
+
+        private void OpenAuthors_Click(object sender, RoutedEventArgs e)
+        {
+            EntityTabs.SelectedItem = AutoriTab;
+        }
+
+        private void OpenPublishers_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Views.Izdavac.IzdavacWindow(_context.IzdavacController)
+            {
+                Owner = this
+            };
+
+            dialog.ShowDialog();
+        }
+
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Close();
@@ -300,11 +325,17 @@ namespace WpfClient
         private void About_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show(
+                this,
                 "Informacioni sistem uprave sajma knjiga\n" +
                 "Verzija 1.0\n\n" +
-                "Autori:\n" +
-                "Mihajlo Cvejić\n" +
-                "Luka Gligorić",
+                "Aplikacija namenjena referentima sajma knjiga za upravljanje " +
+                "posetiocima, autorima, knjigama i izdavačima.\n\n" +
+                "Autori:\n\n" +
+                "Mihajlo Cvejić – student treće godine Računarstva i automatike " +
+                "na Fakultetu tehničkih nauka u Novom Sadu. U projektu radi na " +
+                "posetiocima, kupovinama, izdavačima i zajedničkoj serijalizaciji.\n\n" +
+                "Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. " +
+                "U projektu radi na autorima, knjigama, adresama i vezama autora i knjiga.",
                 "About",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);

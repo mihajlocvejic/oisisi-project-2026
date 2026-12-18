@@ -6,6 +6,7 @@ using Core.Controllers;
 using Core.Models;
 using Core.Utils;
 using AutorModel = Core.Models.Autor;
+using IzdavacModel = Core.Models.Izdavac;
 using KnjigaModel = Core.Models.Knjiga;
 
 namespace WpfClient.Views.Knjiga
@@ -69,7 +70,7 @@ namespace WpfClient.Views.Knjiga
                 return;
             }
 
-            if (IzdavacComboBox.SelectedItem is not Izdavac izdavac)
+            if (IzdavacComboBox.SelectedItem is not IzdavacModel izdavac)
             {
                 ShowValidationError("Izaberi izdavača.");
                 return;

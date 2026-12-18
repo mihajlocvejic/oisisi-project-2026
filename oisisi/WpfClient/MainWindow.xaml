@@ -40,7 +40,11 @@
 
         <Menu Grid.Row="0">
             <MenuItem Header="File">
-                <MenuItem Header="New" Command="ApplicationCommands.New">
+                <MenuItem.Icon>
+                    <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE7C3;"/>
+                </MenuItem.Icon>
+                <MenuItem Header="New" Command="ApplicationCommands.New"
+                          CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE710;"/>
                     </MenuItem.Icon>
@@ -54,10 +58,26 @@
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE8E5;"/>
                     </MenuItem.Icon>
-                    <MenuItem Header="Posetioci"/>
-                    <MenuItem Header="Knjige"/>
-                    <MenuItem Header="Autori"/>
-                    <MenuItem Header="Izdavači"/>
+                    <MenuItem Header="Posetioci" Click="OpenVisitors_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE716;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Knjige" Click="OpenBooks_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE8A5;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Autori" Click="OpenAuthors_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE77B;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Izdavači" Click="OpenPublishers_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE719;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </MenuItem>
                 <Separator/>
                 <MenuItem Header="Close" Click="Close_Click">
@@ -68,13 +88,32 @@
             </MenuItem>
 
             <MenuItem Header="Edit">
-                <MenuItem Header="Edit" Command="ApplicationCommands.Properties"/>
+                <MenuItem.Icon>
+                    <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE70F;"/>
+                </MenuItem.Icon>
+                <MenuItem Header="Edit" Command="ApplicationCommands.Properties"
+                          CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE70F;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
                 <MenuItem Header="Delete" Command="ApplicationCommands.Delete"
-                          CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+                          CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE74D;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
 
             <MenuItem Header="Help">
-                <MenuItem Header="About" Click="About_Click"/>
+                <MenuItem.Icon>
+                    <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE897;"/>
+                </MenuItem.Icon>
+                <MenuItem Header="About" Click="About_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE946;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
         </Menu>
 
