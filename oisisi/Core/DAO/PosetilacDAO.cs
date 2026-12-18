@@ -1,13 +1,16 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Core.Models;
 using Core.Serialization;
 using Core.Utils;
-using System.Linq;
+using Core.Observer;
 
 namespace Core.DAO
 {
     public class PosetilacDAO
     {
+        public Subject PosetilacSubject { get; } = new();
+
         private readonly AdresaDAO _adresaDAO;
         private readonly List<Posetilac> _posetioci;
         private readonly Serializer<Posetilac> _serializer;
@@ -38,10 +41,10 @@ namespace Core.DAO
                 return false;
 
             posetilac.Adresa = adresa;
-
             _posetioci.Add(posetilac);
             Save();
 
+            PosetilacSubject.NotifyObservers();
             return true;
         }
 
@@ -49,10 +52,8 @@ namespace Core.DAO
         {
             Posetilac? postojeci = GetById(brojClanskeKarte);
 
-            if (postojeci == null)
-                return false;
-
-            if (postojeci.BrojClanskeKarte != posetilac.BrojClanskeKarte)
+            if (postojeci == null ||
+                postojeci.BrojClanskeKarte != posetilac.BrojClanskeKarte)
                 return false;
 
             Adresa? adresa = _adresaDAO.GetById(posetilac.Adresa.Id);
@@ -70,7 +71,7 @@ namespace Core.DAO
             postojeci.Status = posetilac.Status;
 
             Save();
-
+            PosetilacSubject.NotifyObservers();
             return true;
         }
 
@@ -84,13 +85,11 @@ namespace Core.DAO
             _posetioci.Remove(posetilac);
             Save();
 
+            PosetilacSubject.NotifyObservers();
             return true;
         }
 
-        public List<Posetilac> GetAll()
-        {
-            return new List<Posetilac>(_posetioci);
-        }
+        public List<Posetilac> GetAll() => new(_posetioci);
 
         public Posetilac? GetById(string brojClanskeKarte)
         {

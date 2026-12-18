@@ -3,6 +3,7 @@ using Core.DAO;
 using Core.Models;
 using Core.Validation;
 using Core.Utils;
+using Core.Observer;
 
 namespace Core.Controllers
 {
@@ -122,5 +123,11 @@ namespace Core.Controllers
         {
             return _dao.GetAll();
         }
+
+        public void Subscribe(IObserver observer) =>
+            _dao.PosetilacSubject.Subscribe(observer);
+
+        public void Unsubscribe(IObserver observer) =>
+            _dao.PosetilacSubject.Unsubscribe(observer);
     }
 }

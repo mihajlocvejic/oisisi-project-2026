@@ -6,6 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Threading;
+using WpfClient.DTO;
 
 namespace WpfClient
 {
@@ -25,6 +26,7 @@ namespace WpfClient
 
             AutoriGrid.Connect(_context.AutorController);
             KnjigeGrid.Connect(_context.KnjigaController);
+            PosetiociGrid.Connect(_context.PosetilacController);
 
             Loaded += (sender, e) =>
             {
@@ -111,6 +113,49 @@ namespace WpfClient
             DateTime now = DateTime.Now;
             DateStatus.Content = now.ToString("dd.MM.yyyy.");
             TimeStatus.Content = now.ToString("HH:mm:ss");
+        }
+
+        private void AddVisitor_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (EntityTabs.SelectedItem != PosetiociTab)
+                return;
+
+            var dialog = new WpfClient.Views.Posetilac.PosetilacDialog(
+                _context.PosetilacController,
+                _context.AdresaController)
+            {
+                Owner = this
+            };
+
+            dialog.ShowDialog();
+        }
+
+        private void EditVisitor_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (EntityTabs.SelectedItem != PosetiociTab)
+                return;
+
+            if (PosetiociGrid.SelectedItem is not PosetilacDTO selected)
+            {
+                MessageBox.Show("Prvo izaberi posetioca za izmenu.");
+                return;
+            }
+
+            var posetilac = _context.PosetilacController
+                .GetById(selected.BrojClanskeKarte);
+
+            if (posetilac == null)
+                return;
+
+            var dialog = new WpfClient.Views.Posetilac.PosetilacDialog(
+                _context.PosetilacController,
+                _context.AdresaController,
+                posetilac)
+            {
+                Owner = this
+            };
+
+            dialog.ShowDialog();
         }
     }
 }
