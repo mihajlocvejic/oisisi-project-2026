@@ -18,7 +18,8 @@ public partial class PosetilacDialog : Window
     private DateTime? _datumRodjenja;
 
     public PosetilacDialog(PosetilacController posetilacController,
-        AdresaController adresaController, PosetilacModel? postojeci = null)
+        AdresaController adresaController, KnjigaController knjigaController,
+        PosetilacModel? postojeci = null)
     {
         InitializeComponent();
         _posetilacController = posetilacController;
@@ -46,6 +47,7 @@ public partial class PosetilacDialog : Window
             GodinaClanstvaTextBox.Text = postojeci.GodinaClanstva.ToString();
             StatusComboBox.SelectedItem = postojeci.Status;
             AdresaComboBox.SelectedItem = postojeci.Adresa;
+            InitializeEditTabs(postojeci, knjigaController);
         }
 
         _datumRodjenja = DatumRodjenjaPicker.SelectedDate;
@@ -64,6 +66,29 @@ public partial class PosetilacDialog : Window
         StatusComboBox.SelectionChanged += (_, _) => ValidateForm();
         AdresaComboBox.SelectionChanged += (_, _) => AddressChanged();
         AddressChanged();
+    }
+
+    private void InitializeEditTabs(PosetilacModel posetilac, KnjigaController knjigaController)
+    {
+        // Ista forma se koristi za dodavanje i za tab Informacije pri izmeni.
+        AddFormHost.Content = null;
+        AddFormHost.Visibility = Visibility.Collapsed;
+        InformationForm.MaxWidth = 620;
+        InformationTab.Content = InformationForm;
+        EditTabs.Visibility = Visibility.Visible;
+        EditTabs.SelectedItem = InformationTab;
+        Width = 900;
+        MinWidth = 700;
+
+        var kupovine = posetilac.Kupovine.Select(kupovina =>
+            new KupljenaKnjigaDTO(kupovina, knjigaController.GetByISBN(kupovina.ISBN))).ToList();
+        var zelje = posetilac.ListaZeljaISBN.Select(isbn =>
+            new ZeljenaKnjigaDTO(isbn, knjigaController.GetByISBN(isbn))).ToList();
+
+        KupovineGrid.ItemsSource = kupovine;
+        ZeljeGrid.ItemsSource = zelje;
+        KupovineCount.Text = kupovine.Count == 0 ? "Posetilac nema kupovina." : $"Broj kupovina: {kupovine.Count}";
+        ZeljeCount.Text = zelje.Count == 0 ? "Lista želja je prazna." : $"Broj knjiga na listi želja: {zelje.Count}";
     }
 
     private void InputChanged(object sender, TextChangedEventArgs e)
