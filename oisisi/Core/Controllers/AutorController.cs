@@ -36,10 +36,27 @@ namespace Core.Controllers
         }
 
         public bool AddWithAddress(Autor autor, AdresaController addresses, out string error)
+            => SaveWithAddress(null, autor, addresses, out error);
+
+        public bool UpdateWithAddress(string id, Autor autor, AdresaController addresses, out string error)
+        {
+            error = "Izabrani autor nije pronađen ili je promenjen broj lične karte.";
+            if (!AutorValidator.IsValidIdentityCard(id) || !AutorValidator.IsValid(autor)
+                || !EntityComparison.SameIdentifier(id, autor.BrojLicneKarte) || GetById(id) == null)
+                return false;
+            if (IsPublisherChief(id) && autor.GodineIskustva < 5)
+            {
+                error = "Šef izdavača mora imati najmanje pet godina iskustva.";
+                return false;
+            }
+            return SaveWithAddress(id, autor, addresses, out error);
+        }
+
+        private bool SaveWithAddress(string? id, Autor autor, AdresaController addresses, out string error)
         {
             error = "Proverite podatke autora.";
             if (!AutorValidator.IsValid(autor)) return false;
-            if (_dao.GetById(autor.BrojLicneKarte) != null)
+            if (id == null && _dao.GetById(autor.BrojLicneKarte) != null)
             {
                 error = "Autor sa tim brojem lične karte već postoji.";
                 return false;
@@ -54,7 +71,7 @@ namespace Core.Controllers
             try
             {
                 autor.Adresa = address!;
-                saved = Add(autor);
+                saved = id == null ? Add(autor) : Update(id, autor);
                 error = saved ? string.Empty : "Autor nije sačuvan.";
                 return saved;
             }

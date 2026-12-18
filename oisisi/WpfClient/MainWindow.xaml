@@ -8,6 +8,8 @@
         WindowStartupLocation="CenterScreen">
 
     <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Properties" CanExecute="Edit_CanExecute"
+                        Executed="Edit_Executed"/>
         <CommandBinding Command="ApplicationCommands.New" CanExecute="New_CanExecute"
                         Executed="New_Executed"/>
         <CommandBinding Command="ApplicationCommands.Find"
@@ -60,7 +62,7 @@
             </MenuItem>
 
             <MenuItem Header="Edit">
-                <MenuItem Header="Edit"/>
+                <MenuItem Header="Edit" Command="ApplicationCommands.Properties"/>
                 <MenuItem Header="Delete"/>
             </MenuItem>
 
