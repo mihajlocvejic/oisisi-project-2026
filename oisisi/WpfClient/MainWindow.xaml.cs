@@ -46,84 +46,160 @@ namespace WpfClient
 
         private void New_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
-            e.CanExecute = AutoriTab?.IsSelected == true;
+            e.CanExecute = AutoriTab?.IsSelected == true
+                || PosetiociTab?.IsSelected == true;
         }
 
         private void New_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            if (!AutoriTab.IsSelected) return;
-            ShowAuthorDialog(null);
+            if (PosetiociTab.IsSelected)
+            {
+                ShowVisitorDialog(null);
+                return;
+            }
+
+            if (AutoriTab.IsSelected)
+                ShowAuthorDialog(null);
         }
 
         private void Delete_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
-            e.CanExecute = AutoriTab?.IsSelected == true && AutoriGrid.SelectedItem is DTO.AutorDTO;
+            e.CanExecute = AutoriTab?.IsSelected == true
+                && AutoriGrid.SelectedItem is DTO.AutorDTO;
         }
 
         private void Delete_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            if (!AutoriTab.IsSelected || AutoriGrid.SelectedItem is not DTO.AutorDTO row) return;
+            if (!AutoriTab.IsSelected ||
+                AutoriGrid.SelectedItem is not DTO.AutorDTO row)
+            {
+                return;
+            }
 
             const string title = "Brisanje autora";
-            string question = $"Da li želite da obrišete autora {row.Ime} {row.Prezime} " +
+            string question =
+                $"Da li želite da obrišete autora {row.Ime} {row.Prezime} " +
                 $"(broj lične karte: {row.BrojLicneKarte})?\n\n" +
                 "Veze sa knjigama i izdavačima biće uklonjene. Knjige ostaju u sistemu.";
-            if (MessageBox.Show(this, question, title, MessageBoxButton.YesNo,
-                MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+
+            if (MessageBox.Show(
+                    this,
+                    question,
+                    title,
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning,
+                    MessageBoxResult.No) != MessageBoxResult.Yes)
+            {
                 return;
+            }
 
             try
             {
                 if (!_context.AutorController.Remove(row.BrojLicneKarte))
                 {
                     AutoriGrid.Update();
-                    MessageBox.Show(this, "Autor nije obrisan. Proverite izabrani red.", title,
-                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(
+                        this,
+                        "Autor nije obrisan. Proverite izabrani red.",
+                        title,
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
                 }
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            catch (Exception ex) when (
+                ex is IOException or UnauthorizedAccessException)
             {
-                MessageBox.Show(this, "Nisu sačuvane sve izmene. Proverite pristup CSV datotekama " +
-                    "i stanje autora i izdavača.", title, MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    this,
+                    "Nisu sačuvane sve izmene. Proverite pristup CSV datotekama " +
+                    "i stanje autora i izdavača.",
+                    title,
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
         }
 
         private void Edit_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
-            e.CanExecute = AutoriTab?.IsSelected == true && AutoriGrid.SelectedItem is DTO.AutorDTO;
+            e.CanExecute =
+                (AutoriTab?.IsSelected == true &&
+                 AutoriGrid.SelectedItem is DTO.AutorDTO)
+                ||
+                (PosetiociTab?.IsSelected == true &&
+                 PosetiociGrid.SelectedItem is PosetilacDTO);
         }
 
         private void Edit_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            if (!AutoriTab.IsSelected || AutoriGrid.SelectedItem is not DTO.AutorDTO row) return;
-            var author = _context.AutorController.GetById(row.BrojLicneKarte);
-            if (author == null)
+            if (PosetiociTab.IsSelected &&
+                PosetiociGrid.SelectedItem is PosetilacDTO visitorRow)
             {
-                AutoriGrid.Update();
-                MessageBox.Show(this, "Izabrani autor više ne postoji.");
+                var visitor = _context.PosetilacController
+                    .GetById(visitorRow.BrojClanskeKarte);
+
+                if (visitor != null)
+                    ShowVisitorDialog(visitor);
+
                 return;
             }
-            ShowAuthorDialog(author);
+
+            if (AutoriTab.IsSelected &&
+                AutoriGrid.SelectedItem is DTO.AutorDTO authorRow)
+            {
+                var author = _context.AutorController
+                    .GetById(authorRow.BrojLicneKarte);
+
+                if (author == null)
+                {
+                    AutoriGrid.Update();
+                    MessageBox.Show(this, "Izabrani autor više ne postoji.");
+                    return;
+                }
+
+                ShowAuthorDialog(author);
+            }
         }
 
         private void ShowAuthorDialog(Core.Models.Autor? author)
         {
-            var dialog = new Views.Autor.AutorWindow(_context.AutorController, _context.AdresaController, author)
+            var dialog = new Views.Autor.AutorWindow(
+                _context.AutorController,
+                _context.AdresaController,
+                author)
             {
                 Owner = this
             };
+
+            dialog.ShowDialog();
+        }
+
+        private void ShowVisitorDialog(Core.Models.Posetilac? visitor)
+        {
+            var dialog = new Views.Posetilac.PosetilacDialog(
+                _context.PosetilacController,
+                _context.AdresaController,
+                visitor)
+            {
+                Owner = this
+            };
+
             dialog.ShowDialog();
         }
 
         private void EntityTabs_SelectionChanged(
             object sender, SelectionChangedEventArgs e)
         {
-            if (e.OriginalSource != EntityTabs) return;
+            if (e.OriginalSource != EntityTabs)
+                return;
 
             if (e.RemovedItems.Contains(AutoriTab))
                 AutoriGrid.UnselectAll();
+
             if (e.RemovedItems.Contains(KnjigeTab))
                 KnjigeGrid.UnselectAll();
+
+            if (e.RemovedItems.Contains(PosetiociTab))
+                PosetiociGrid.UnselectAll();
 
             UpdateActiveTabStatus();
         }
@@ -192,49 +268,6 @@ namespace WpfClient
             DateTime now = DateTime.Now;
             DateStatus.Content = now.ToString("dd.MM.yyyy.");
             TimeStatus.Content = now.ToString("HH:mm:ss");
-        }
-
-        private void AddVisitor_Executed(object sender, ExecutedRoutedEventArgs e)
-        {
-            if (EntityTabs.SelectedItem != PosetiociTab)
-                return;
-
-            var dialog = new WpfClient.Views.Posetilac.PosetilacDialog(
-                _context.PosetilacController,
-                _context.AdresaController)
-            {
-                Owner = this
-            };
-
-            dialog.ShowDialog();
-        }
-
-        private void EditVisitor_Executed(object sender, ExecutedRoutedEventArgs e)
-        {
-            if (EntityTabs.SelectedItem != PosetiociTab)
-                return;
-
-            if (PosetiociGrid.SelectedItem is not PosetilacDTO selected)
-            {
-                MessageBox.Show("Prvo izaberi posetioca za izmenu.");
-                return;
-            }
-
-            var posetilac = _context.PosetilacController
-                .GetById(selected.BrojClanskeKarte);
-
-            if (posetilac == null)
-                return;
-
-            var dialog = new WpfClient.Views.Posetilac.PosetilacDialog(
-                _context.PosetilacController,
-                _context.AdresaController,
-                posetilac)
-            {
-                Owner = this
-            };
-
-            dialog.ShowDialog();
         }
     }
 }
