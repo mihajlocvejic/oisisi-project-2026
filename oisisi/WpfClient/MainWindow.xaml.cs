@@ -14,6 +14,7 @@ namespace WpfClient
 {
     public partial class MainWindow : Window
     {
+        public static readonly RoutedUICommand VisitorAuthorsCommand = new("Autori sa liste želja", nameof(VisitorAuthorsCommand), typeof(MainWindow));
         public static readonly RoutedUICommand AuthorVisitorsCommand = new("Posetioci autora", nameof(AuthorVisitorsCommand), typeof(MainWindow));
         public static readonly RoutedUICommand OpenVisitorsCommand = new("Posetioci", nameof(OpenVisitorsCommand), typeof(MainWindow));
         public static readonly RoutedUICommand OpenBooksCommand = new("Knjige", nameof(OpenBooksCommand), typeof(MainWindow));
@@ -330,6 +331,20 @@ namespace WpfClient
         private void OpenAuthors_Click(object sender, RoutedEventArgs e)
         {
             EntityTabs.SelectedItem = AutoriTab;
+        }
+
+        private void VisitorAuthors_CanExecute(object sender, CanExecuteRoutedEventArgs e) =>
+            e.CanExecute = PosetiociTab?.IsSelected == true && PosetiociGrid.SelectedItem is PosetilacDTO;
+
+        private void VisitorAuthors_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (!PosetiociTab.IsSelected || PosetiociGrid.SelectedItem is not PosetilacDTO visitor)
+                return;
+
+            var authors = _context.KnjigaController.GetAutoriSaListeZelja(visitor.BrojClanskeKarte)
+                .Select(a => new AutorDTO(a)).ToList();
+            var dialog = new Views.Autor.PosetilacAutoriWindow(visitor, authors) { Owner = this };
+            dialog.ShowDialog();
         }
 
         private void AuthorVisitors_CanExecute(object sender, CanExecuteRoutedEventArgs e) =>
