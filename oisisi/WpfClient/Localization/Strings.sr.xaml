@@ -201,4 +201,17 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="WishlistCount" xml:space="preserve">Broj knjiga na listi zelja: {0}</sys:String>
     <sys:String x:Key="WishlistRollbackFailed" xml:space="preserve">Vraćanje liste želja nije uspelo. Proverite CSV datoteke.</sys:String>
     <sys:String x:Key="Yes" xml:space="preserve">Da</sys:String>
+    <sys:String x:Key="AddAuthor" xml:space="preserve">Dodaj autora</sys:String>
+    <sys:String x:Key="Author" xml:space="preserve">Autor</sys:String>
+    <sys:String x:Key="AuthorLinkFailed" xml:space="preserve">Izmena autora nije uspela. Proverite pristup CSV datoteci.</sys:String>
+    <sys:String x:Key="AuthorLinkNotChanged" xml:space="preserve">Veza nije izmenjena. Proverite izabranu knjigu i autora.</sys:String>
+    <sys:String x:Key="AuthorRequired" xml:space="preserve">Autor *</sys:String>
+    <sys:String x:Key="AuthorsCountLabel" xml:space="preserve">Autori ({0})</sys:String>
+    <sys:String x:Key="NoRegisteredAuthors" xml:space="preserve">Nema registrovanih autora.</sys:String>
+    <sys:String x:Key="RemoveAuthor" xml:space="preserve">Ukloni autora</sys:String>
+    <sys:String x:Key="RemoveAuthorQuestion" xml:space="preserve">Ukloniti autora {0} {1} sa knjige „{2}“?</sys:String>
+    <sys:String x:Key="RemoveAuthorTitle" xml:space="preserve">Uklanjanje autora</sys:String>
+    <sys:String x:Key="RemoveSelectedAuthor" xml:space="preserve">Ukloni izabranog autora</sys:String>
+    <sys:String x:Key="SelectAuthor" xml:space="preserve">Izaberite autora</sys:String>
+    <sys:String x:Key="SelectAuthorTitle" xml:space="preserve">Odaberi autora</sys:String>
 </ResourceDictionary>

@@ -60,6 +60,24 @@
                          AutomationProperties.Name="{DynamicResource Publisher}" DisplayMemberPath="Naziv"/>
 
                 <TextBlock x:Name="AutoriLabel" Grid.Row="7" Text="{DynamicResource OptionalAuthors}" Margin="0,6"/>
+                <DockPanel Grid.Row="7" Grid.Column="1" x:Name="AutorPanel" Visibility="Collapsed" Margin="0,4">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button x:Name="DodajAutora" Content="+" Width="30" Margin="6,0,0,0"
+                                ToolTip="{DynamicResource AddAuthor}" AutomationProperties.Name="{DynamicResource AddAuthor}" Click="DodajAutora_Click"/>
+                        <Button x:Name="UkloniAutora" Content="−" Width="30" Margin="4,0,0,0"
+                                ToolTip="{DynamicResource RemoveSelectedAuthor}" AutomationProperties.Name="{DynamicResource RemoveAuthor}"
+                                Click="UkloniAutora_Click"/>
+                    </StackPanel>
+                    <ComboBox x:Name="PovezaniAutori" AutomationProperties.Name="{DynamicResource Author}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock ToolTip="{Binding BrojLicneKarte}">
+                                    <Run Text="{Binding Ime, Mode=OneWay}"/> <Run Text="{Binding Prezime, Mode=OneWay}"/>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </DockPanel>
                 <ListBox x:Name="AutoriListBox" Grid.Row="7" Grid.Column="1" Height="126" Margin="0,4"
                          AutomationProperties.Name="{DynamicResource Authors}" SelectionMode="Multiple">
                     <ListBox.ItemTemplate>
