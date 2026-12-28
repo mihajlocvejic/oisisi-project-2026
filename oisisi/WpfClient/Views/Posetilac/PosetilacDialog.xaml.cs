@@ -147,6 +147,15 @@ public partial class PosetilacDialog : Window, IObserver
         dialog.ShowDialog();
     }
 
+    private void Kupovina_Click(object sender, RoutedEventArgs e)
+    {
+        if (_editingId == null || ZeljeGrid.SelectedItem is not ZeljenaKnjigaDTO knjiga)
+            return;
+
+        var dialog = new KupovinaDialog(_posetilacController, _editingId, knjiga) { Owner = this };
+        dialog.ShowDialog();
+    }
+
     private void RemoveWish_Click(object sender, RoutedEventArgs e)
     {
         if (_editingId == null || ZeljeGrid.SelectedItem is not ZeljenaKnjigaDTO knjiga)
