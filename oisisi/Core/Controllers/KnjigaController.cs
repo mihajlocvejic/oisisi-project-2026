@@ -79,37 +79,18 @@ namespace Core.Controllers
 
         public bool Remove(string isbn)
         {
-            if (!KnjigaValidator.IsValidISBN(isbn)
-                || _dao.GetByISBN(isbn) == null)
+            if (!KnjigaValidator.IsValidISBN(isbn) || _dao.GetByISBN(isbn) is not Knjiga knjiga)
                 return false;
 
-            try
-            {
-                _service.ObrisiKnjigu(isbn);
-
-                _kupovinaDAO.RemoveByISBN(isbn);
-
-                foreach (Posetilac posetilac in _posetilacDAO.GetAll())
-                {
-                    posetilac.ListaZeljaISBN.RemoveAll(k =>
-                        EntityComparison.SameISBN(k, isbn));
-
-                    posetilac.Kupovine = _kupovinaDAO.GetByPosetilac(
-                        posetilac.BrojClanskeKarte);
-
-                    posetilac.IzracunajProsecnuOcenu();
-                }
-
-                _posetilacDAO.Save();
-
-                RefreshPublisherBooks();
-
-                return true;
-            }
-            catch (InvalidOperationException)
-            {
-                return false;
-            }
+            using var batch = new Storage.CsvBatch();
+            _service.StageBookRemoval(batch, knjiga);
+            _kupovinaDAO.StageRemoval(batch, k => EntityComparison.SameISBN(k.ISBN, isbn));
+            _posetilacDAO.StageBookRemoval(batch, isbn);
+            batch.Commit();
+            RefreshPublisherBooks();
+            _dao.KnjigaSubject.NotifyObservers();
+            _posetilacDAO.PosetilacSubject.NotifyObservers();
+            return true;
         }
 
         public Knjiga? GetByISBN(string isbn) => _dao.GetByISBN(isbn);
