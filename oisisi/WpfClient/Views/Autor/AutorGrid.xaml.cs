@@ -5,17 +5,19 @@ using Core.Controllers;
 using Core.Observer;
 using Core.Utils;
 using WpfClient.DTO;
+using WpfClient.Utils;
 
 namespace WpfClient.Views.Autor;
 
 public partial class AutorGrid : DataGrid, IObserver
 {
     private AutorController? _controller;
-    private Predicate<AutorDTO> _filter = _ => true;
+    public GridPages<AutorDTO> Pages { get; }
     public ObservableCollection<AutorDTO> Autori { get; } = new();
 
     public AutorGrid()
     {
+        Pages = new(this, Autori, (left, right) => EntityComparison.SameIdentifier(left.BrojLicneKarte, right.BrojLicneKarte));
         InitializeComponent();
         Loaded += OnLoaded;
         Unloaded += (_, _) => _controller?.Unsubscribe(this);
@@ -40,7 +42,7 @@ public partial class AutorGrid : DataGrid, IObserver
     public void ApplySearch(string query)
     {
         var parts = query.Split(',', StringSplitOptions.TrimEntries);
-        _filter = parts switch
+        Pages.ApplySearch(parts switch
         {
             [""] => _ => true,
             [var surname] => a => a.Prezime.Contains(surname, StringComparison.CurrentCultureIgnoreCase),
@@ -48,8 +50,7 @@ public partial class AutorGrid : DataGrid, IObserver
                 a => a.Prezime.Contains(surname, StringComparison.CurrentCultureIgnoreCase)
                     && a.Ime.Contains(name, StringComparison.CurrentCultureIgnoreCase),
             _ => _ => false
-        };
-        Update();
+        });
     }
 
     public void Update()
@@ -57,17 +58,6 @@ public partial class AutorGrid : DataGrid, IObserver
         if (_controller == null)
             return;
 
-        string? selectedId = (SelectedItem as AutorDTO)?.BrojLicneKarte;
-        Autori.Clear();
-        foreach (var autor in _controller.GetAll())
-        {
-            var dto = new AutorDTO(autor);
-            if (_filter(dto))
-                Autori.Add(dto);
-        }
-
-        if (selectedId != null)
-            SelectedItem = Autori.FirstOrDefault(a =>
-                EntityComparison.SameIdentifier(a.BrojLicneKarte, selectedId));
+        Pages.SetRows(_controller.GetAll().Select(autor => new AutorDTO(autor)));
     }
 }
