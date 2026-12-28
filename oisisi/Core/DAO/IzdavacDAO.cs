@@ -58,11 +58,17 @@ namespace Core.DAO
             if (postojeci.Sifra != izdavac.Sifra)
                 return false;
 
+            var prethodniPodaci = (postojeci.Naziv, postojeci.SefIzdavaca, postojeci.Autori);
             postojeci.Naziv = izdavac.Naziv;
             postojeci.SefIzdavaca = izdavac.SefIzdavaca;
             postojeci.Autori = new List<Autor>(izdavac.Autori);
 
-            Save();
+            try { Save(); }
+            catch
+            {
+                (postojeci.Naziv, postojeci.SefIzdavaca, postojeci.Autori) = prethodniPodaci;
+                throw;
+            }
 
             return true;
         }
