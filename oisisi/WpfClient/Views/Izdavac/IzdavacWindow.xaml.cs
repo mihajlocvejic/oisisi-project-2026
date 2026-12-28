@@ -30,8 +30,21 @@ public partial class IzdavacWindow : Window
         BrojIzdavacaText.Text = L.Get("PublisherCount", izdavaci.Count);
     }
 
-    private void IzdavaciGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) =>
-        PostaviSefaButton.IsEnabled = IzdavaciGrid.SelectedItem is IzdavacDTO;
+    private void IzdavaciGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        bool selected = IzdavaciGrid.SelectedItem is IzdavacDTO;
+        PostaviSefaButton.IsEnabled = selected;
+        KnjigeButton.IsEnabled = selected;
+    }
+
+    private void Knjige_Click(object sender, RoutedEventArgs e)
+    {
+        if (IzdavaciGrid.SelectedItem is not IzdavacDTO izdavac) return;
+        var knjige = _controller.GetKnjigeIzdavaca(izdavac.Sifra)
+            .Select(k => new KnjigaDTO(k)).ToList();
+        var dialog = new IzdavacKnjigeWindow(izdavac, knjige) { Owner = this };
+        dialog.ShowDialog();
+    }
 
     private void PostaviSefa_Click(object sender, RoutedEventArgs e)
     {

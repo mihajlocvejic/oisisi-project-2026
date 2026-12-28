@@ -1,0 +1,15 @@
+using System.Windows;
+using WpfClient.DTO;
+
+namespace WpfClient.Views.Izdavac;
+
+public partial class IzdavacKnjigeWindow : Window
+{
+    public IzdavacKnjigeWindow(IzdavacDTO izdavac, List<KnjigaDTO> knjige)
+    {
+        InitializeComponent();
+        IzdavacText.Text = $"Izdavač: {izdavac.Naziv} ({izdavac.Sifra})";
+        KnjigeGrid.ItemsSource = knjige;
+        BrojKnjiga.Text = knjige.Count == 0 ? "Izdavač nema izdatih knjiga." : $"Broj knjiga: {knjige.Count}";
+    }
+}
