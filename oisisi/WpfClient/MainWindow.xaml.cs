@@ -271,19 +271,16 @@ namespace WpfClient
 
         private void Search_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            if (EntityTabs.SelectedContent is not DataGrid grid ||
-                !grid.Items.CanFilter)
-            {
-                return;
-            }
-
             string query = (e.Parameter as string)?.Trim() ?? string.Empty;
-
-            if (grid == PosetiociGrid)
+            if (PosetiociTab.IsSelected)
             {
                 PosetiociGrid.ApplySearch(query);
                 return;
             }
+
+            if (EntityTabs.SelectedContent is not DataGrid grid ||
+                !grid.Items.CanFilter)
+                return;
 
             var columns = grid.Columns
                 .OfType<DataGridBoundColumn>()
@@ -299,6 +296,12 @@ namespace WpfClient
                             query,
                             StringComparison.CurrentCultureIgnoreCase) == true);
         }
+
+        private void PreviousVisitorPage_Click(object sender, RoutedEventArgs e) =>
+            PosetiociGrid.PreviousPage();
+
+        private void NextVisitorPage_Click(object sender, RoutedEventArgs e) =>
+            PosetiociGrid.NextPage();
 
         private void OpenVisitors_Click(object sender, RoutedEventArgs e)
         {
