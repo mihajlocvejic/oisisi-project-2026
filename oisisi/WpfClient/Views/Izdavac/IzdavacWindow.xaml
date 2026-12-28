@@ -14,7 +14,7 @@
 
         <DataGrid x:Name="IzdavaciGrid"
                   AutoGenerateColumns="False" IsReadOnly="True"
-                  SelectionMode="Single" HeadersVisibility="Column"
+                  SelectionMode="Single" HeadersVisibility="Column" SelectionChanged="IzdavaciGrid_SelectionChanged"
                   ColumnWidth="*" RowHeight="30" ColumnHeaderHeight="34"
                   GridLinesVisibility="Horizontal"
                   HorizontalGridLinesBrush="#E2E6EB"
@@ -32,6 +32,8 @@
             <Button DockPanel.Dock="Right" Content="Zatvori" Width="95"
                     Padding="10,5" IsCancel="True" IsDefault="True"
                     Click="Close_Click"/>
+            <Button x:Name="PostaviSefaButton" DockPanel.Dock="Left" Content="Postavi sefa" Padding="10,5"
+                    Margin="0,0,12,0" IsEnabled="False" Click="PostaviSefa_Click"/>
             <TextBlock x:Name="BrojIzdavacaText" VerticalAlignment="Center"/>
         </DockPanel>
     </Grid>
