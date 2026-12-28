@@ -15,6 +15,11 @@ namespace WpfClient
     public partial class MainWindow : Window
     {
         public static readonly RoutedUICommand AuthorVisitorsCommand = new("Posetioci autora", nameof(AuthorVisitorsCommand), typeof(MainWindow));
+        public static readonly RoutedUICommand OpenVisitorsCommand = new("Posetioci", nameof(OpenVisitorsCommand), typeof(MainWindow));
+        public static readonly RoutedUICommand OpenBooksCommand = new("Knjige", nameof(OpenBooksCommand), typeof(MainWindow));
+        public static readonly RoutedUICommand OpenAuthorsCommand = new("Autori", nameof(OpenAuthorsCommand), typeof(MainWindow));
+        public static readonly RoutedUICommand OpenPublishersCommand = new("Izdavaci", nameof(OpenPublishersCommand), typeof(MainWindow));
+        public static readonly RoutedUICommand CompareVisitorsCommand = new("Poredjenje posetilaca", nameof(CompareVisitorsCommand), typeof(MainWindow));
         private readonly ApplicationContext _context;
         private readonly DispatcherTimer _timer = new();
 
