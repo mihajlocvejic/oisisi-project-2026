@@ -109,11 +109,15 @@ namespace ConsoleClient.Views
             foreach (Izdavac izdavac in izdavaci)
             {
 
-                Console.WriteLine(izdavac);
+                var autori = _controller.GetAutoriIzdavaca(izdavac.Sifra);
+                var sef = izdavac.SefIzdavaca;
+                var imeSefa = sef == null ? "Nije postavljen" : $"{sef.Ime} {sef.Prezime}";
+                Console.WriteLine($"{izdavac.Sifra} | {izdavac.Naziv} | Sef: {imeSefa} | " +
+                    $"Broj autora: {autori.Count} | Broj knjiga: {izdavac.Knjige.Count}");
 
                 Console.WriteLine("Autori:");
 
-                foreach (Autor autor in izdavac.Autori)
+                foreach (Autor autor in autori)
                 {
                     Console.WriteLine($"  - {autor.Ime} {autor.Prezime}");
                 }
