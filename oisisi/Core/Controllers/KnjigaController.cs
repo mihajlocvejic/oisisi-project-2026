@@ -132,6 +132,20 @@ namespace Core.Controllers
             return _dao.GetAll().Where(k => !isbns.Any(isbn => EntityComparison.SameISBN(k.ISBN, isbn))).ToList();
         }
 
+        public List<Autor> GetAutoriSaListeZelja(string brojClanskeKarte)
+        {
+            var posetilac = _posetilacDAO.GetById(brojClanskeKarte);
+            if (posetilac == null)
+                return new();
+
+            return posetilac.ListaZeljaISBN
+                .SelectMany(_service.GetAutoriKnjige)
+                .DistinctBy(a => EntityComparison.IdentifierKey(a.BrojLicneKarte))
+                .OrderBy(a => a.Prezime)
+                .ThenBy(a => a.Ime)
+                .ToList();
+        }
+
         public List<Autor> GetAutoriKnjige(string isbn) => _service.GetAutoriKnjige(isbn);
         public List<string> GetAutoriZaKnjigu(string isbn) => _service.GetAutoriZaKnjigu(isbn);
         public bool AutorPostoji(string id) => AutorValidator.IsValidIdentityCard(id) && _service.AutorPostoji(id);
