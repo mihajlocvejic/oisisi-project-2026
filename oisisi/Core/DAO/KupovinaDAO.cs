@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Core.Models;
 using Core.Serialization;
 using Core.Utils;
@@ -113,12 +113,9 @@ namespace Core.DAO
 
         public void RemoveByPosetilac(string brojClanskeKarte)
         {
-            int removed = _kupovine.RemoveAll(k =>
-                EntityComparison.SameIdentifier(
-                    k.BrojClanskeKarte, brojClanskeKarte));
-
-            if (removed > 0)
-                Save();
+            using var batch = new Storage.CsvBatch();
+            StageRemoval(batch, k => EntityComparison.SameIdentifier(k.BrojClanskeKarte, brojClanskeKarte));
+            batch.Commit();
         }
 
         internal void StageRemoval(Storage.CsvBatch batch, Predicate<Kupovina> matches)

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Core.DAO;
 using Core.Models;
 using Core.Validation;
@@ -102,18 +102,24 @@ namespace Core.Controllers
             if (posetilac == null)
                 return false;
 
-            _kupovinaDAO.RemoveByPosetilac(brojClanskeKarte);
+            using var batch = new Storage.CsvBatch();
+            _kupovinaDAO.StageRemoval(batch, k =>
+                EntityComparison.SameIdentifier(k.BrojClanskeKarte, posetilac.BrojClanskeKarte));
+            _dao.StageRemoval(batch, posetilac);
+            batch.Commit();
 
+            // These inverse links are rebuilt from the two CSV files on startup.
             foreach (Knjiga knjiga in _knjigaDAO.GetAll())
             {
                 knjiga.KupciClanskeKarte.RemoveAll(k =>
-                    EntityComparison.SameIdentifier(k, brojClanskeKarte));
-
+                    EntityComparison.SameIdentifier(k, posetilac.BrojClanskeKarte));
                 knjiga.ListaZeljaClanskeKarte.RemoveAll(k =>
-                    EntityComparison.SameIdentifier(k, brojClanskeKarte));
+                    EntityComparison.SameIdentifier(k, posetilac.BrojClanskeKarte));
             }
 
-            return _dao.Remove(brojClanskeKarte);
+            _dao.PosetilacSubject.NotifyObservers();
+            _knjigaDAO.KnjigaSubject.NotifyObservers();
+            return true;
         }
 
         public bool UpisiKupovinu(string brojClanskeKarte, string isbn, DateTime datum, int ocena)

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using Core.Models;
 using Core.Serialization;
@@ -94,9 +94,9 @@ namespace Core.DAO
             if (posetilac == null)
                 return false;
 
-            _posetioci.Remove(posetilac);
-            Save();
-
+            using var batch = new Storage.CsvBatch();
+            StageRemoval(batch, posetilac);
+            batch.Commit();
             PosetilacSubject.NotifyObservers();
             return true;
         }
@@ -108,6 +108,14 @@ namespace Core.DAO
             return _posetioci.FirstOrDefault(p =>
                 EntityComparison.SameIdentifier(
                     p.BrojClanskeKarte, brojClanskeKarte));
+        }
+
+        internal void StageRemoval(Storage.CsvBatch batch, Posetilac posetilac)
+        {
+            var remaining = GetAll();
+            if (!remaining.Remove(posetilac))
+                throw new InvalidOperationException("Posetilac nije pronadjen.");
+            batch.Stage(_fileName, remaining, () => _posetioci.Remove(posetilac));
         }
 
         internal void StageBookRemoval(Storage.CsvBatch batch, string isbn)
