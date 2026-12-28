@@ -73,8 +73,16 @@ Both students share the Core backend. The second checkpoint includes input valid
 - 8.30-8.31 - Publisher books and authors
 
 ### Shared work
-- 8.32 - Serbian and English localization (to be completed jointly)
+- 8.32 - Serbian and English localization for all currently merged WPF screens; extend translations to new screens before final submission.
 - Final integrated testing after both students' branches are merged.
+
+## Language
+
+Use **Jezik / Language** on the menu bar to switch between Serbian (Latin) and English while the application is running. The selected tab, filter and selection are retained. User data and CSV formats are not translated.
+
+- `WpfClient/Localization/Strings.sr.xaml` and `Strings.en.xaml` contain matching translation keys.
+- Use `{DynamicResource Key}` for XAML labels, `{Binding [Key], Source={x:Static loc:L.Strings}}` for data grid column headers, and `L.Get("Key", arguments)` for programmatically displayed messages.
+- Use `LocalizedMessageBox.Show` for application messages with translated buttons.
 
 ## Technologies
 

@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -23,7 +24,7 @@ public partial class DodajZeljuDialog : Window
     {
         var knjige = _controller.GetDostupneKnjigeZaZelju(_brojClanskeKarte);
         KnjigeList.ItemsSource = knjige;
-        Feedback.Text = knjige.Count == 0 ? "Nema knjiga koje se mogu dodati na listu zelja." : string.Empty;
+        Feedback.Text = knjige.Count == 0 ? L.Get("NoWishlistBooks") : string.Empty;
         DodajButton.IsEnabled = KnjigeList.SelectedItem is KnjigaModel;
     }
 
@@ -44,12 +45,12 @@ public partial class DodajZeljuDialog : Window
             else
             {
                 RefreshBooks();
-                Feedback.Text = "Izabrana knjiga vise nije dostupna za dodavanje.";
+                Feedback.Text = L.Get("WishUnavailable");
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Feedback.Text = "Cuvanje nije uspelo. Proverite pristup CSV datotekama.";
+            Feedback.Text = L.Get("SaveCsvFailed");
         }
     }
 }

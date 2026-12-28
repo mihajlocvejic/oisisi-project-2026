@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.Globalization;
 using System.IO;
 using System.Windows;
@@ -24,12 +25,13 @@ public partial class PosetilacDialog : Window, IObserver
         PosetilacModel? postojeci = null)
     {
         InitializeComponent();
+        DatumRodjenjaPicker.Language = L.DateLanguage;
         _posetilacController = posetilacController;
         _adresaController = adresaController;
         _knjigaController = knjigaController;
         _editingId = postojeci?.BrojClanskeKarte;
 
-        AdresaComboBox.Items.Add("Unesi novu adresu");
+        AdresaComboBox.Items.Add(L.Get("NewAddress"));
         foreach (var adresa in _adresaController.GetAll())
             AdresaComboBox.Items.Add(adresa);
         AdresaComboBox.SelectedIndex = 0;
@@ -39,7 +41,7 @@ public partial class PosetilacDialog : Window, IObserver
 
         if (postojeci != null)
         {
-            Title = "Izmena posetioca";
+            Title = L.Get("EditVisitor");
             BrojClanskeKarteTextBox.Text = postojeci.BrojClanskeKarte;
             BrojClanskeKarteTextBox.IsReadOnly = true;
             ImeTextBox.Text = postojeci.Ime;
@@ -104,11 +106,11 @@ public partial class PosetilacDialog : Window, IObserver
 
         KupovineGrid.ItemsSource = kupovine;
         ZeljeGrid.ItemsSource = zelje;
-        KupovineCount.Text = kupovine.Count == 0 ? "Posetilac nema kupovina." : $"Broj kupovina: {kupovine.Count}";
-        ZeljeCount.Text = zelje.Count == 0 ? "Lista zelja je prazna." : $"Broj knjiga na listi zelja: {zelje.Count}";
-        ProsecnaOcenaText.Text = $"Prosecna ocena: {posetilac.ProsecnaOcena:F2}";
+        KupovineCount.Text = kupovine.Count == 0 ? L.Get("NoPurchases") : L.Get("PurchaseCount", kupovine.Count);
+        ZeljeCount.Text = zelje.Count == 0 ? L.Get("EmptyWishlist") : L.Get("WishlistCount", zelje.Count);
+        ProsecnaOcenaText.Text = L.Get("AverageRatingValue", posetilac.ProsecnaOcena);
         decimal ukupnaPotrosnja = posetilac.Kupovine.Sum(k => _knjigaController.GetByISBN(k.ISBN)?.Cena ?? 0m);
-        UkupnaPotrosnjaText.Text = $"Ukupna potrosnja: {ukupnaPotrosnja:N2}";
+        UkupnaPotrosnjaText.Text = L.Get("TotalSpent", ukupnaPotrosnja);
         PonistiKupovinuButton.IsEnabled = KupovineGrid.SelectedItem is KupljenaKnjigaDTO;
     }
 
@@ -129,12 +131,12 @@ public partial class PosetilacDialog : Window, IObserver
         try
         {
             if (!_posetilacController.PonistiKupovinu(_editingId, kupovina.Id))
-                MessageBox.Show(this, "Kupovina nije pronadena.", "Greska", MessageBoxButton.OK, MessageBoxImage.Warning);
+                LocalizedMessageBox.Show(this, L.Get("PurchaseMissing"), L.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            MessageBox.Show(this, "Ponistavanje kupovine nije uspelo. Proverite pristup CSV datotekama.",
-                "Greska", MessageBoxButton.OK, MessageBoxImage.Error);
+            LocalizedMessageBox.Show(this, L.Get("CancelPurchaseFailed"),
+                L.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -161,8 +163,8 @@ public partial class PosetilacDialog : Window, IObserver
         if (_editingId == null || ZeljeGrid.SelectedItem is not ZeljenaKnjigaDTO knjiga)
             return;
 
-        const string title = "Uklanjanje knjige sa liste želja";
-        if (MessageBox.Show(this, $"Ukloniti knjigu „{knjiga.Naziv}“ (ISBN {knjiga.ISBN}) sa liste želja?",
+        string title = L.Get("RemoveWishTitle");
+        if (LocalizedMessageBox.Show(this, L.Get("RemoveWishQuestion", knjiga.Naziv, knjiga.ISBN),
                 title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
             return;
 
@@ -171,13 +173,13 @@ public partial class PosetilacDialog : Window, IObserver
             if (!_posetilacController.RemoveZelja(_editingId, knjiga.ISBN))
             {
                 Update();
-                MessageBox.Show(this, "Knjigu nije moguće ukloniti sa liste želja.", title,
+                LocalizedMessageBox.Show(this, L.Get("RemoveWishFailed"), title,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            MessageBox.Show(this, "Čuvanje nije uspelo. Proverite pristup CSV datotekama i pokušajte ponovo.",
+            LocalizedMessageBox.Show(this, L.Get("SaveRetry"),
                 title, MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -187,7 +189,7 @@ public partial class PosetilacDialog : Window, IObserver
         if (e.OriginalSource is DatePickerTextBox date)
         {
             _datumRodjenja = DateTime.TryParseExact(date.Text.Trim(),
-                ["d.M.yyyy", "d.M.yyyy."], CultureInfo.InvariantCulture,
+                ["d.M.yyyy", "d.M.yyyy.", "d/M/yyyy"], CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out DateTime datum) ? datum : null;
         }
         ValidateForm();
@@ -213,7 +215,7 @@ public partial class PosetilacDialog : Window, IObserver
         string error = form.Validate();
         if (error.Length == 0 && _editingId == null &&
             _posetilacController.GetById(form.BrojClanskeKarte) != null)
-            error = "Posetilac sa tim brojem članske karte već postoji.";
+            error = L.Get("DuplicateVisitor");
 
         Feedback.Text = error;
         Confirm.IsEnabled = error.Length == 0;
@@ -240,7 +242,7 @@ public partial class PosetilacDialog : Window, IObserver
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Feedback.Text = "Čuvanje nije uspelo. Proverite pristup CSV datotekama i pokušajte ponovo.";
+            Feedback.Text = L.Get("SaveRetry");
         }
     }
 }

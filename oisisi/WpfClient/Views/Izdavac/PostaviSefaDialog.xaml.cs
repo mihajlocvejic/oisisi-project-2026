@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -19,7 +20,7 @@ public partial class PostaviSefaDialog : Window
         IzdavacText.Text = naziv;
         var kandidati = _controller.GetKandidatiZaSefa(sifra);
         KandidatiGrid.ItemsSource = kandidati;
-        Feedback.Text = kandidati.Count == 0 ? "Izdavac nema autora izdatih knjiga." : string.Empty;
+        Feedback.Text = kandidati.Count == 0 ? L.Get("NoPublisherAuthors") : string.Empty;
     }
 
     private void KandidatiGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) =>
@@ -33,12 +34,12 @@ public partial class PostaviSefaDialog : Window
             if (_controller.PostaviSefa(_sifra, autor.BrojLicneKarte, out string error))
                 DialogResult = true;
             else
-                MessageBox.Show(this, error, "Greska", MessageBoxButton.OK, MessageBoxImage.Error);
+                LocalizedMessageBox.Show(this, L.PublisherError(error), L.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            MessageBox.Show(this, "Cuvanje nije uspelo. Proverite pristup CSV datotekama.",
-                "Greska", MessageBoxButton.OK, MessageBoxImage.Error);
+            LocalizedMessageBox.Show(this, L.Get("SaveCsvFailed"),
+                L.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 }

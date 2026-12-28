@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.Windows;
 using WpfClient.DTO;
 
@@ -8,7 +9,7 @@ public partial class UkloniAutoraDialog : Window
     public UkloniAutoraDialog(AutorDTO autor, string naslov)
     {
         InitializeComponent();
-        Pitanje.Text = $"Ukloniti autora {autor.Ime} {autor.Prezime} sa knjige „{naslov}“?";
+        Pitanje.Text = L.Get("RemoveAuthorQuestion", autor.Ime, autor.Prezime, naslov);
     }
 
     private void Confirm_Click(object sender, RoutedEventArgs e) => DialogResult = true;

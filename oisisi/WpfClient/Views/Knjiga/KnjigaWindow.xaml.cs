@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.Globalization;
 using System.IO;
 using System.Windows;
@@ -36,7 +37,7 @@ public partial class KnjigaWindow : Window, IObserver
         }
         else
         {
-            Title = "Izmena knjige";
+            Title = L.Get("EditBook");
             ISBNTextBox.Text = _postojeca.ISBN;
             ISBNTextBox.IsReadOnly = true;
             NazivTextBox.Text = _postojeca.Naziv;
@@ -66,7 +67,7 @@ public partial class KnjigaWindow : Window, IObserver
 
         var autori = _knjigaController.GetAutoriKnjige(_postojeca.ISBN)
             .Select(a => new AutorDTO(a)).ToList();
-        AutoriLabel.Text = autori.Count > 1 ? $"Autori ({autori.Count})" : "Autor *";
+        AutoriLabel.Text = autori.Count > 1 ? L.Get("AuthorsCountLabel", autori.Count) : L.Get("AuthorRequired");
         PovezaniAutori.ItemsSource = autori;
         PovezaniAutori.SelectedIndex = autori.Count == 0 ? -1 : 0;
         PovezaniAutori.IsEnabled = autori.Count > 1;
@@ -102,13 +103,13 @@ public partial class KnjigaWindow : Window, IObserver
         try
         {
             if (!sacuvaj())
-                Feedback.Text = "Veza nije izmenjena. Proverite izabranu knjigu i autora.";
+                Feedback.Text = L.Get("AuthorLinkNotChanged");
             else
                 ValidateForm();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Feedback.Text = "Izmena autora nije uspela. Proverite pristup CSV datoteci.";
+            Feedback.Text = L.Get("AuthorLinkFailed");
         }
     }
 
@@ -120,12 +121,12 @@ public partial class KnjigaWindow : Window, IObserver
 
         string error = form.Validate();
         if (error.Length == 0 && _postojeca == null && _knjigaController.GetByISBN(form.ISBN) != null)
-            error = "Knjiga sa tim ISBN brojem već postoji.";
+            error = L.Get("DuplicateBook");
         if (error.Length == 0 && _izdavacController.GetById(form.SifraIzdavaca!) == null)
-            error = "Izabrani izdavač ne postoji.";
+            error = L.Get("PublisherMissing");
         if (error.Length == 0 && _postojeca == null && AutoriListBox.SelectedItems
             .Cast<AutorModel>().Any(a => !_knjigaController.AutorPostoji(a.BrojLicneKarte)))
-            error = "Izabrani autor ne postoji.";
+            error = L.Get("AuthorMissing");
 
         Feedback.Text = error;
         Confirm.IsEnabled = error.Length == 0;
@@ -149,11 +150,11 @@ public partial class KnjigaWindow : Window, IObserver
             if (saved)
                 DialogResult = true;
             else
-                Feedback.Text = "Knjiga nije sačuvana. Proverite ISBN i ostale podatke.";
+                Feedback.Text = L.Get("BookSaveFailed");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Feedback.Text = "Čuvanje nije uspelo. Proverite pristup CSV datotekama i pokušajte ponovo.";
+            Feedback.Text = L.Get("SaveRetry");
         }
     }
 }

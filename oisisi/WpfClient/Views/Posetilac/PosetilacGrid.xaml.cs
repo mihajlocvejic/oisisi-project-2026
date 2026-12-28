@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+using WpfClient.Localization;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Numerics;
 using System.Windows;
@@ -25,7 +26,7 @@ public partial class PosetilacGrid : DataGrid, IObserver, INotifyPropertyChanged
     public ObservableCollection<PosetilacDTO> Posetioci { get; } = new();
     public bool CanGoPrevious => _page > 1;
     public bool CanGoNext => _page < _totalPages;
-    public string PageLabel => $"Strana {_page}/{_totalPages}";
+    public string PageLabel => L.Get("PageLabel", _page, _totalPages);
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public PosetilacGrid()
@@ -35,6 +36,9 @@ public partial class PosetilacGrid : DataGrid, IObserver, INotifyPropertyChanged
         Unloaded += (_, _) => _controller?.Unsubscribe(this);
         Sorting += OnSorting;
     }
+
+    public void RefreshPageLabel() =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(PageLabel)));
 
     public void Connect(PosetilacController controller)
     {

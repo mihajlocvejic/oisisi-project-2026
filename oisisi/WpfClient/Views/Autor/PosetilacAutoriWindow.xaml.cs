@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.Windows;
 using System.Windows.Controls;
 using WpfClient.DTO;
@@ -9,12 +10,12 @@ public partial class PosetilacAutoriWindow : Window
     public PosetilacAutoriWindow(PosetilacDTO visitor, List<AutorDTO> authors)
     {
         InitializeComponent();
-        PosetilacText.Text = $"Posetilac: {visitor.Ime} {visitor.Prezime} ({visitor.BrojClanskeKarte})";
+        PosetilacText.Text = L.Get("VisitorLabel", visitor.Ime, visitor.Prezime, visitor.BrojClanskeKarte);
         ResultsGrid.ItemsSource = authors;
         SearchText.IsEnabled = authors.Count > 0;
         ResultCount.Text = authors.Count == 0
-            ? "Na listi želja nema knjiga sa dodeljenim autorima."
-            : $"Broj autora: {authors.Count}";
+            ? L.Get("NoWishlistAuthors")
+            : L.Get("AuthorCountValue", authors.Count);
     }
 
     private void SearchText_Changed(object sender, TextChangedEventArgs e)
@@ -24,7 +25,7 @@ public partial class PosetilacAutoriWindow : Window
             ($"{a.Ime} {a.Prezime}".Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
              a.Email.Contains(query, StringComparison.OrdinalIgnoreCase));
         ResultCount.Text = ResultsGrid.Items.Count == 0
-            ? "Nema rezultata pretrage."
-            : $"Broj autora: {ResultsGrid.Items.Count}";
+            ? L.Get("NoSearchResults")
+            : L.Get("AuthorCountValue", ResultsGrid.Items.Count);
     }
 }

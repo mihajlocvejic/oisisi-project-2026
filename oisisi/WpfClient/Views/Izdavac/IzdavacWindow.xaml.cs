@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using Core.Controllers;
 using System.Linq;
 using System.Windows;
@@ -26,7 +27,7 @@ public partial class IzdavacWindow : Window
 
         IzdavaciGrid.ItemsSource = izdavaci;
         IzdavaciGrid.SelectedItem = izdavaci.FirstOrDefault(i => i.Sifra == selected);
-        BrojIzdavacaText.Text = $"Broj izdavača: {izdavaci.Count}";
+        BrojIzdavacaText.Text = L.Get("PublisherCount", izdavaci.Count);
     }
 
     private void IzdavaciGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)

@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -23,7 +24,7 @@ public partial class DodajKnjiguAutoruDialog : Window
     {
         var books = _books.GetDostupneKnjigeAutoru(_authorId);
         BooksList.ItemsSource = books;
-        Feedback.Text = books.Count == 0 ? "Nema knjiga za dodavanje." : string.Empty;
+        Feedback.Text = books.Count == 0 ? L.Get("NoBooksToAdd") : string.Empty;
         Confirm.IsEnabled = BooksList.SelectedItem is KnjigaModel;
     }
 
@@ -40,12 +41,12 @@ public partial class DodajKnjiguAutoruDialog : Window
             else
             {
                 RefreshBooks();
-                Feedback.Text = "Knjiga nije dostupna za dodavanje.";
+                Feedback.Text = L.Get("BookUnavailable");
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Feedback.Text = "Cuvanje nije uspelo. Proverite pristup CSV datotekama.";
+            Feedback.Text = L.Get("SaveCsvFailed");
         }
     }
 }

@@ -1,0 +1,236 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="AboutMenu" xml:space="preserve">_O aplikaciji</sys:String>
+    <sys:String x:Key="AboutText" xml:space="preserve">Informacioni sistem uprave sajma knjiga
+Verzija 1.0
+
+Aplikacija namenjena referentima sajma knjiga za upravljanje posetiocima, autorima, knjigama i izdavačima.
+
+Autori:
+
+Mihajlo Cvejić – student treće godine Računarstva i automatike na Fakultetu tehničkih nauka u Novom Sadu. U projektu radi na posetiocima, kupovinama, izdavačima i zajedničkoj serijalizaciji.
+
+Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu radi na autorima, knjigama, adresama i vezama autora i knjiga.</sys:String>
+    <sys:String x:Key="AboutTitle" xml:space="preserve">O aplikaciji</sys:String>
+    <sys:String x:Key="Add" xml:space="preserve">Dodaj</sys:String>
+    <sys:String x:Key="AddBook" xml:space="preserve">Dodaj knjigu</sys:String>
+    <sys:String x:Key="AddWishTitle" xml:space="preserve">Dodavanje knjige na listu zelja</sys:String>
+    <sys:String x:Key="Address" xml:space="preserve">Adresa</sys:String>
+    <sys:String x:Key="AppTitle" xml:space="preserve">Sajam knjiga</sys:String>
+    <sys:String x:Key="AssignChief" xml:space="preserve">Postavi sefa</sys:String>
+    <sys:String x:Key="AssignChiefTitle" xml:space="preserve">Postavljanje sefa izdavaca</sys:String>
+    <sys:String x:Key="AssignPublisherChief" xml:space="preserve">Postavi za sefa izdavaca</sys:String>
+    <sys:String x:Key="AuthorCount" xml:space="preserve">Broj autora</sys:String>
+    <sys:String x:Key="AuthorIdQuestion" xml:space="preserve">(broj lične karte: {0})?
+
+</sys:String>
+    <sys:String x:Key="AuthorLabel" xml:space="preserve">Autor: {0} {1}</sys:String>
+    <sys:String x:Key="AuthorMissing" xml:space="preserve">Izabrani autor ne postoji.</sys:String>
+    <sys:String x:Key="AuthorRelations" xml:space="preserve">Veze sa knjigama i izdavačima biće uklonjene. Knjige ostaju u sistemu.</sys:String>
+    <sys:String x:Key="AuthorVisitors" xml:space="preserve">Posetioci autora</sys:String>
+    <sys:String x:Key="AuthorVisitorsMenu" xml:space="preserve">Posetioci a_utora</sys:String>
+    <sys:String x:Key="Authors" xml:space="preserve">Autori</sys:String>
+    <sys:String x:Key="AuthorsMenu" xml:space="preserve">_Autori</sys:String>
+    <sys:String x:Key="AuthorsRemain" xml:space="preserve">Autori ostaju u sistemu.</sys:String>
+    <sys:String x:Key="AverageRating" xml:space="preserve">Prosecna ocena</sys:String>
+    <sys:String x:Key="AverageRatingValue" xml:space="preserve">Prosecna ocena: {0:F2}</sys:String>
+    <sys:String x:Key="BirthDate" xml:space="preserve">Datum rođenja</sys:String>
+    <sys:String x:Key="BookCount" xml:space="preserve">Broj knjiga</sys:String>
+    <sys:String x:Key="BookIsbnQuestion" xml:space="preserve">(ISBN: {0})?
+
+</sys:String>
+    <sys:String x:Key="BookMissing" xml:space="preserve">Knjiga nije pronađena</sys:String>
+    <sys:String x:Key="BookRelations" xml:space="preserve">Biće uklonjene i kupovine, unosi na listama želja i veze sa autorima. </sys:String>
+    <sys:String x:Key="BookSaveFailed" xml:space="preserve">Knjiga nije sačuvana. Proverite ISBN i ostale podatke.</sys:String>
+    <sys:String x:Key="BookUnavailable" xml:space="preserve">Knjiga nije dostupna za dodavanje.</sys:String>
+    <sys:String x:Key="Books" xml:space="preserve">Knjige</sys:String>
+    <sys:String x:Key="BooksMenu" xml:space="preserve">_Knjige</sys:String>
+    <sys:String x:Key="BothWished" xml:space="preserve">Obe knjige na listi zelja</sys:String>
+    <sys:String x:Key="BoughtFirstNotSecond" xml:space="preserve">Kupili prvu, nisu drugu</sys:String>
+    <sys:String x:Key="Cancel" xml:space="preserve">Odustani</sys:String>
+    <sys:String x:Key="CancelPurchase" xml:space="preserve">Ponisti kupovinu</sys:String>
+    <sys:String x:Key="CancelPurchaseFailed" xml:space="preserve">Ponistavanje kupovine nije uspelo. Proverite pristup CSV datotekama.</sys:String>
+    <sys:String x:Key="CancelPurchaseQuestion" xml:space="preserve">Da li zelite da ponistite kupovinu knjige "{0}"?</sys:String>
+    <sys:String x:Key="CancelPurchaseTitle" xml:space="preserve">Ponistavanje kupovine</sys:String>
+    <sys:String x:Key="CardNumber" xml:space="preserve">Broj članske karte</sys:String>
+    <sys:String x:Key="ChiefExperience" xml:space="preserve">Sef izdavaca mora imati najmanje 5 godina iskustva.</sys:String>
+    <sys:String x:Key="ChiefIneligible" xml:space="preserve">Izabrani autor nije izdavao knjige kod ovog izdavaca.</sys:String>
+    <sys:String x:Key="ChiefNotAssigned" xml:space="preserve">Nije postavljen</sys:String>
+    <sys:String x:Key="ChiefSaveFailed" xml:space="preserve">Sef izdavaca nije sacuvan.</sys:String>
+    <sys:String x:Key="City" xml:space="preserve">Grad</sys:String>
+    <sys:String x:Key="Close" xml:space="preserve">Zatvori</sys:String>
+    <sys:String x:Key="CloseMenu" xml:space="preserve">_Zatvori</sys:String>
+    <sys:String x:Key="Code" xml:space="preserve">Šifra</sys:String>
+    <sys:String x:Key="Comment" xml:space="preserve">Komentar</sys:String>
+    <sys:String x:Key="Compare" xml:space="preserve">Uporedi</sys:String>
+    <sys:String x:Key="CompareVisitors" xml:space="preserve">Poredjenje posetilaca po dve knjige</sys:String>
+    <sys:String x:Key="CompareVisitorsCommand" xml:space="preserve">Poredjenje posetilaca</sys:String>
+    <sys:String x:Key="CompareVisitorsMenu" xml:space="preserve">Po_redjenje posetilaca</sys:String>
+    <sys:String x:Key="Confirm" xml:space="preserve">Potvrdi</sys:String>
+    <sys:String x:Key="Country" xml:space="preserve">Država</sys:String>
+    <sys:String x:Key="Delete" xml:space="preserve">Obriši</sys:String>
+    <sys:String x:Key="DeleteAuthor" xml:space="preserve">Brisanje autora</sys:String>
+    <sys:String x:Key="DeleteAuthorQuestion" xml:space="preserve">Da li želite da obrišete autora {0} {1} </sys:String>
+    <sys:String x:Key="DeleteBook" xml:space="preserve">Brisanje knjige</sys:String>
+    <sys:String x:Key="DeleteBookQuestion" xml:space="preserve">Da li želite da obrišete knjigu „{0}“ </sys:String>
+    <sys:String x:Key="DeleteFailed" xml:space="preserve">Brisanje nije završeno. Proverite izabrani red.</sys:String>
+    <sys:String x:Key="DeleteMenu" xml:space="preserve">_Obriši</sys:String>
+    <sys:String x:Key="DeleteVisitor" xml:space="preserve">Brisanje posetioca</sys:String>
+    <sys:String x:Key="DeleteVisitorQuestion" xml:space="preserve">Da li želite da obrišete posetioca {0} {1} </sys:String>
+    <sys:String x:Key="DuplicateAuthor" xml:space="preserve">Autor sa tim brojem lične karte već postoji.</sys:String>
+    <sys:String x:Key="DuplicateBook" xml:space="preserve">Knjiga sa tim ISBN brojem već postoji.</sys:String>
+    <sys:String x:Key="DuplicateVisitor" xml:space="preserve">Posetilac sa tim brojem članske karte već postoji.</sys:String>
+    <sys:String x:Key="Edit" xml:space="preserve">Izmeni</sys:String>
+    <sys:String x:Key="EditAuthor" xml:space="preserve">Izmena autora</sys:String>
+    <sys:String x:Key="EditBook" xml:space="preserve">Izmena knjige</sys:String>
+    <sys:String x:Key="EditMenu" xml:space="preserve">_Izmena</sys:String>
+    <sys:String x:Key="EditVisitor" xml:space="preserve">Izmena posetioca</sys:String>
+    <sys:String x:Key="Email" xml:space="preserve">E-mail</sys:String>
+    <sys:String x:Key="EmptyWishlist" xml:space="preserve">Lista zelja je prazna.</sys:String>
+    <sys:String x:Key="Error" xml:space="preserve">Greska</sys:String>
+    <sys:String x:Key="Experience" xml:space="preserve">Godine iskustva</sys:String>
+    <sys:String x:Key="FileMenu" xml:space="preserve">_Datoteka</sys:String>
+    <sys:String x:Key="FirstBook" xml:space="preserve">Prva knjiga</sys:String>
+    <sys:String x:Key="FirstName" xml:space="preserve">Ime</sys:String>
+    <sys:String x:Key="Genre" xml:space="preserve">Žanr</sys:String>
+    <sys:String x:Key="HelpMenu" xml:space="preserve">_Pomoć</sys:String>
+    <sys:String x:Key="HouseNumber" xml:space="preserve">Broj</sys:String>
+    <sys:String x:Key="ISBN" xml:space="preserve">ISBN</sys:String>
+    <sys:String x:Key="ISBNRequired" xml:space="preserve">ISBN *</sys:String>
+    <sys:String x:Key="IdentityNumber" xml:space="preserve">Broj lične karte</sys:String>
+    <sys:String x:Key="Information" xml:space="preserve">Informacije</sys:String>
+    <sys:String x:Key="InvalidAddress" xml:space="preserve">Izaberite adresu ili popunite sva polja nove adrese bez znaka |.</sys:String>
+    <sys:String x:Key="InvalidBirthDate" xml:space="preserve">Unesite ispravan datum rođenja do današnjeg dana.</sys:String>
+    <sys:String x:Key="InvalidCard" xml:space="preserve">Broj članske karte mora biti u formatu SK-1-2026.</sys:String>
+    <sys:String x:Key="InvalidEmail" xml:space="preserve">Unesite ispravnu e-mail adresu.</sys:String>
+    <sys:String x:Key="InvalidExperience" xml:space="preserve">Unesite broj godina iskustva od 0 do {0}.</sys:String>
+    <sys:String x:Key="InvalidGenre" xml:space="preserve">Unesite žanr knjige bez znaka |.</sys:String>
+    <sys:String x:Key="InvalidId" xml:space="preserve">Unesite broj lične karte bez znaka |.</sys:String>
+    <sys:String x:Key="InvalidIsbn" xml:space="preserve">Unesite ispravan ISBN-10 ili ISBN-13.</sys:String>
+    <sys:String x:Key="InvalidMembershipYear" xml:space="preserve">Godina članstva mora biti pozitivan ceo broj.</sys:String>
+    <sys:String x:Key="InvalidName" xml:space="preserve">Unesite ime i prezime bez znaka |.</sys:String>
+    <sys:String x:Key="InvalidPages" xml:space="preserve">Broj strana mora biti pozitivan ceo broj.</sys:String>
+    <sys:String x:Key="InvalidPhone" xml:space="preserve">Telefon mora imati 6–15 cifara i može početi znakom +.</sys:String>
+    <sys:String x:Key="InvalidPrice" xml:space="preserve">Cena mora biti nenegativan broj, npr. {0} (bez separatora hiljada).</sys:String>
+    <sys:String x:Key="InvalidPublicationYear" xml:space="preserve">Godina izdanja mora biti između 1450. i {0}.</sys:String>
+    <sys:String x:Key="InvalidPurchaseDate" xml:space="preserve">Unesite datum do danas u formatu dd.MM.yyyy.</sys:String>
+    <sys:String x:Key="InvalidTitle" xml:space="preserve">Unesite naziv knjige bez znaka |.</sys:String>
+    <sys:String x:Key="InvalidVisitorBirthDate" xml:space="preserve">Unesite ispravan datum rođenja, najkasnije današnji datum.</sys:String>
+    <sys:String x:Key="LanguageMenu" xml:space="preserve">_Jezik</sys:String>
+    <sys:String x:Key="LastName" xml:space="preserve">Prezime</sys:String>
+    <sys:String x:Key="LinkMissing" xml:space="preserve">Veza autora i knjige ne postoji.</sys:String>
+    <sys:String x:Key="Management" xml:space="preserve">Uprava sajma knjiga</sys:String>
+    <sys:String x:Key="MembershipYear" xml:space="preserve">Godina članstva</sys:String>
+    <sys:String x:Key="Name" xml:space="preserve">Naziv</sys:String>
+    <sys:String x:Key="NewAddress" xml:space="preserve">Unesi novu adresu</sys:String>
+    <sys:String x:Key="NewAuthor" xml:space="preserve">Dodavanje autora</sys:String>
+    <sys:String x:Key="NewBook" xml:space="preserve">Dodavanje knjige</sys:String>
+    <sys:String x:Key="NewMenu" xml:space="preserve">_Novo</sys:String>
+    <sys:String x:Key="NewVisitor" xml:space="preserve">Dodavanje posetioca</sys:String>
+    <sys:String x:Key="Next" xml:space="preserve">Sledeća</sys:String>
+    <sys:String x:Key="No" xml:space="preserve">Ne</sys:String>
+    <sys:String x:Key="NoBooksToAdd" xml:space="preserve">Nema knjiga za dodavanje.</sys:String>
+    <sys:String x:Key="NoPublisherAuthors" xml:space="preserve">Izdavac nema autora izdatih knjiga.</sys:String>
+    <sys:String x:Key="NoPurchases" xml:space="preserve">Posetilac nema kupovina.</sys:String>
+    <sys:String x:Key="NoWishlistBooks" xml:space="preserve">Nema knjiga koje se mogu dodati na listu zelja.</sys:String>
+    <sys:String x:Key="Notice" xml:space="preserve">Obavestenje</sys:String>
+    <sys:String x:Key="OK" xml:space="preserve">U redu</sys:String>
+    <sys:String x:Key="OpenMenu" xml:space="preserve">_Otvori</sys:String>
+    <sys:String x:Key="OptionalAuthors" xml:space="preserve">Autori (opciono)</sys:String>
+    <sys:String x:Key="PageLabel" xml:space="preserve">Strana {0}/{1}</sys:String>
+    <sys:String x:Key="Pages" xml:space="preserve">Broj strana</sys:String>
+    <sys:String x:Key="Phone" xml:space="preserve">Telefon</sys:String>
+    <sys:String x:Key="Previous" xml:space="preserve">Prethodna</sys:String>
+    <sys:String x:Key="Price" xml:space="preserve">Cena</sys:String>
+    <sys:String x:Key="PriceHint" xml:space="preserve">Unesite cenu bez separatora hiljada</sys:String>
+    <sys:String x:Key="PublicationYear" xml:space="preserve">Godina izdanja</sys:String>
+    <sys:String x:Key="Publisher" xml:space="preserve">Izdavač</sys:String>
+    <sys:String x:Key="PublisherChief" xml:space="preserve">Šef izdavača</sys:String>
+    <sys:String x:Key="PublisherCount" xml:space="preserve">Broj izdavača: {0}</sys:String>
+    <sys:String x:Key="PublisherMissing" xml:space="preserve">Izabrani izdavač ne postoji.</sys:String>
+    <sys:String x:Key="PublisherName" xml:space="preserve">Naziv</sys:String>
+    <sys:String x:Key="Publishers" xml:space="preserve">Izdavači</sys:String>
+    <sys:String x:Key="PublishersMenu" xml:space="preserve">_Izdavači</sys:String>
+    <sys:String x:Key="Purchase" xml:space="preserve">Kupovina</sys:String>
+    <sys:String x:Key="PurchaseBook" xml:space="preserve">Kupovina knjige</sys:String>
+    <sys:String x:Key="PurchaseCount" xml:space="preserve">Broj kupovina: {0}</sys:String>
+    <sys:String x:Key="PurchaseDate" xml:space="preserve">Datum kupovine</sys:String>
+    <sys:String x:Key="PurchaseDateRequired" xml:space="preserve">Datum kupovine *</sys:String>
+    <sys:String x:Key="PurchaseMissing" xml:space="preserve">Kupovina nije pronadena.</sys:String>
+    <sys:String x:Key="PurchaseSaveFailed" xml:space="preserve">Upis nije uspeo. Proverite pristup CSV datotekama i pokušajte ponovo.</sys:String>
+    <sys:String x:Key="PurchaseUnavailable" xml:space="preserve">Proverite da li je knjiga još na listi želja i da li je već kupljena.</sys:String>
+    <sys:String x:Key="Purchased" xml:space="preserve">Kupljene</sys:String>
+    <sys:String x:Key="Rating" xml:space="preserve">Ocena</sys:String>
+    <sys:String x:Key="RatingRequired" xml:space="preserve">Ocena *</sys:String>
+    <sys:String x:Key="RelatedPurchases" xml:space="preserve">Povezane kupovine biće uklonjene.</sys:String>
+    <sys:String x:Key="Remove" xml:space="preserve">Ukloni</sys:String>
+    <sys:String x:Key="RemoveAuthorBookQuestion" xml:space="preserve">Da li zelite da uklonite knjigu "{0}" iz liste knjiga autora?</sys:String>
+    <sys:String x:Key="RemoveBook" xml:space="preserve">Ukloni knjigu</sys:String>
+    <sys:String x:Key="RemoveBookTitle" xml:space="preserve">Uklanjanje knjige</sys:String>
+    <sys:String x:Key="RemoveFailed" xml:space="preserve">Uklanjanje nije uspelo. Proverite pristup CSV datotekama.</sys:String>
+    <sys:String x:Key="RemoveWishFailed" xml:space="preserve">Knjigu nije moguće ukloniti sa liste želja.</sys:String>
+    <sys:String x:Key="RemoveWishHint" xml:space="preserve">Ukloni izabranu knjigu sa liste želja</sys:String>
+    <sys:String x:Key="RemoveWishQuestion" xml:space="preserve">Ukloniti knjigu „{0}“ (ISBN {1}) sa liste želja?</sys:String>
+    <sys:String x:Key="RemoveWishTitle" xml:space="preserve">Uklanjanje knjige sa liste želja</sys:String>
+    <sys:String x:Key="SaveCsvFailed" xml:space="preserve">Cuvanje nije uspelo. Proverite pristup CSV datotekama.</sys:String>
+    <sys:String x:Key="SaveError" xml:space="preserve">Greska pri cuvanju</sys:String>
+    <sys:String x:Key="SaveFailed" xml:space="preserve">Podaci nisu u potpunosti sacuvani. Proverite pristup CSV datotekama i pokusajte ponovo.</sys:String>
+    <sys:String x:Key="SaveMenu" xml:space="preserve">_Sačuvaj</sys:String>
+    <sys:String x:Key="SavePartial1" xml:space="preserve">Nisu sačuvane sve izmene. Proverite pristup CSV datotekama </sys:String>
+    <sys:String x:Key="SavePartial2" xml:space="preserve">i stanje povezanih podataka.</sys:String>
+    <sys:String x:Key="SaveRetry" xml:space="preserve">Čuvanje nije uspelo. Proverite pristup CSV datotekama i pokušajte ponovo.</sys:String>
+    <sys:String x:Key="Saved" xml:space="preserve">Podaci su uspešno sačuvani.</sys:String>
+    <sys:String x:Key="Search" xml:space="preserve">Pretraži</sys:String>
+    <sys:String x:Key="SearchActiveTable" xml:space="preserve">Pretraga aktivne tabele</sys:String>
+    <sys:String x:Key="SearchLabel" xml:space="preserve">Pretraga:</sys:String>
+    <sys:String x:Key="SecondBook" xml:space="preserve">Druga knjiga</sys:String>
+    <sys:String x:Key="SelectPublisher" xml:space="preserve">Izaberite izdavača.</sys:String>
+    <sys:String x:Key="SelectStatus" xml:space="preserve">Izaberite status posetioca.</sys:String>
+    <sys:String x:Key="Status" xml:space="preserve">Status</sys:String>
+    <sys:String x:Key="Street" xml:space="preserve">Ulica</sys:String>
+    <sys:String x:Key="TitleRequired" xml:space="preserve">Naziv *</sys:String>
+    <sys:String x:Key="TotalSpent" xml:space="preserve">Ukupna potrosnja: {0:N2}</sys:String>
+    <sys:String x:Key="VisitorCardQuestion" xml:space="preserve">(broj članske karte: {0})?
+
+</sys:String>
+    <sys:String x:Key="Visitors" xml:space="preserve">Posetioci</sys:String>
+    <sys:String x:Key="VisitorsMenu" xml:space="preserve">_Posetioci</sys:String>
+    <sys:String x:Key="WishUnavailable" xml:space="preserve">Izabrana knjiga vise nije dostupna za dodavanje.</sys:String>
+    <sys:String x:Key="Wishlist" xml:space="preserve">Želje</sys:String>
+    <sys:String x:Key="WishlistCount" xml:space="preserve">Broj knjiga na listi zelja: {0}</sys:String>
+    <sys:String x:Key="WishlistRollbackFailed" xml:space="preserve">Vraćanje liste želja nije uspelo. Proverite CSV datoteke.</sys:String>
+    <sys:String x:Key="Yes" xml:space="preserve">Da</sys:String>
+    <sys:String x:Key="AddAuthor" xml:space="preserve">Dodaj autora</sys:String>
+    <sys:String x:Key="Author" xml:space="preserve">Autor</sys:String>
+    <sys:String x:Key="AuthorLinkFailed" xml:space="preserve">Izmena autora nije uspela. Proverite pristup CSV datoteci.</sys:String>
+    <sys:String x:Key="AuthorLinkNotChanged" xml:space="preserve">Veza nije izmenjena. Proverite izabranu knjigu i autora.</sys:String>
+    <sys:String x:Key="AuthorRequired" xml:space="preserve">Autor *</sys:String>
+    <sys:String x:Key="AuthorsCountLabel" xml:space="preserve">Autori ({0})</sys:String>
+    <sys:String x:Key="NoRegisteredAuthors" xml:space="preserve">Nema registrovanih autora.</sys:String>
+    <sys:String x:Key="RemoveAuthor" xml:space="preserve">Ukloni autora</sys:String>
+    <sys:String x:Key="RemoveAuthorQuestion" xml:space="preserve">Ukloniti autora {0} {1} sa knjige „{2}“?</sys:String>
+    <sys:String x:Key="RemoveAuthorTitle" xml:space="preserve">Uklanjanje autora</sys:String>
+    <sys:String x:Key="RemoveSelectedAuthor" xml:space="preserve">Ukloni izabranog autora</sys:String>
+    <sys:String x:Key="SelectAuthor" xml:space="preserve">Izaberite autora</sys:String>
+    <sys:String x:Key="SelectAuthorTitle" xml:space="preserve">Odaberi autora</sys:String>
+    <sys:String x:Key="SearchVisitorsHint" xml:space="preserve">Prezime | Prezime, ime | Broj kartice, ime, prezime</sys:String>
+    <sys:String x:Key="SearchAuthorsHint" xml:space="preserve">Prezime ili prezime, ime</sys:String>
+    <sys:String x:Key="SearchBooksHint" xml:space="preserve">Deo naziva ili ISBN broja</sys:String>
+    <sys:String x:Key="VisitorAuthorsMenu" xml:space="preserve">Autori sa liste _želja</sys:String>
+    <sys:String x:Key="VisitorAuthors" xml:space="preserve">Autori sa liste želja</sys:String>
+    <sys:String x:Key="SearchAccess" xml:space="preserve">_Pretraga</sys:String>
+    <sys:String x:Key="SearchAuthorsReportHint" xml:space="preserve">Ime, prezime ili e-mail autora</sys:String>
+    <sys:String x:Key="SearchAuthorsReport" xml:space="preserve">Pretraga autora</sys:String>
+    <sys:String x:Key="VisitorLabel" xml:space="preserve">Posetilac: {0} {1} ({2})</sys:String>
+    <sys:String x:Key="NoWishlistAuthors" xml:space="preserve">Na listi želja nema knjiga sa dodeljenim autorima.</sys:String>
+    <sys:String x:Key="AuthorCountValue" xml:space="preserve">Broj autora: {0}</sys:String>
+    <sys:String x:Key="NoSearchResults" xml:space="preserve">Nema rezultata pretrage.</sys:String>
+    <sys:String x:Key="PublisherBooks" xml:space="preserve">Knjige izdavača</sys:String>
+    <sys:String x:Key="PublisherLabel" xml:space="preserve">Izdavač: {0} ({1})</sys:String>
+    <sys:String x:Key="NoPublisherBooks" xml:space="preserve">Izdavač nema izdatih knjiga.</sys:String>
+    <sys:String x:Key="BookCountValue" xml:space="preserve">Broj knjiga: {0}</sys:String>
+    <sys:String x:Key="PublisherAuthors" xml:space="preserve">Autori izdavača</sys:String>
+    <sys:String x:Key="SearchAllDisplayed" xml:space="preserve">Pretraga po svim prikazanim podacima</sys:String>
+    <sys:String x:Key="NoPublisherAuthorsLinked" xml:space="preserve">Izdavač nema povezanih autora.</sys:String>
+</ResourceDictionary>

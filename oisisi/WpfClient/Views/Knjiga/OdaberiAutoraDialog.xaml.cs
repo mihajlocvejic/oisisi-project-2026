@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.Windows;
 using System.Windows.Controls;
 using WpfClient.DTO;
@@ -13,7 +14,7 @@ public partial class OdaberiAutoraDialog : Window
         InitializeComponent();
         Autori.ItemsSource = autori;
         if (autori.Count == 0)
-            Opis.Text = "Nema registrovanih autora.";
+            Opis.Text = L.Get("NoRegisteredAuthors");
     }
 
     private void Autori_SelectionChanged(object sender, SelectionChangedEventArgs e) =>

@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using Core.Models;
 using Core.Validation;
 
@@ -9,19 +10,19 @@ public record AutorFormDTO(string Ime, string Prezime, string BrojLicneKarte,
     public string Validate()
     {
         if (!AutorValidator.IsValidText(Ime) || !AutorValidator.IsValidText(Prezime))
-            return "Unesite ime i prezime bez znaka |.";
+            return L.Get("InvalidName");
         if (!AutorValidator.IsValidIdentityCard(BrojLicneKarte))
-            return "Unesite broj lične karte bez znaka |.";
+            return L.Get("InvalidId");
         if (!AutorValidator.IsValidBirthDate(DatumRodjenja))
-            return "Unesite ispravan datum rođenja do današnjeg dana.";
+            return L.Get("InvalidBirthDate");
         if (!AutorValidator.IsValidPhone(Telefon))
-            return "Telefon mora imati 6–15 cifara i može početi znakom +.";
+            return L.Get("InvalidPhone");
         if (!AutorValidator.IsValidEmail(Email))
-            return "Unesite ispravnu e-mail adresu.";
+            return L.Get("InvalidEmail");
         if (!int.TryParse(Iskustvo, out int years) || !AutorValidator.IsValidExperience(years, DatumRodjenja))
-            return $"Unesite broj godina iskustva od 0 do {AutorValidator.GetAge(DatumRodjenja)}.";
+            return L.Get("InvalidExperience", AutorValidator.GetAge(DatumRodjenja));
         if (!AdresaValidator.IsValid(Adresa))
-            return "Izaberite adresu ili popunite sva polja nove adrese bez znaka |.";
+            return L.Get("InvalidAddress");
         return string.Empty;
     }
 

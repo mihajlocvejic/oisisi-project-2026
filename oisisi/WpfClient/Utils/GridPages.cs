@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows.Controls;
@@ -18,7 +19,10 @@ public sealed class GridPages<T> : INotifyPropertyChanged where T : class
 
     public bool CanGoPrevious => _page > 1;
     public bool CanGoNext => _page < TotalPages;
-    public string PageLabel => $"Strana {_page}/{TotalPages}";
+    public string PageLabel => L.Get("PageLabel", _page, TotalPages);
+
+    public void RefreshPageLabel() =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(PageLabel)));
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public GridPages(DataGrid grid, ObservableCollection<T> visible, Func<T, T, bool> sameId)
