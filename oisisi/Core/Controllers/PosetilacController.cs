@@ -181,6 +181,19 @@ namespace Core.Controllers
                 && _knjigaDAO.GetAll().Count > 0;
         }
 
+        public List<Knjiga> GetDostupneKnjigeZaZelju(string brojClanskeKarte)
+        {
+            Posetilac? posetilac = _dao.GetById(brojClanskeKarte);
+            if (posetilac == null)
+                return new List<Knjiga>();
+
+            var kupovine = _kupovinaDAO.GetByPosetilac(posetilac.BrojClanskeKarte);
+            return _knjigaDAO.GetAll()
+                .Where(knjiga => !kupovine.Any(k => EntityComparison.SameISBN(k.ISBN, knjiga.ISBN)) &&
+                    !posetilac.ListaZeljaISBN.Any(isbn => EntityComparison.SameISBN(isbn, knjiga.ISBN)))
+                .ToList();
+        }
+
         public bool AddZelja(string brojClanskeKarte, string isbn)
         {
             if (!PosetilacValidator.IsValidMembershipCard(brojClanskeKarte)
@@ -194,14 +207,26 @@ namespace Core.Controllers
                 return false;
 
             if (posetilac.ListaZeljaISBN.Exists(k =>
-                EntityComparison.SameISBN(k, knjiga.ISBN)))
+                EntityComparison.SameISBN(k, knjiga.ISBN)) ||
+                _kupovinaDAO.GetByPosetilac(posetilac.BrojClanskeKarte).Any(k =>
+                    EntityComparison.SameISBN(k.ISBN, knjiga.ISBN)))
                 return false;
 
             posetilac.ListaZeljaISBN.Add(knjiga.ISBN);
-            knjiga.ListaZeljaClanskeKarte.Add(posetilac.BrojClanskeKarte);
+            try
+            {
+                _dao.Save();
+            }
+            catch
+            {
+                posetilac.ListaZeljaISBN.Remove(knjiga.ISBN);
+                throw;
+            }
 
-            _dao.Save();
-
+            if (!knjiga.ListaZeljaClanskeKarte.Any(id =>
+                EntityComparison.SameIdentifier(id, posetilac.BrojClanskeKarte)))
+                knjiga.ListaZeljaClanskeKarte.Add(posetilac.BrojClanskeKarte);
+            _dao.PosetilacSubject.NotifyObservers();
             return true;
         }
 

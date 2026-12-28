@@ -131,6 +131,17 @@ public partial class PosetilacDialog : Window
         }
     }
 
+    private void DodajZelju_Click(object sender, RoutedEventArgs e)
+    {
+        if (_editingId == null)
+            return;
+
+        var dialog = new DodajZeljuDialog(_posetilacController, _editingId) { Owner = this };
+        if (dialog.ShowDialog() == true &&
+            _posetilacController.GetById(_editingId) is PosetilacModel posetilac)
+            RefreshBookLists(posetilac);
+    }
+
     private void InputChanged(object sender, TextChangedEventArgs e)
     {
         if (e.OriginalSource is DatePickerTextBox date)
