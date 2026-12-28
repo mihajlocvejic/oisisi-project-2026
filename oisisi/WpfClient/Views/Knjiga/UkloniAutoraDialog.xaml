@@ -1,0 +1,13 @@
+<Window x:Class="WpfClient.Views.Knjiga.UkloniAutoraDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Uklanjanje autora" WindowStartupLocation="CenterOwner"
+        Width="400" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False">
+    <StackPanel Margin="16">
+        <TextBlock x:Name="Pitanje" TextWrapping="Wrap" Margin="0,0,0,16"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="Confirm" Content="Potvrdi" Width="95" Margin="0,0,8,0" Click="Confirm_Click"/>
+            <Button Content="Odustani" Width="95" IsCancel="True" IsDefault="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

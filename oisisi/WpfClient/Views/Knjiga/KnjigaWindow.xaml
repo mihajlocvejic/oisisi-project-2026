@@ -64,6 +64,9 @@
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                         <Button x:Name="DodajAutora" Content="+" Width="30" Margin="6,0,0,0"
                                 ToolTip="Dodaj autora" AutomationProperties.Name="Dodaj autora" Click="DodajAutora_Click"/>
+                        <Button x:Name="UkloniAutora" Content="−" Width="30" Margin="4,0,0,0"
+                                ToolTip="Ukloni izabranog autora" AutomationProperties.Name="Ukloni autora"
+                                Click="UkloniAutora_Click"/>
                     </StackPanel>
                     <ComboBox x:Name="PovezaniAutori" AutomationProperties.Name="Autor">
                         <ComboBox.ItemTemplate>

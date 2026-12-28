@@ -71,6 +71,7 @@ public partial class KnjigaWindow : Window, IObserver
         PovezaniAutori.SelectedIndex = autori.Count == 0 ? -1 : 0;
         PovezaniAutori.IsEnabled = autori.Count > 1;
         DodajAutora.IsEnabled = autori.Count == 0;
+        UkloniAutora.IsEnabled = autori.Count > 0;
     }
 
     private void DodajAutora_Click(object sender, RoutedEventArgs e)
@@ -83,16 +84,31 @@ public partial class KnjigaWindow : Window, IObserver
         if (dialog.ShowDialog() != true || dialog.IzabraniAutor is not AutorDTO autor)
             return;
 
+        SacuvajVezu(() => _knjigaController.DodajAutoraNaKnjigu(autor.BrojLicneKarte, _postojeca.ISBN));
+    }
+
+    private void UkloniAutora_Click(object sender, RoutedEventArgs e)
+    {
+        if (_postojeca == null || PovezaniAutori.SelectedItem is not AutorDTO autor)
+            return;
+
+        var dialog = new UkloniAutoraDialog(autor, _postojeca.Naziv) { Owner = this };
+        if (dialog.ShowDialog() == true)
+            SacuvajVezu(() => _knjigaController.UkloniAutoraSaKnjige(autor.BrojLicneKarte, _postojeca.ISBN));
+    }
+
+    private void SacuvajVezu(Func<bool> sacuvaj)
+    {
         try
         {
-            if (!_knjigaController.DodajAutoraNaKnjigu(autor.BrojLicneKarte, _postojeca.ISBN))
-                Feedback.Text = "Autor nije dodat. Proverite izabranu knjigu i autora.";
+            if (!sacuvaj())
+                Feedback.Text = "Veza nije izmenjena. Proverite izabranu knjigu i autora.";
             else
                 ValidateForm();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Feedback.Text = "Dodavanje autora nije uspelo. Proverite pristup CSV datoteci.";
+            Feedback.Text = "Izmena autora nije uspela. Proverite pristup CSV datoteci.";
         }
     }
 
