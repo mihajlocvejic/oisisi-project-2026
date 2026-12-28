@@ -217,4 +217,13 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="SearchVisitorsHint" xml:space="preserve">Prezime | Prezime, ime | Broj kartice, ime, prezime</sys:String>
     <sys:String x:Key="SearchAuthorsHint" xml:space="preserve">Prezime ili prezime, ime</sys:String>
     <sys:String x:Key="SearchBooksHint" xml:space="preserve">Deo naziva ili ISBN broja</sys:String>
+    <sys:String x:Key="VisitorAuthorsMenu" xml:space="preserve">Autori sa liste _želja</sys:String>
+    <sys:String x:Key="VisitorAuthors" xml:space="preserve">Autori sa liste želja</sys:String>
+    <sys:String x:Key="SearchAccess" xml:space="preserve">_Pretraga</sys:String>
+    <sys:String x:Key="SearchAuthorsReportHint" xml:space="preserve">Ime, prezime ili e-mail autora</sys:String>
+    <sys:String x:Key="SearchAuthorsReport" xml:space="preserve">Pretraga autora</sys:String>
+    <sys:String x:Key="VisitorLabel" xml:space="preserve">Posetilac: {0} {1} ({2})</sys:String>
+    <sys:String x:Key="NoWishlistAuthors" xml:space="preserve">Na listi želja nema knjiga sa dodeljenim autorima.</sys:String>
+    <sys:String x:Key="AuthorCountValue" xml:space="preserve">Broj autora: {0}</sys:String>
+    <sys:String x:Key="NoSearchResults" xml:space="preserve">Nema rezultata pretrage.</sys:String>
 </ResourceDictionary>

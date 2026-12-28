@@ -217,4 +217,13 @@ Luka Gligorić - student at the Faculty of Technical Sciences in Novi Sad. Works
     <sys:String x:Key="SearchVisitorsHint" xml:space="preserve">Surname | Surname, first name | Card number, first name, surname</sys:String>
     <sys:String x:Key="SearchAuthorsHint" xml:space="preserve">Surname or surname, first name</sys:String>
     <sys:String x:Key="SearchBooksHint" xml:space="preserve">Part of title or ISBN</sys:String>
+    <sys:String x:Key="VisitorAuthorsMenu" xml:space="preserve">_Wishlist authors</sys:String>
+    <sys:String x:Key="VisitorAuthors" xml:space="preserve">Wishlist authors</sys:String>
+    <sys:String x:Key="SearchAccess" xml:space="preserve">_Search</sys:String>
+    <sys:String x:Key="SearchAuthorsReportHint" xml:space="preserve">Author first name, surname or email</sys:String>
+    <sys:String x:Key="SearchAuthorsReport" xml:space="preserve">Search authors</sys:String>
+    <sys:String x:Key="VisitorLabel" xml:space="preserve">Visitor: {0} {1} ({2})</sys:String>
+    <sys:String x:Key="NoWishlistAuthors" xml:space="preserve">No books with assigned authors on the wishlist.</sys:String>
+    <sys:String x:Key="AuthorCountValue" xml:space="preserve">Author count: {0}</sys:String>
+    <sys:String x:Key="NoSearchResults" xml:space="preserve">No search results.</sys:String>
 </ResourceDictionary>
