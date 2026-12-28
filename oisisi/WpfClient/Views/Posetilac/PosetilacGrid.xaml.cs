@@ -5,6 +5,7 @@ using Core.Controllers;
 using Core.Observer;
 using Core.Utils;
 using WpfClient.DTO;
+using WpfClient.Utils;
 
 namespace WpfClient.Views.Posetilac;
 
@@ -39,6 +40,13 @@ public partial class PosetilacGrid : DataGrid, IObserver
     {
         _controller?.Subscribe(this);
         Update();
+    }
+
+    public void ApplySearch(string? query)
+    {
+        var filter = PosetilacSearch.CreateFilter(query);
+        Items.Filter = string.IsNullOrWhiteSpace(query) ? null :
+            item => item is PosetilacDTO posetilac && filter(posetilac);
     }
 
     public void Update()

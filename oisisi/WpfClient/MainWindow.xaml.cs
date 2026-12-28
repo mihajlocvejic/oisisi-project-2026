@@ -279,6 +279,12 @@ namespace WpfClient
 
             string query = (e.Parameter as string)?.Trim() ?? string.Empty;
 
+            if (grid == PosetiociGrid)
+            {
+                PosetiociGrid.ApplySearch(query);
+                return;
+            }
+
             var columns = grid.Columns
                 .OfType<DataGridBoundColumn>()
                 .Where(column => column.Visibility == Visibility.Visible)
