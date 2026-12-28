@@ -116,6 +116,59 @@ namespace Core.Controllers
             return _dao.Remove(brojClanskeKarte);
         }
 
+        public bool UpisiKupovinu(string brojClanskeKarte, string isbn, DateTime datum, int ocena)
+        {
+            var kupovina = new Kupovina(0, brojClanskeKarte, isbn, datum.Date, ocena, string.Empty);
+            if (!KupovinaValidator.IsValid(kupovina))
+                return false;
+
+            var posetilac = _dao.GetById(brojClanskeKarte);
+            var knjiga = _knjigaDAO.GetByISBN(isbn);
+            if (posetilac == null || knjiga == null ||
+                !posetilac.ListaZeljaISBN.Any(i => EntityComparison.SameISBN(i, knjiga.ISBN)))
+                return false;
+
+            kupovina.BrojClanskeKarte = posetilac.BrojClanskeKarte;
+            kupovina.ISBN = knjiga.ISBN;
+            var kupovine = _kupovinaDAO.GetByPosetilac(posetilac.BrojClanskeKarte);
+            if (kupovine.Any(k => EntityComparison.SameISBN(k.ISBN, knjiga.ISBN)))
+                return false;
+
+            var stareZelje = posetilac.ListaZeljaISBN;
+            var stareKupovine = posetilac.Kupovine;
+            posetilac.ListaZeljaISBN = stareZelje.Where(i => !EntityComparison.SameISBN(i, knjiga.ISBN)).ToList();
+            kupovine.Add(kupovina);
+            posetilac.Kupovine = kupovine;
+            posetilac.IzracunajProsecnuOcenu();
+            bool sacuvan = false;
+            try
+            {
+                _dao.Save();
+                sacuvan = true;
+                _kupovinaDAO.Add(kupovina);
+            }
+            catch (Exception error)
+            {
+                posetilac.ListaZeljaISBN = stareZelje;
+                posetilac.Kupovine = stareKupovine;
+                posetilac.IzracunajProsecnuOcenu();
+                if (sacuvan)
+                {
+                    try { _dao.Save(); }
+                    catch (Exception rollbackError) { error.Data["RollbackError"] = rollbackError; }
+                }
+                throw;
+            }
+
+            // DAO dodeljuje ID prilikom upisa.
+            posetilac.Kupovine = _kupovinaDAO.GetByPosetilac(posetilac.BrojClanskeKarte);
+            knjiga.ListaZeljaClanskeKarte.RemoveAll(id => EntityComparison.SameIdentifier(id, posetilac.BrojClanskeKarte));
+            if (!knjiga.KupciClanskeKarte.Any(id => EntityComparison.SameIdentifier(id, posetilac.BrojClanskeKarte)))
+                knjiga.KupciClanskeKarte.Add(posetilac.BrojClanskeKarte);
+            _dao.PosetilacSubject.NotifyObservers();
+            return true;
+        }
+
         public bool PonistiKupovinu(string brojClanskeKarte, int kupovinaId)
         {
             Posetilac? posetilac = _dao.GetById(brojClanskeKarte);

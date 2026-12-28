@@ -43,8 +43,8 @@ namespace Core.DAO
                 kupovina.Komentar
             );
 
+            _serializer.ToCSV(_fileName, new List<Kupovina>(_kupovine) { nova });
             _kupovine.Add(nova);
-            Save();
         }
 
         public bool Update(int id, Kupovina kupovina)
