@@ -1,5 +1,6 @@
 ﻿using Core.DAO;
 using Core.Models;
+using Core.Services;
 using Core.Utils;
 using Core.Validation;
 using System.Collections.Generic;
@@ -12,15 +13,17 @@ namespace Core.Controllers
         private readonly IzdavacDAO _dao;
         private readonly AutorDAO _autorDAO;
         private readonly KnjigaDAO _knjigaDAO;
+        private readonly AutorKnjigaService _autorKnjigaService;
 
         public IzdavacController(
             IzdavacDAO dao,
             AutorDAO autorDAO,
-            KnjigaDAO knjigaDAO)
+            KnjigaDAO knjigaDAO, AutorKnjigaService autorKnjigaService)
         {
             _dao = dao;
             _autorDAO = autorDAO;
             _knjigaDAO = knjigaDAO;
+            _autorKnjigaService = autorKnjigaService;
         }
 
         public bool Add(Izdavac izdavac)
@@ -124,6 +127,38 @@ namespace Core.Controllers
         public List<Autor> GetAllAutori()
         {
             return _autorDAO.GetAll();
+        }
+
+        public List<Autor> GetKandidatiZaSefa(string sifra)
+        {
+            if (_dao.GetById(sifra) == null) return new List<Autor>();
+            // Kandidati su autori stvarno izdatih knjiga, a ne samo autori iz CSV liste izdavaca.
+            return GetKnjigeIzdavaca(sifra)
+                .SelectMany(k => _autorKnjigaService.GetAutoriKnjige(k.ISBN))
+                .DistinctBy(a => EntityComparison.IdentifierKey(a.BrojLicneKarte))
+                .ToList();
+        }
+
+        public bool PostaviSefa(string sifra, string brojLicneKarte, out string error)
+        {
+            error = "Izabrani autor nije izdavao knjige kod ovog izdavaca.";
+            var izdavac = _dao.GetById(sifra);
+            var autor = GetKandidatiZaSefa(sifra).FirstOrDefault(a =>
+                EntityComparison.SameIdentifier(a.BrojLicneKarte, brojLicneKarte));
+            if (izdavac == null || autor == null) return false;
+            if (autor.GodineIskustva < 5)
+            {
+                error = "Sef izdavaca mora imati najmanje 5 godina iskustva.";
+                return false;
+            }
+
+            var autori = new List<Autor>(izdavac.Autori);
+            if (!autori.Any(a => EntityComparison.SameIdentifier(a.BrojLicneKarte, autor.BrojLicneKarte)))
+                autori.Add(autor);
+            var updated = new Izdavac(izdavac.Sifra, izdavac.Naziv, autor, autori);
+            bool success = Update(izdavac.Sifra, updated);
+            error = success ? string.Empty : "Sef izdavaca nije sacuvan.";
+            return success;
         }
 
         public List<Knjiga> GetKnjigeIzdavaca(string sifra)

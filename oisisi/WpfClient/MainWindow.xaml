@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:WpfClient.Controls"
+        xmlns:local="clr-namespace:WpfClient"
         xmlns:authors="clr-namespace:WpfClient.Views.Autor"
         xmlns:books="clr-namespace:WpfClient.Views.Knjiga"
         xmlns:visitors="clr-namespace:WpfClient.Views.Posetilac"
@@ -20,7 +21,32 @@
                     Executed="New_Executed"/>
         <CommandBinding Command="ApplicationCommands.Find"
                     Executed="Search_Executed"/>
+        <CommandBinding Command="{x:Static local:MainWindow.AuthorVisitorsCommand}"
+                        CanExecute="AuthorVisitors_CanExecute" Executed="AuthorVisitors_Executed"/>
+        <CommandBinding Command="ApplicationCommands.Save" Executed="Save_Click"/>
+        <CommandBinding Command="ApplicationCommands.Close" Executed="Close_Click"/>
+        <CommandBinding Command="ApplicationCommands.Help" Executed="About_Click"/>
+        <CommandBinding Command="{x:Static local:MainWindow.OpenVisitorsCommand}" Executed="OpenVisitors_Click"/>
+        <CommandBinding Command="{x:Static local:MainWindow.OpenBooksCommand}" Executed="OpenBooks_Click"/>
+        <CommandBinding Command="{x:Static local:MainWindow.OpenAuthorsCommand}" Executed="OpenAuthors_Click"/>
+        <CommandBinding Command="{x:Static local:MainWindow.OpenPublishersCommand}" Executed="OpenPublishers_Click"/>
+        <CommandBinding Command="{x:Static local:MainWindow.CompareVisitorsCommand}" Executed="CompareVisitors_Click"/>
     </Window.CommandBindings>
+
+    <Window.InputBindings>
+        <KeyBinding Command="ApplicationCommands.Save" Key="S" Modifiers="Control"/>
+        <KeyBinding Command="ApplicationCommands.Close" Key="Q" Modifiers="Control"/>
+        <KeyBinding Command="ApplicationCommands.Help" Key="F1"/>
+        <KeyBinding Command="{x:Static local:MainWindow.OpenVisitorsCommand}" Key="D1" Modifiers="Control"/>
+        <KeyBinding Command="{x:Static local:MainWindow.OpenBooksCommand}" Key="D2" Modifiers="Control"/>
+        <KeyBinding Command="{x:Static local:MainWindow.OpenAuthorsCommand}" Key="D3" Modifiers="Control"/>
+        <KeyBinding Command="{x:Static local:MainWindow.OpenPublishersCommand}" Key="D4" Modifiers="Control"/>
+        <KeyBinding Command="{x:Static local:MainWindow.AuthorVisitorsCommand}" Key="D5" Modifiers="Control"/>
+        <KeyBinding Command="{x:Static local:MainWindow.CompareVisitorsCommand}" Key="D6" Modifiers="Control"/>
+        <KeyBinding Command="ApplicationCommands.New" Key="N" Modifiers="Control"/>
+        <KeyBinding Command="ApplicationCommands.Properties" Key="E" Modifiers="Control"/>
+        <KeyBinding Command="ApplicationCommands.Delete" Key="Delete"/>
+    </Window.InputBindings>
 
     <Window.Resources>
         <Style x:Key="MenuIconStyle" TargetType="TextBlock">
@@ -39,65 +65,83 @@
         </Grid.RowDefinitions>
 
         <Menu Grid.Row="0">
-            <MenuItem Header="File">
+            <MenuItem Header="_File">
                 <MenuItem.Icon>
                     <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE7C3;"/>
                 </MenuItem.Icon>
-                <MenuItem Header="New" Command="ApplicationCommands.New"
+                <MenuItem Header="_New" Command="ApplicationCommands.New" InputGestureText="Ctrl+N"
                           CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE710;"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="Save" Click="Save_Click">
+                <MenuItem Header="_Save" Command="ApplicationCommands.Save" InputGestureText="Ctrl+S"
+                              CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE74E;"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="Open">
+                <MenuItem Header="_Open">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE8E5;"/>
                     </MenuItem.Icon>
-                    <MenuItem Header="Posetioci" Click="OpenVisitors_Click">
+                    <MenuItem Header="_Posetioci" Command="{x:Static local:MainWindow.OpenVisitorsCommand}" InputGestureText="Ctrl+1"
+                              CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
                         <MenuItem.Icon>
                             <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE716;"/>
                         </MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="Knjige" Click="OpenBooks_Click">
+                    <MenuItem Header="_Knjige" Command="{x:Static local:MainWindow.OpenBooksCommand}" InputGestureText="Ctrl+2"
+                              CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
                         <MenuItem.Icon>
                             <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE8A5;"/>
                         </MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="Autori" Click="OpenAuthors_Click">
+                    <MenuItem Header="_Autori" Command="{x:Static local:MainWindow.OpenAuthorsCommand}" InputGestureText="Ctrl+3"
+                              CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
                         <MenuItem.Icon>
                             <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE77B;"/>
                         </MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="Izdavači" Click="OpenPublishers_Click">
+                    <MenuItem Header="Posetioci a_utora" Command="{x:Static local:MainWindow.AuthorVisitorsCommand}" InputGestureText="Ctrl+5"
+                              CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE716;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Po_redjenje posetilaca" Command="{x:Static local:MainWindow.CompareVisitorsCommand}" InputGestureText="Ctrl+6"
+                              CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE9D9;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="_Izdavači" Command="{x:Static local:MainWindow.OpenPublishersCommand}" InputGestureText="Ctrl+4"
+                              CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
                         <MenuItem.Icon>
                             <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE719;"/>
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuItem>
                 <Separator/>
-                <MenuItem Header="Close" Click="Close_Click">
+                <MenuItem Header="_Close" Command="ApplicationCommands.Close" InputGestureText="Ctrl+Q"
+                              CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE8BB;"/>
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
 
-            <MenuItem Header="Edit">
+            <MenuItem Header="_Edit">
                 <MenuItem.Icon>
                     <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE70F;"/>
                 </MenuItem.Icon>
-                <MenuItem Header="Edit" Command="ApplicationCommands.Properties"
+                <MenuItem Header="_Edit" Command="ApplicationCommands.Properties" InputGestureText="Ctrl+E"
                           CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE70F;"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="Delete" Command="ApplicationCommands.Delete"
+                <MenuItem Header="_Delete" Command="ApplicationCommands.Delete" InputGestureText="Del"
                           CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE74D;"/>
@@ -105,11 +149,12 @@
                 </MenuItem>
             </MenuItem>
 
-            <MenuItem Header="Help">
+            <MenuItem Header="_Help">
                 <MenuItem.Icon>
                     <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE897;"/>
                 </MenuItem.Icon>
-                <MenuItem Header="About" Click="About_Click">
+                <MenuItem Header="_About" Command="ApplicationCommands.Help" InputGestureText="F1"
+                              CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE946;"/>
                     </MenuItem.Icon>

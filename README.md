@@ -52,6 +52,30 @@ Book Fair Management System developed as part of the OISISI course at the Facult
 
 Both students share the Core backend. The second checkpoint includes input validation, table refresh and referential integrity for the associated operations. Keyboard accelerators are outside the scope of this checkpoint.
 
+## Final Checkpoint (Sections 8.13-8.32)
+
+### Student 1 - Mihajlo Cvejic
+- 8.6 - Menu bar keyboard accelerators
+- 8.13-8.14 - Purchased books, average rating and total spending, purchase cancellation and wishlist transfer
+- 8.16 - Add eligible books to a visitor's wishlist
+- 8.19-8.20 - Visitor search, sorting and pagination (16 visitors per page)
+- 8.21-8.23 - Display, add and remove books in the author editing dialog
+- 8.26 - Assign a publisher chief from authors of published books with at least five years of experience
+- 8.27 - Visitors with books by a selected author on their wishlist
+- 8.29 - Compare visitors by two distinct books (both wished; bought first but not second)
+
+### Student 2 - Luka Gligoric (allocated tasks)
+- 8.7 - Toolbar keyboard accelerators
+- 8.15, 8.17-8.18 - Wishlist display, wish removal and purchase registration
+- 8.19-8.20 - Author and book search, sorting and pagination
+- 8.24-8.25 - Add and remove authors from a book
+- 8.28 - Authors of books on a selected visitor's wishlist
+- 8.30-8.31 - Publisher books and authors
+
+### Shared work
+- 8.32 - Serbian and English localization (to be completed jointly)
+- Final integrated testing after both students' branches are merged.
+
 ## Technologies
 
 - C#

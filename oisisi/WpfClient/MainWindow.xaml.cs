@@ -14,6 +14,12 @@ namespace WpfClient
 {
     public partial class MainWindow : Window
     {
+        public static readonly RoutedUICommand AuthorVisitorsCommand = new("Posetioci autora", nameof(AuthorVisitorsCommand), typeof(MainWindow));
+        public static readonly RoutedUICommand OpenVisitorsCommand = new("Posetioci", nameof(OpenVisitorsCommand), typeof(MainWindow));
+        public static readonly RoutedUICommand OpenBooksCommand = new("Knjige", nameof(OpenBooksCommand), typeof(MainWindow));
+        public static readonly RoutedUICommand OpenAuthorsCommand = new("Autori", nameof(OpenAuthorsCommand), typeof(MainWindow));
+        public static readonly RoutedUICommand OpenPublishersCommand = new("Izdavaci", nameof(OpenPublishersCommand), typeof(MainWindow));
+        public static readonly RoutedUICommand CompareVisitorsCommand = new("Poredjenje posetilaca", nameof(CompareVisitorsCommand), typeof(MainWindow));
         private readonly ApplicationContext _context;
         private readonly DispatcherTimer _timer = new();
 
@@ -317,6 +323,27 @@ namespace WpfClient
         private void OpenAuthors_Click(object sender, RoutedEventArgs e)
         {
             EntityTabs.SelectedItem = AutoriTab;
+        }
+
+        private void AuthorVisitors_CanExecute(object sender, CanExecuteRoutedEventArgs e) =>
+            e.CanExecute = AutoriTab?.IsSelected == true && AutoriGrid.SelectedItem is AutorDTO;
+
+        private void AuthorVisitors_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (AutoriTab.IsSelected && AutoriGrid.SelectedItem is AutorDTO autor)
+            {
+                var isbns = _context.KnjigaController.GetKnjigeAutora(autor.BrojLicneKarte).Select(k => k.ISBN);
+                var posetioci = _context.PosetilacController.GetPosetiociSaZeljama(isbns);
+                var dialog = new Views.Posetilac.AutorPosetiociWindow(autor, posetioci) { Owner = this };
+                dialog.ShowDialog();
+            }
+        }
+
+        private void CompareVisitors_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Views.Posetilac.PoredjenjePosetilacaWindow(_context.PosetilacController, _context.KnjigaController)
+                { Owner = this };
+            dialog.ShowDialog();
         }
 
         private void OpenPublishers_Click(object sender, RoutedEventArgs e)

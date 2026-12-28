@@ -88,7 +88,7 @@ namespace Core
                 kupovinaDAO, posetilacDAO, knjigaDAO);
 
             IzdavacController = new(
-                izdavacDAO, autorDAO, knjigaDAO);
+                izdavacDAO, autorDAO, knjigaDAO, autorKnjigaService);
 
             AutorController = new(
                 autorDAO, autorKnjigaService, izdavacDAO);
