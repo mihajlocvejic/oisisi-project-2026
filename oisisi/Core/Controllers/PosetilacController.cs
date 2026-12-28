@@ -261,6 +261,26 @@ namespace Core.Controllers
                 trazeneKnjige.Any(isbn => EntityComparison.SameISBN(zelja, isbn)))).ToList();
         }
 
+        public List<Posetilac> GetPosetiociSaObeZelje(string prviIsbn, string drugiIsbn)
+        {
+            if (!ValidBookPair(prviIsbn, drugiIsbn)) return new List<Posetilac>();
+            return _dao.GetAll().Where(p => p.ListaZeljaISBN.Any(isbn => EntityComparison.SameISBN(isbn, prviIsbn)) &&
+                p.ListaZeljaISBN.Any(isbn => EntityComparison.SameISBN(isbn, drugiIsbn))).ToList();
+        }
+
+        public List<Posetilac> GetPosetiociKupiliPrvuNeDrugu(string prviIsbn, string drugiIsbn)
+        {
+            if (!ValidBookPair(prviIsbn, drugiIsbn)) return new List<Posetilac>();
+            var prviKupci = _kupovinaDAO.GetByISBN(prviIsbn).Select(k => EntityComparison.IdentifierKey(k.BrojClanskeKarte)).ToHashSet();
+            var drugiKupci = _kupovinaDAO.GetByISBN(drugiIsbn).Select(k => EntityComparison.IdentifierKey(k.BrojClanskeKarte)).ToHashSet();
+            return _dao.GetAll().Where(p => prviKupci.Contains(EntityComparison.IdentifierKey(p.BrojClanskeKarte)) &&
+                !drugiKupci.Contains(EntityComparison.IdentifierKey(p.BrojClanskeKarte))).ToList();
+        }
+
+        private bool ValidBookPair(string prviIsbn, string drugiIsbn) =>
+            !EntityComparison.SameISBN(prviIsbn, drugiIsbn) &&
+            _knjigaDAO.GetByISBN(prviIsbn) != null && _knjigaDAO.GetByISBN(drugiIsbn) != null;
+
         public Posetilac? GetById(string brojClanskeKarte)
         {
             return _dao.GetById(brojClanskeKarte);

@@ -334,6 +334,13 @@ namespace WpfClient
             }
         }
 
+        private void CompareVisitors_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Views.Posetilac.PoredjenjePosetilacaWindow(_context.PosetilacController, _context.KnjigaController)
+                { Owner = this };
+            dialog.ShowDialog();
+        }
+
         private void OpenPublishers_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new Views.Izdavac.IzdavacWindow(_context.IzdavacController)
