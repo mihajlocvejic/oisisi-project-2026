@@ -139,7 +139,17 @@
                 </ControlTemplate>
             </TabControl.Template>
             <TabItem x:Name="PosetiociTab" Header="Posetioci">
-                <visitors:PosetilacGrid x:Name="PosetiociGrid"/>
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0"
+                                HorizontalAlignment="Right">
+                        <Button x:Name="PreviousVisitorPageButton" Content="Prethodna" Padding="10,4" Click="PreviousVisitorPage_Click"
+                                IsEnabled="{Binding CanGoPrevious, ElementName=PosetiociGrid}"/>
+                        <TextBlock Text="{Binding PageLabel, ElementName=PosetiociGrid}" Margin="12,0" VerticalAlignment="Center"/>
+                        <Button x:Name="NextVisitorPageButton" Content="Sledeca" Padding="10,4" Click="NextVisitorPage_Click"
+                                IsEnabled="{Binding CanGoNext, ElementName=PosetiociGrid}"/>
+                    </StackPanel>
+                    <visitors:PosetilacGrid x:Name="PosetiociGrid"/>
+                </DockPanel>
             </TabItem>
 
             <TabItem x:Name="AutoriTab" Header="Autori">

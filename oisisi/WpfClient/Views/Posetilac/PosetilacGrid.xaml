@@ -21,6 +21,8 @@
         <DataGridTextColumn Header="Adresa"
                             Binding="{Binding Adresa}"
                             Width="1.6*"/>
+        <DataGridTextColumn Header="Godina clanstva" Binding="{Binding GodinaClanstva}"/>
         <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
+        <DataGridTextColumn Header="Prosecna ocena" Binding="{Binding ProsecnaOcena, StringFormat=F2}"/>
     </DataGrid.Columns>
 </DataGrid>

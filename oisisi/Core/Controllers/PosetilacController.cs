@@ -116,10 +116,82 @@ namespace Core.Controllers
             return _dao.Remove(brojClanskeKarte);
         }
 
+        public bool PonistiKupovinu(string brojClanskeKarte, int kupovinaId)
+        {
+            Posetilac? posetilac = _dao.GetById(brojClanskeKarte);
+            Kupovina? kupovina = _kupovinaDAO.GetById(kupovinaId);
+            if (posetilac == null || kupovina == null ||
+                !EntityComparison.SameIdentifier(kupovina.BrojClanskeKarte, posetilac.BrojClanskeKarte))
+                return false;
+
+            Knjiga? knjiga = _knjigaDAO.GetByISBN(kupovina.ISBN);
+            if (knjiga == null)
+                return false;
+
+            var stareKupovine = posetilac.Kupovine;
+            var stareZelje = posetilac.ListaZeljaISBN;
+            posetilac.Kupovine = _kupovinaDAO.GetByPosetilac(posetilac.BrojClanskeKarte)
+                .Where(k => k.Id != kupovinaId).ToList();
+            posetilac.ListaZeljaISBN = new(stareZelje);
+            // Ako postoji jos jedna kupovina iste knjige, ona je i dalje kupljena.
+            if (!posetilac.Kupovine.Any(k => EntityComparison.SameISBN(k.ISBN, knjiga.ISBN)) &&
+                !posetilac.ListaZeljaISBN.Any(isbn => EntityComparison.SameISBN(isbn, knjiga.ISBN)))
+                posetilac.ListaZeljaISBN.Add(knjiga.ISBN);
+            posetilac.IzracunajProsecnuOcenu();
+
+            bool posetilacSacuvan = false;
+            try
+            {
+                _dao.Save();
+                posetilacSacuvan = true;
+                if (!_kupovinaDAO.Remove(kupovinaId))
+                {
+                    posetilac.Kupovine = stareKupovine;
+                    posetilac.ListaZeljaISBN = stareZelje;
+                    posetilac.IzracunajProsecnuOcenu();
+                    _dao.Save();
+                    return false;
+                }
+            }
+            catch (Exception error)
+            {
+                posetilac.Kupovine = stareKupovine;
+                posetilac.ListaZeljaISBN = stareZelje;
+                posetilac.IzracunajProsecnuOcenu();
+                if (posetilacSacuvan)
+                {
+                    try { _dao.Save(); }
+                    catch (Exception rollbackError) { error.Data["RollbackError"] = rollbackError; }
+                }
+                throw;
+            }
+
+            knjiga.KupciClanskeKarte = _kupovinaDAO.GetByISBN(knjiga.ISBN)
+                .Select(k => k.BrojClanskeKarte).Distinct().ToList();
+            knjiga.ListaZeljaClanskeKarte = _dao.GetAll()
+                .Where(p => p.ListaZeljaISBN.Any(isbn => EntityComparison.SameISBN(isbn, knjiga.ISBN)))
+                .Select(p => p.BrojClanskeKarte).ToList();
+            _dao.PosetilacSubject.NotifyObservers();
+            return true;
+        }
+
         public bool CanAddZelja()
         {
             return _dao.GetAll().Count > 0
                 && _knjigaDAO.GetAll().Count > 0;
+        }
+
+        public List<Knjiga> GetDostupneKnjigeZaZelju(string brojClanskeKarte)
+        {
+            Posetilac? posetilac = _dao.GetById(brojClanskeKarte);
+            if (posetilac == null)
+                return new List<Knjiga>();
+
+            var kupovine = _kupovinaDAO.GetByPosetilac(posetilac.BrojClanskeKarte);
+            return _knjigaDAO.GetAll()
+                .Where(knjiga => !kupovine.Any(k => EntityComparison.SameISBN(k.ISBN, knjiga.ISBN)) &&
+                    !posetilac.ListaZeljaISBN.Any(isbn => EntityComparison.SameISBN(isbn, knjiga.ISBN)))
+                .ToList();
         }
 
         public bool AddZelja(string brojClanskeKarte, string isbn)
@@ -135,14 +207,26 @@ namespace Core.Controllers
                 return false;
 
             if (posetilac.ListaZeljaISBN.Exists(k =>
-                EntityComparison.SameISBN(k, knjiga.ISBN)))
+                EntityComparison.SameISBN(k, knjiga.ISBN)) ||
+                _kupovinaDAO.GetByPosetilac(posetilac.BrojClanskeKarte).Any(k =>
+                    EntityComparison.SameISBN(k.ISBN, knjiga.ISBN)))
                 return false;
 
             posetilac.ListaZeljaISBN.Add(knjiga.ISBN);
-            knjiga.ListaZeljaClanskeKarte.Add(posetilac.BrojClanskeKarte);
+            try
+            {
+                _dao.Save();
+            }
+            catch
+            {
+                posetilac.ListaZeljaISBN.Remove(knjiga.ISBN);
+                throw;
+            }
 
-            _dao.Save();
-
+            if (!knjiga.ListaZeljaClanskeKarte.Any(id =>
+                EntityComparison.SameIdentifier(id, posetilac.BrojClanskeKarte)))
+                knjiga.ListaZeljaClanskeKarte.Add(posetilac.BrojClanskeKarte);
+            _dao.PosetilacSubject.NotifyObservers();
             return true;
         }
 

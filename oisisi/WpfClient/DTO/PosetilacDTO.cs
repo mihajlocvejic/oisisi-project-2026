@@ -13,6 +13,8 @@ public class PosetilacDTO : INotifyPropertyChanged
         Prezime = posetilac.Prezime;
         Adresa = posetilac.Adresa.ToString();
         Status = posetilac.Status.ToString();
+        GodinaClanstva = posetilac.GodinaClanstva;
+        ProsecnaOcena = posetilac.ProsecnaOcena;
     }
 
     public string BrojClanskeKarte { get; }
@@ -20,6 +22,8 @@ public class PosetilacDTO : INotifyPropertyChanged
     public string Prezime { get; set => Set(ref field, value); }
     public string Adresa { get; set => Set(ref field, value); }
     public string Status { get; set => Set(ref field, value); }
+    public int GodinaClanstva { get; set => Set(ref field, value); }
+    public double ProsecnaOcena { get; set => Set(ref field, value); }
 
     public event PropertyChangedEventHandler? PropertyChanged;
 

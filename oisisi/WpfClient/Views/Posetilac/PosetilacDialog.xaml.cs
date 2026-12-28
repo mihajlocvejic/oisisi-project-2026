@@ -13,9 +13,9 @@ namespace WpfClient.Views.Posetilac;
 
 public partial class PosetilacDialog : Window, IObserver
 {
-    private readonly KnjigaController _knjigaController;
     private readonly PosetilacController _posetilacController;
     private readonly AdresaController _adresaController;
+    private readonly KnjigaController _knjigaController;
     private readonly string? _editingId;
     private DateTime? _datumRodjenja;
 
@@ -92,6 +92,11 @@ public partial class PosetilacDialog : Window, IObserver
         if (_editingId == null || _posetilacController.GetById(_editingId) is not { } posetilac)
             return;
 
+        RefreshBookLists(posetilac);
+    }
+
+    private void RefreshBookLists(PosetilacModel posetilac)
+    {
         var kupovine = posetilac.Kupovine.Select(kupovina =>
             new KupljenaKnjigaDTO(kupovina, _knjigaController.GetByISBN(kupovina.ISBN))).ToList();
         var zelje = posetilac.ListaZeljaISBN.Select(isbn =>
@@ -100,7 +105,46 @@ public partial class PosetilacDialog : Window, IObserver
         KupovineGrid.ItemsSource = kupovine;
         ZeljeGrid.ItemsSource = zelje;
         KupovineCount.Text = kupovine.Count == 0 ? "Posetilac nema kupovina." : $"Broj kupovina: {kupovine.Count}";
-        ZeljeCount.Text = zelje.Count == 0 ? "Lista želja je prazna." : $"Broj knjiga na listi želja: {zelje.Count}";
+        ZeljeCount.Text = zelje.Count == 0 ? "Lista zelja je prazna." : $"Broj knjiga na listi zelja: {zelje.Count}";
+        ProsecnaOcenaText.Text = $"Prosecna ocena: {posetilac.ProsecnaOcena:F2}";
+        decimal ukupnaPotrosnja = posetilac.Kupovine.Sum(k => _knjigaController.GetByISBN(k.ISBN)?.Cena ?? 0m);
+        UkupnaPotrosnjaText.Text = $"Ukupna potrosnja: {ukupnaPotrosnja:N2}";
+        PonistiKupovinuButton.IsEnabled = KupovineGrid.SelectedItem is KupljenaKnjigaDTO;
+    }
+
+    private void KupovineGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        PonistiKupovinuButton.IsEnabled = KupovineGrid.SelectedItem is KupljenaKnjigaDTO;
+    }
+
+    private void PonistiKupovinu_Click(object sender, RoutedEventArgs e)
+    {
+        if (_editingId == null || KupovineGrid.SelectedItem is not KupljenaKnjigaDTO kupovina)
+            return;
+
+        var dialog = new PonistiKupovinuDialog(kupovina.Naziv) { Owner = this };
+        if (dialog.ShowDialog() != true)
+            return;
+
+        try
+        {
+            if (!_posetilacController.PonistiKupovinu(_editingId, kupovina.Id))
+                MessageBox.Show(this, "Kupovina nije pronadena.", "Greska", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show(this, "Ponistavanje kupovine nije uspelo. Proverite pristup CSV datotekama.",
+                "Greska", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
+    private void DodajZelju_Click(object sender, RoutedEventArgs e)
+    {
+        if (_editingId == null)
+            return;
+
+        var dialog = new DodajZeljuDialog(_posetilacController, _editingId) { Owner = this };
+        dialog.ShowDialog();
     }
 
     private void RemoveWish_Click(object sender, RoutedEventArgs e)

@@ -219,6 +219,7 @@ namespace WpfClient
             var dialog = new Views.Autor.AutorWindow(
                 _context.AutorController,
                 _context.AdresaController,
+                _context.KnjigaController,
                 author)
             {
                 Owner = this
@@ -271,13 +272,16 @@ namespace WpfClient
 
         private void Search_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            if (EntityTabs.SelectedContent is not DataGrid grid ||
-                !grid.Items.CanFilter)
+            string query = (e.Parameter as string)?.Trim() ?? string.Empty;
+            if (PosetiociTab.IsSelected)
             {
+                PosetiociGrid.ApplySearch(query);
                 return;
             }
 
-            string query = (e.Parameter as string)?.Trim() ?? string.Empty;
+            if (EntityTabs.SelectedContent is not DataGrid grid ||
+                !grid.Items.CanFilter)
+                return;
 
             var columns = grid.Columns
                 .OfType<DataGridBoundColumn>()
@@ -293,6 +297,12 @@ namespace WpfClient
                             query,
                             StringComparison.CurrentCultureIgnoreCase) == true);
         }
+
+        private void PreviousVisitorPage_Click(object sender, RoutedEventArgs e) =>
+            PosetiociGrid.PreviousPage();
+
+        private void NextVisitorPage_Click(object sender, RoutedEventArgs e) =>
+            PosetiociGrid.NextPage();
 
         private void OpenVisitors_Click(object sender, RoutedEventArgs e)
         {

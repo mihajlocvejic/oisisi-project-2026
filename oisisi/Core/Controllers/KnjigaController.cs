@@ -118,6 +118,20 @@ namespace Core.Controllers
         public void Unsubscribe(IObserver observer) => _dao.KnjigaSubject.Unsubscribe(observer);
 
         public List<Knjiga> GetAll() => _dao.GetAll();
+        public List<Knjiga> GetKnjigeAutora(string brojLicneKarte)
+        {
+            if (!AutorPostoji(brojLicneKarte)) return new List<Knjiga>();
+            var isbns = _service.GetKnjigeZaAutora(brojLicneKarte);
+            return _dao.GetAll().Where(k => isbns.Any(isbn => EntityComparison.SameISBN(k.ISBN, isbn))).ToList();
+        }
+
+        public List<Knjiga> GetDostupneKnjigeAutoru(string brojLicneKarte)
+        {
+            if (!AutorPostoji(brojLicneKarte)) return new List<Knjiga>();
+            var isbns = _service.GetKnjigeZaAutora(brojLicneKarte);
+            return _dao.GetAll().Where(k => !isbns.Any(isbn => EntityComparison.SameISBN(k.ISBN, isbn))).ToList();
+        }
+
         public List<Autor> GetAutoriKnjige(string isbn) => _service.GetAutoriKnjige(isbn);
         public List<string> GetAutoriZaKnjigu(string isbn) => _service.GetAutoriZaKnjigu(isbn);
         public bool AutorPostoji(string id) => AutorValidator.IsValidIdentityCard(id) && _service.AutorPostoji(id);
