@@ -1,5 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
+using System.Text;
 using Core.Interfaces;
 
 namespace Core.Serialization
@@ -10,17 +11,43 @@ namespace Core.Serialization
 
         public void ToCSV(string fileName, List<T> objects)
         {
-            string? directory = Path.GetDirectoryName(fileName);
+            string target = Path.GetFullPath(fileName);
+            string directory = Path.GetDirectoryName(target)!;
+            Directory.CreateDirectory(directory);
 
-            if (!string.IsNullOrEmpty(directory))
-                Directory.CreateDirectory(directory);
-
-            using StreamWriter writer = new StreamWriter(fileName);
-
-            foreach (T obj in objects)
+            // The temporary file must be on the same volume as the original.
+            string temporary = Path.Combine(directory, $".{Path.GetFileName(target)}.{Guid.NewGuid():N}.tmp");
+            bool created = false;
+            try
             {
-                string line = string.Join(Delimiter.ToString(), obj.ToCSV());
-                writer.WriteLine(line);
+                using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    created = true;
+                    using (var writer = new StreamWriter(stream, new UTF8Encoding(false), leaveOpen: true))
+                    {
+                        foreach (T obj in objects)
+                            writer.WriteLine(string.Join(Delimiter.ToString(), obj.ToCSV()));
+                    }
+                    stream.Flush(flushToDisk: true);
+                }
+
+                // Replace only after all rows have been written and both streams are closed.
+                if (File.Exists(target))
+                    File.Replace(temporary, target, destinationBackupFileName: null);
+                else
+                    File.Move(temporary, target);
+            }
+            catch (Exception error)
+            {
+                if (created)
+                {
+                    try { File.Delete(temporary); }
+                    catch (Exception cleanupError) when (cleanupError is IOException or UnauthorizedAccessException)
+                    {
+                        error.Data["TemporaryFileCleanupError"] = cleanupError;
+                    }
+                }
+                throw;
             }
         }
 
