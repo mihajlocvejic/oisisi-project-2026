@@ -21,7 +21,7 @@ public partial class IzdavacWindow : Window
     {
         string? selected = (IzdavaciGrid.SelectedItem as IzdavacDTO)?.Sifra;
         var izdavaci = _controller.GetAll()
-            .Select(izdavac => new IzdavacDTO(izdavac))
+            .Select(izdavac => new IzdavacDTO(izdavac, _controller.GetAutoriIzdavaca(izdavac.Sifra).Count))
             .ToList();
 
         IzdavaciGrid.ItemsSource = izdavaci;
@@ -34,6 +34,17 @@ public partial class IzdavacWindow : Window
         bool selected = IzdavaciGrid.SelectedItem is IzdavacDTO;
         PostaviSefaButton.IsEnabled = selected;
         KnjigeButton.IsEnabled = selected;
+        AutoriButton.IsEnabled = selected;
+    }
+
+    private void Autori_Click(object sender, RoutedEventArgs e)
+    {
+        if (IzdavaciGrid.SelectedItem is not IzdavacDTO izdavac) return;
+        var autori = _controller.GetAutoriIzdavaca(izdavac.Sifra)
+            .OrderBy(a => a.Prezime).ThenBy(a => a.Ime)
+            .Select(a => new AutorDTO(a)).ToList();
+        var dialog = new IzdavacAutoriWindow(izdavac, autori) { Owner = this };
+        dialog.ShowDialog();
     }
 
     private void Knjige_Click(object sender, RoutedEventArgs e)

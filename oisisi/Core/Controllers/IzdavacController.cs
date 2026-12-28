@@ -129,10 +129,11 @@ namespace Core.Controllers
             return _autorDAO.GetAll();
         }
 
-        public List<Autor> GetKandidatiZaSefa(string sifra)
+        public List<Autor> GetKandidatiZaSefa(string sifra) => GetAutoriIzdavaca(sifra);
+
+        public List<Autor> GetAutoriIzdavaca(string sifra)
         {
             if (_dao.GetById(sifra) == null) return new List<Autor>();
-            // Kandidati su autori stvarno izdatih knjiga, a ne samo autori iz CSV liste izdavaca.
             return GetKnjigeIzdavaca(sifra)
                 .SelectMany(k => _autorKnjigaService.GetAutoriKnjige(k.ISBN))
                 .DistinctBy(a => EntityComparison.IdentifierKey(a.BrojLicneKarte))

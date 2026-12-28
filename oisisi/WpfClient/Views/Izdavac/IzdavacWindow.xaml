@@ -36,6 +36,8 @@
                     Margin="0,0,12,0" IsEnabled="False" Click="PostaviSefa_Click"/>
             <Button x:Name="KnjigeButton" DockPanel.Dock="Left" Content="_Knjige" Padding="10,5"
                     Margin="0,0,12,0" IsEnabled="False" Click="Knjige_Click"/>
+            <Button x:Name="AutoriButton" DockPanel.Dock="Left" Content="_Autori" Padding="10,5"
+                    Margin="0,0,12,0" IsEnabled="False" Click="Autori_Click"/>
             <TextBlock x:Name="BrojIzdavacaText" VerticalAlignment="Center"/>
         </DockPanel>
     </Grid>
