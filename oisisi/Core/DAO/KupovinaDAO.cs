@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Core.Models;
 using Core.Serialization;
 using Core.Utils;
@@ -32,40 +32,39 @@ namespace Core.DAO
             return maxId + 1;
         }
 
+        internal Kupovina Create(Kupovina kupovina) => new(
+            GenerateId(), kupovina.BrojClanskeKarte, kupovina.ISBN,
+            kupovina.DatumKupovine, kupovina.Ocena, kupovina.Komentar, kupovina.CenaPriKupovini);
+
         public void Add(Kupovina kupovina)
         {
-            Kupovina nova = new Kupovina(
-                GenerateId(),
-                kupovina.BrojClanskeKarte,
-                kupovina.ISBN,
-                kupovina.DatumKupovine,
-                kupovina.Ocena,
-                kupovina.Komentar
-            );
-
-            _serializer.ToCSV(_fileName, new List<Kupovina>(_kupovine) { nova });
-            _kupovine.Add(nova);
+            Kupovina nova = Create(kupovina);
+            using var batch = new Storage.CsvBatch();
+            StageSnapshot(batch, new List<Kupovina>(_kupovine) { nova });
+            batch.Commit();
         }
 
         public bool Update(int id, Kupovina kupovina)
         {
             Kupovina? postojeca = GetById(id);
-
-            if (postojeca == null)
+            if (postojeca == null || kupovina.Id != id)
                 return false;
 
-            if (kupovina.Id != id)
-                return false;
-
-            postojeca.BrojClanskeKarte = kupovina.BrojClanskeKarte;
-            postojeca.ISBN = kupovina.ISBN;
-            postojeca.DatumKupovine = kupovina.DatumKupovine;
-            postojeca.Ocena = kupovina.Ocena;
-            postojeca.Komentar = kupovina.Komentar;
-
-            Save();
-
+            using var batch = new Storage.CsvBatch();
+            var rows = GetAll();
+            rows[rows.IndexOf(postojeca)] = kupovina;
+            StageSnapshot(batch, rows);
+            batch.Commit();
             return true;
+        }
+
+        internal void StageSnapshot(Storage.CsvBatch batch, List<Kupovina> rows)
+        {
+            batch.Stage(_fileName, rows, () =>
+            {
+                _kupovine.Clear();
+                _kupovine.AddRange(rows);
+            });
         }
 
         public bool Remove(int id)
@@ -113,12 +112,9 @@ namespace Core.DAO
 
         public void RemoveByPosetilac(string brojClanskeKarte)
         {
-            int removed = _kupovine.RemoveAll(k =>
-                EntityComparison.SameIdentifier(
-                    k.BrojClanskeKarte, brojClanskeKarte));
-
-            if (removed > 0)
-                Save();
+            using var batch = new Storage.CsvBatch();
+            StageRemoval(batch, k => EntityComparison.SameIdentifier(k.BrojClanskeKarte, brojClanskeKarte));
+            batch.Commit();
         }
 
         internal void StageRemoval(Storage.CsvBatch batch, Predicate<Kupovina> matches)

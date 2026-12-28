@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using Core.Models;
 using Core.Serialization;
@@ -94,9 +94,9 @@ namespace Core.DAO
             if (posetilac == null)
                 return false;
 
-            _posetioci.Remove(posetilac);
-            Save();
-
+            using var batch = new Storage.CsvBatch();
+            StageRemoval(batch, posetilac);
+            batch.Commit();
             PosetilacSubject.NotifyObservers();
             return true;
         }
@@ -108,6 +108,43 @@ namespace Core.DAO
             return _posetioci.FirstOrDefault(p =>
                 EntityComparison.SameIdentifier(
                     p.BrojClanskeKarte, brojClanskeKarte));
+        }
+
+        internal void StageRemoval(Storage.CsvBatch batch, Posetilac posetilac)
+        {
+            var remaining = GetAll();
+            if (!remaining.Remove(posetilac))
+                throw new InvalidOperationException("Posetilac nije pronadjen.");
+            batch.Stage(_fileName, remaining, () => _posetioci.Remove(posetilac));
+        }
+
+        internal void StagePurchaseChanges(Storage.CsvBatch batch,
+            IReadOnlyDictionary<Posetilac, (List<Kupovina> Kupovine, List<string> Zelje)> changes)
+        {
+            var rows = GetAll();
+            for (int i = 0; i < rows.Count; i++)
+            {
+                var p = rows[i];
+                if (!changes.TryGetValue(p, out var change)) continue;
+                var updated = new Posetilac(p.Ime, p.Prezime, p.DatumRodjenja, p.Adresa,
+                    p.KontaktTelefon, p.Email, p.BrojClanskeKarte, p.GodinaClanstva, p.Status)
+                {
+                    Kupovine = change.Kupovine,
+                    ListaZeljaISBN = change.Zelje
+                };
+                updated.IzracunajProsecnuOcenu();
+                rows[i] = updated;
+            }
+
+            batch.Stage(_fileName, rows, () =>
+            {
+                foreach (var (visitor, change) in changes)
+                {
+                    visitor.Kupovine = change.Kupovine;
+                    visitor.ListaZeljaISBN = change.Zelje;
+                    visitor.IzracunajProsecnuOcenu();
+                }
+            });
         }
 
         internal void StageBookRemoval(Storage.CsvBatch batch, string isbn)

@@ -142,7 +142,7 @@
                     <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
                         <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
                             <TextBlock x:Name="ProsecnaOcenaText" HorizontalAlignment="Right"/>
-                            <TextBlock x:Name="UkupnaPotrosnjaText" HorizontalAlignment="Right" Margin="0,4,0,8"/>
+                            <TextBlock x:Name="UkupnaPotrosnjaText" ToolTip="{DynamicResource LegacyPurchasePriceHint}" HorizontalAlignment="Right" Margin="0,4,0,8"/>
                             <Button Content="{DynamicResource Cancel}" Padding="18,6" HorizontalAlignment="Right" IsCancel="True"/>
                         </StackPanel>
                         <TextBlock x:Name="KupovineCount" VerticalAlignment="Top"/>

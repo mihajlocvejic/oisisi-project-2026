@@ -69,8 +69,12 @@ namespace Core.Controllers
 
             try
             {
-                _dao.Update(knjiga!);
+                using var batch = new Storage.CsvBatch();
+                _dao.StageUpdate(batch, knjiga);
+                StageChiefChange(batch, isbn, newPublisher: knjiga.SifraIzdavaca);
+                batch.Commit();
                 RefreshPublisherBooks();
+                _dao.KnjigaSubject.NotifyObservers();
                 return true;
             }
             catch (ArgumentException) { return false; }
@@ -86,6 +90,7 @@ namespace Core.Controllers
             _service.StageBookRemoval(batch, knjiga);
             _kupovinaDAO.StageRemoval(batch, k => EntityComparison.SameISBN(k.ISBN, isbn));
             _posetilacDAO.StageBookRemoval(batch, isbn);
+            StageChiefChange(batch, isbn);
             batch.Commit();
             RefreshPublisherBooks();
             _dao.KnjigaSubject.NotifyObservers();
@@ -136,7 +141,10 @@ namespace Core.Controllers
             if (!AutorValidator.IsValidIdentityCard(brojLicneKarte) || !KnjigaValidator.IsValidISBN(isbn)) return false;
             try
             {
-                _service.UkloniAutoraSaKnjige(brojLicneKarte, isbn);
+                using var batch = new Storage.CsvBatch();
+                _service.StageUnlink(batch, brojLicneKarte, isbn);
+                StageChiefChange(batch, isbn, brojLicneKarte);
+                batch.Commit();
                 _dao.KnjigaSubject.NotifyObservers();
                 return true;
             }
@@ -154,6 +162,34 @@ namespace Core.Controllers
             }
             catch (ArgumentException) { return false; }
             catch (InvalidOperationException) { return false; }
+        }
+
+        // Brisanje, promena izdavača i uklanjanje autorstva mogu ukloniti poslednju vezu šefa.
+        public bool RemovesChief(string isbn, string? authorId = null, string? newPublisher = null) =>
+            PublisherLosingChief(isbn, authorId, newPublisher) != null;
+
+        private Izdavac? PublisherLosingChief(string isbn, string? authorId, string? newPublisher)
+        {
+            var book = _dao.GetByISBN(isbn);
+            if (book == null || (newPublisher != null &&
+                EntityComparison.SameIdentifier(newPublisher, book.SifraIzdavaca))) return null;
+
+            var publisher = _izdavacDAO.GetById(book.SifraIzdavaca);
+            var chief = publisher?.SefIzdavaca;
+            if (chief == null || (authorId != null &&
+                !EntityComparison.SameIdentifier(authorId, chief.BrojLicneKarte))) return null;
+
+            var books = GetKnjigeAutora(chief.BrojLicneKarte)
+                .Where(k => EntityComparison.SameIdentifier(k.SifraIzdavaca, book.SifraIzdavaca)).ToList();
+            return books.Count == 1 && EntityComparison.SameISBN(books[0].ISBN, isbn) ? publisher : null;
+        }
+
+        private void StageChiefChange(Storage.CsvBatch batch, string isbn, string? authorId = null,
+            string? newPublisher = null)
+        {
+            var publisher = PublisherLosingChief(isbn, authorId, newPublisher);
+            if (publisher != null)
+                _izdavacDAO.StageChiefRemoval(batch, publisher);
         }
 
         private void RefreshPublisherBooks()

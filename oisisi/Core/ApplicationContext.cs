@@ -1,4 +1,4 @@
-﻿using Core.Controllers;
+using Core.Controllers;
 using Core.DAO;
 using Core.Services;
 using Core.Storage;
@@ -52,6 +52,9 @@ namespace Core
                 posetilac.Kupovine = kupovinaDAO.GetByPosetilac(
                     posetilac.BrojClanskeKarte);
 
+                posetilac.ListaZeljaISBN = posetilac.ListaZeljaISBN
+                    .Where(isbn => !posetilac.Kupovine.Any(k => EntityComparison.SameISBN(k.ISBN, isbn)))
+                    .DistinctBy(isbn => EntityComparison.IdentifierKey(isbn.Replace("-", ""))).ToList();
                 posetilac.IzracunajProsecnuOcenu();
             }
 
@@ -81,11 +84,11 @@ namespace Core
             AutorKnjigaService autorKnjigaService = new(
                 autorDAO, knjigaDAO, autorKnjigaDAO);
 
-            PosetilacController = new(
-                posetilacDAO, kupovinaDAO, knjigaDAO);
-
             KupovinaController = new(
                 kupovinaDAO, posetilacDAO, knjigaDAO);
+
+            PosetilacController = new(
+                posetilacDAO, kupovinaDAO, knjigaDAO, KupovinaController);
 
             IzdavacController = new(
                 izdavacDAO, autorDAO, knjigaDAO, autorKnjigaService);
