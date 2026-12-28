@@ -139,14 +139,24 @@ namespace Core.Controllers
         public bool UkloniAutoraSaKnjige(string brojLicneKarte, string isbn)
         {
             if (!AutorValidator.IsValidIdentityCard(brojLicneKarte) || !KnjigaValidator.IsValidISBN(isbn)) return false;
-            try { _service.UkloniAutoraSaKnjige(brojLicneKarte, isbn); return true; }
+            try
+            {
+                _service.UkloniAutoraSaKnjige(brojLicneKarte, isbn);
+                _dao.KnjigaSubject.NotifyObservers();
+                return true;
+            }
             catch (InvalidOperationException) { return false; }
         }
 
         public bool DodajAutoraNaKnjigu(string brojLicneKarte, string isbn)
         {
             if (!AutorValidator.IsValidIdentityCard(brojLicneKarte) || !KnjigaValidator.IsValidISBN(isbn)) return false;
-            try { _service.DodajAutoraNaKnjigu(brojLicneKarte, isbn); return true; }
+            try
+            {
+                _service.DodajAutoraNaKnjigu(brojLicneKarte, isbn);
+                _dao.KnjigaSubject.NotifyObservers();
+                return true;
+            }
             catch (ArgumentException) { return false; }
             catch (InvalidOperationException) { return false; }
         }
