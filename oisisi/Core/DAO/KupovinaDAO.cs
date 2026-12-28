@@ -121,6 +121,13 @@ namespace Core.DAO
                 Save();
         }
 
+        internal void StageRemoval(Storage.CsvBatch batch, Predicate<Kupovina> matches)
+        {
+            var remaining = GetAll();
+            if (remaining.RemoveAll(matches) > 0)
+                batch.Stage(_fileName, remaining, () => _kupovine.RemoveAll(matches));
+        }
+
         public void RemoveByISBN(string isbn)
         {
             int removed = _kupovine.RemoveAll(k =>

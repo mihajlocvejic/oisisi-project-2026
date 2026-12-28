@@ -102,37 +102,15 @@ namespace Core.Controllers
 
         public bool Remove(string brojLicneKarte)
         {
-            if (!AutorValidator.IsValidIdentityCard(brojLicneKarte)
-                || _dao.GetById(brojLicneKarte) == null)
-                return false;
+            var autor = GetById(brojLicneKarte);
+            if (autor == null) return false;
 
-            try
-            {
-                _service.ObrisiAutora(brojLicneKarte);
-
-                foreach (Izdavac izdavac in _izdavacDAO.GetAll())
-                {
-                    izdavac.Autori.RemoveAll(a =>
-                        EntityComparison.SameIdentifier(
-                            a.BrojLicneKarte, brojLicneKarte));
-
-                    if (izdavac.SefIzdavaca != null &&
-                        EntityComparison.SameIdentifier(
-                            izdavac.SefIzdavaca.BrojLicneKarte,
-                            brojLicneKarte))
-                    {
-                        izdavac.SefIzdavaca = null;
-                    }
-                }
-
-                _izdavacDAO.Save();
-
-                return true;
-            }
-            catch (InvalidOperationException)
-            {
-                return false;
-            }
+            using var batch = new Storage.CsvBatch();
+            _service.StageAuthorRemoval(batch, autor);
+            _izdavacDAO.StageAuthorRemoval(batch, autor.BrojLicneKarte);
+            batch.Commit();
+            _dao.AutorSubject.NotifyObservers();
+            return true;
         }
 
         public Autor? GetById(string brojLicneKarte) =>

@@ -65,6 +65,13 @@ namespace Core.DAO
             _veze.Add(veza);
         }
 
+        internal void StageRemoval(Storage.CsvBatch batch, Predicate<AutorKnjiga> matches)
+        {
+            var remaining = GetAll();
+            if (remaining.RemoveAll(matches) > 0)
+                batch.Stage(_filePath, remaining, () => _veze.RemoveAll(matches));
+        }
+
         public void Remove(string brojLicneKarte, string isbn)
         {
             AutorKnjiga? veza = _veze.FirstOrDefault(v =>

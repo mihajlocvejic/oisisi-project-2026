@@ -64,6 +64,9 @@ namespace Core.DAO
             AutorSubject.NotifyObservers();
         }
 
+        internal void StageRemoval(Storage.CsvBatch batch, Autor autor) =>
+            batch.Stage(_filePath, _autori.Where(a => a != autor).ToList(), () => _autori.Remove(autor));
+
         public void Remove(string brojLicneKarte)
         {
             Autor existing = GetById(brojLicneKarte)

@@ -62,6 +62,9 @@ namespace Core.DAO
             data.BrojStrana, data.SifraIzdavaca, relatedData.KupciClanskeKarte,
             relatedData.ListaZeljaClanskeKarte);
 
+        internal void StageRemoval(Storage.CsvBatch batch, Knjiga knjiga) =>
+            batch.Stage(_filePath, _knjige.Where(k => k != knjiga).ToList(), () => _knjige.Remove(knjiga));
+
         public void Remove(string isbn)
         {
             Knjiga existing = GetByISBN(isbn)
