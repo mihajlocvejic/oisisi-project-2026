@@ -72,6 +72,14 @@ public partial class AutorWindow : Window
             AuthorBooksGrid.ItemsSource = _books.GetKnjigeAutora(_editingId).Select(k => new KnjigaDTO(k)).ToList();
     }
 
+    private void AddBook_Click(object sender, RoutedEventArgs e)
+    {
+        if (_editingId == null) return;
+        var dialog = new DodajKnjiguAutoruDialog(_books, _editingId) { Owner = this };
+        if (dialog.ShowDialog() == true)
+            RefreshAuthorBooks();
+    }
+
     private void InputChanged(object sender, TextChangedEventArgs e)
     {
         if (e.OriginalSource is DatePickerTextBox date)

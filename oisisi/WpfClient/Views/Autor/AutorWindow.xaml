@@ -100,6 +100,9 @@
             <TabItem x:Name="InformationTab" Header="Informacije"/>
             <TabItem Header="Knjige">
                 <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button x:Name="AddBookButton" Content="Dodaj knjigu" Click="AddBook_Click" Padding="12,5"/>
+                    </StackPanel>
                     <Button DockPanel.Dock="Bottom" Content="Odustani" HorizontalAlignment="Right" Padding="18,6" Margin="0,12,0,0" IsCancel="True"/>
                     <DataGrid x:Name="AuthorBooksGrid" AutoGenerateColumns="False" IsReadOnly="True"
                               CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column"
