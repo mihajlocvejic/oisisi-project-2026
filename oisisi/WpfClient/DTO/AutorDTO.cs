@@ -13,9 +13,13 @@ public class AutorDTO : INotifyPropertyChanged
         BrojLicneKarte = autor.BrojLicneKarte;
         DatumRodjenja = autor.DatumRodjenja;
         Email = autor.Email;
+        Adresa = autor.Adresa.ToString();
+        Telefon = autor.Telefon;
     }
 
     public string BrojLicneKarte { get; }
+    public string Adresa { get; }
+    public string Telefon { get; }
     public string Ime { get; set => Set(ref field, value); }
     public string Prezime { get; set => Set(ref field, value); }
     public DateTime DatumRodjenja { get; set => Set(ref field, value); }
