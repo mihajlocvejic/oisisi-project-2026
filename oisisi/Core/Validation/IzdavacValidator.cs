@@ -1,16 +1,10 @@
-﻿using Core.Models;
+using Core.Models;
 
 namespace Core.Validation
 {
     public static class IzdavacValidator
     {
-        public static bool IsValidText(string value)
-        {
-            return !string.IsNullOrWhiteSpace(value)
-                && !value.Contains('|')
-                && !value.Contains('\n')
-                && !value.Contains('\r');
-        }
+        public static bool IsValidText(string value) => CsvFieldValidator.IsValidRequired(value);
 
         public static bool IsValid(Izdavac? izdavac)
         {

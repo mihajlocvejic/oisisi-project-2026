@@ -79,7 +79,21 @@
 
                         <TextBlock Grid.Row="7" Text="{DynamicResource Status}" VerticalAlignment="Center" Margin="0,4"/>
                         <ComboBox x:Name="StatusComboBox" Grid.Row="7" Grid.Column="1" Margin="0,4"
-                                 AutomationProperties.Name="{DynamicResource Status}"/>
+                                 AutomationProperties.Name="{DynamicResource Status}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{x:Static loc:StatusDisplayConverter.Instance}">
+                                                <Binding/>
+                                                <Binding Path="[StatusRegular]" Source="{x:Static loc:L.Strings}"/>
+                                                <Binding Path="[StatusVip]" Source="{x:Static loc:L.Strings}"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
 
                         <TextBlock Grid.Row="8" Text="{DynamicResource Address}" VerticalAlignment="Center" Margin="0,4"/>
                         <ComboBox x:Name="AdresaComboBox" Grid.Row="8" Grid.Column="1" Margin="0,4"
@@ -138,7 +152,7 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{Binding [ISBN], Source={x:Static loc:L.Strings}}" Binding="{Binding ISBN}" Width="145"/>
                             <DataGridTextColumn Header="{Binding [Name], Source={x:Static loc:L.Strings}}" Binding="{Binding Naziv}" Width="2*"/>
-                            <DataGridTextColumn Header="{Binding [PurchaseDate], Source={x:Static loc:L.Strings}}" Binding="{Binding DatumKupovine, StringFormat=dd.MM.yyyy}" Width="120"/>
+                            <DataGridTextColumn Header="{Binding [PurchaseDate], Source={x:Static loc:L.Strings}}" Binding="{Binding DatumKupovine, StringFormat=d}" Width="120"/>
                             <DataGridTextColumn Header="{Binding [Rating], Source={x:Static loc:L.Strings}}" Binding="{Binding Ocena}" Width="65"/>
                             <DataGridTextColumn Header="{Binding [Comment], Source={x:Static loc:L.Strings}}" Binding="{Binding Komentar}" Width="2*"/>
                         </DataGrid.Columns>

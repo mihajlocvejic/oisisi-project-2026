@@ -15,6 +15,8 @@ namespace WpfClient
 {
     public partial class MainWindow : Window
     {
+        public static readonly RoutedUICommand SwitchSerbianCommand = new("Srpski", nameof(SwitchSerbianCommand), typeof(MainWindow));
+        public static readonly RoutedUICommand SwitchEnglishCommand = new("English", nameof(SwitchEnglishCommand), typeof(MainWindow));
         public static readonly RoutedUICommand VisitorAuthorsCommand = new("Autori sa liste želja", nameof(VisitorAuthorsCommand), typeof(MainWindow));
         public static readonly RoutedUICommand AuthorVisitorsCommand = new("Posetioci autora", nameof(AuthorVisitorsCommand), typeof(MainWindow));
         public static readonly RoutedUICommand OpenVisitorsCommand = new("Posetioci", nameof(OpenVisitorsCommand), typeof(MainWindow));
@@ -66,10 +68,12 @@ namespace WpfClient
             AutoriGrid.Pages.RefreshPageLabel();
             KnjigeGrid.Pages.RefreshPageLabel();
             UpdateActiveTabStatus();
+            UpdateDateTime();
         }
 
         private void UpdateLanguage()
         {
+            Language = L.DateLanguage;
             SerbianLanguageMenu.IsChecked = L.Language == "sr";
             EnglishLanguageMenu.IsChecked = L.Language == "en";
             AuthorVisitorsCommand.Text = L.Get("AuthorVisitors");
@@ -456,8 +460,8 @@ namespace WpfClient
         private void UpdateDateTime()
         {
             DateTime now = DateTime.Now;
-            DateStatus.Content = now.ToString("dd.MM.yyyy.");
-            TimeStatus.Content = now.ToString("HH:mm:ss");
+            DateStatus.Content = now.ToString("d", L.DisplayCulture);
+            TimeStatus.Content = now.ToString("HH:mm:ss", L.DisplayCulture);
         }
 
         private void ShowBookDialog(Core.Models.Knjiga? book)

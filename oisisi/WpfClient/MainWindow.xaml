@@ -10,6 +10,8 @@
         WindowStartupLocation="CenterScreen">
 
     <Window.CommandBindings>
+        <CommandBinding Command="{x:Static local:MainWindow.SwitchSerbianCommand}" Executed="SerbianLanguage_Click"/>
+        <CommandBinding Command="{x:Static local:MainWindow.SwitchEnglishCommand}" Executed="EnglishLanguage_Click"/>
         <CommandBinding Command="ApplicationCommands.Delete"
                     CanExecute="Delete_CanExecute"
                     Executed="Delete_Executed"/>
@@ -36,6 +38,8 @@
     </Window.CommandBindings>
 
     <Window.InputBindings>
+        <KeyBinding Command="{x:Static local:MainWindow.SwitchSerbianCommand}" Key="D1" Modifiers="Control+Shift"/>
+        <KeyBinding Command="{x:Static local:MainWindow.SwitchEnglishCommand}" Key="D2" Modifiers="Control+Shift"/>
         <KeyBinding Command="ApplicationCommands.Save" Key="S" Modifiers="Control"/>
         <KeyBinding Command="ApplicationCommands.Close" Key="Q" Modifiers="Control"/>
         <KeyBinding Command="ApplicationCommands.Help" Key="F1"/>
@@ -159,8 +163,15 @@
             </MenuItem>
 
             <MenuItem Header="{DynamicResource LanguageMenu}">
-                <MenuItem x:Name="SerbianLanguageMenu" Header="Srpski" IsCheckable="True" Click="SerbianLanguage_Click"/>
-                <MenuItem x:Name="EnglishLanguageMenu" Header="English" IsCheckable="True" Click="EnglishLanguage_Click"/>
+                <MenuItem.Icon>
+                    <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE774;"/>
+                </MenuItem.Icon>
+                <MenuItem x:Name="SerbianLanguageMenu" Header="_Srpski" IsCheckable="True"
+                          Command="{x:Static local:MainWindow.SwitchSerbianCommand}" InputGestureText="Ctrl+Shift+1"
+                          CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+                <MenuItem x:Name="EnglishLanguageMenu" Header="_English" IsCheckable="True"
+                          Command="{x:Static local:MainWindow.SwitchEnglishCommand}" InputGestureText="Ctrl+Shift+2"
+                          CommandTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
             </MenuItem>
             <MenuItem Header="{DynamicResource HelpMenu}">
                 <MenuItem.Icon>

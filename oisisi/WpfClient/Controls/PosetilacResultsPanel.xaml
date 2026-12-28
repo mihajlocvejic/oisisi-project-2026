@@ -14,7 +14,15 @@
                 <DataGridTextColumn Header="{Binding [CardNumber], Source={x:Static loc:L.Strings}}" Binding="{Binding BrojClanskeKarte}" Width="145"/>
                 <DataGridTextColumn Header="{Binding [FirstName], Source={x:Static loc:L.Strings}}" Binding="{Binding Ime}" Width="*"/>
                 <DataGridTextColumn Header="{Binding [LastName], Source={x:Static loc:L.Strings}}" Binding="{Binding Prezime}" Width="*"/>
-                <DataGridTextColumn Header="{Binding [Status], Source={x:Static loc:L.Strings}}" Binding="{Binding Status}" Width="75"/>
+                <DataGridTextColumn Header="{Binding [Status], Source={x:Static loc:L.Strings}}" SortMemberPath="Status" Width="75">
+            <DataGridTextColumn.Binding>
+                <MultiBinding Converter="{x:Static loc:StatusDisplayConverter.Instance}">
+                    <Binding Path="Status"/>
+                    <Binding Path="[StatusRegular]" Source="{x:Static loc:L.Strings}"/>
+                    <Binding Path="[StatusVip]" Source="{x:Static loc:L.Strings}"/>
+                </MultiBinding>
+            </DataGridTextColumn.Binding>
+        </DataGridTextColumn>
                 <DataGridTextColumn x:Name="AddressColumn" Header="{Binding [Address], Source={x:Static loc:L.Strings}}" Binding="{Binding Adresa}" Width="2*"/>
             </DataGrid.Columns>
         </DataGrid>

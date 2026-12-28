@@ -24,6 +24,7 @@ public partial class KnjigaWindow : Window, IObserver
         IzdavacController izdavacController, KnjigaModel? postojeca = null)
     {
         InitializeComponent();
+        Language = L.DateLanguage;
         _knjigaController = knjigaController;
         _izdavacController = izdavacController;
         _postojeca = postojeca;
@@ -43,7 +44,7 @@ public partial class KnjigaWindow : Window, IObserver
             NazivTextBox.Text = _postojeca.Naziv;
             ZanrTextBox.Text = _postojeca.Zanr;
             GodinaTextBox.Text = _postojeca.GodinaIzdanja.ToString();
-            CenaTextBox.Text = _postojeca.Cena.ToString(CultureInfo.CurrentCulture);
+            CenaTextBox.Text = _postojeca.Cena.ToString(L.DisplayCulture);
             BrojStranaTextBox.Text = _postojeca.BrojStrana.ToString();
             IzdavacComboBox.SelectedItem = izdavaci.FirstOrDefault(i =>
                 EntityComparison.SameIdentifier(i.Sifra, _postojeca.SifraIzdavaca));

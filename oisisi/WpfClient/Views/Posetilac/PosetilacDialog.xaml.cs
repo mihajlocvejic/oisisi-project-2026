@@ -25,6 +25,7 @@ public partial class PosetilacDialog : Window, IObserver
         PosetilacModel? postojeci = null)
     {
         InitializeComponent();
+        Language = L.DateLanguage;
         DatumRodjenjaPicker.Language = L.DateLanguage;
         _posetilacController = posetilacController;
         _adresaController = adresaController;
@@ -188,7 +189,7 @@ public partial class PosetilacDialog : Window, IObserver
     {
         if (e.OriginalSource is DatePickerTextBox date)
         {
-            _datumRodjenja = DateTime.TryParseExact(date.Text.Trim(),
+            _datumRodjenja = DateTime.TryParseExact(date.Text.Replace(" ", ""),
                 ["d.M.yyyy", "d.M.yyyy.", "d/M/yyyy"], CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out DateTime datum) ? datum : null;
         }
@@ -238,7 +239,7 @@ public partial class PosetilacDialog : Window, IObserver
             if (saved)
                 DialogResult = true;
             else
-                Feedback.Text = error;
+                Feedback.Text = L.VisitorError(error);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
