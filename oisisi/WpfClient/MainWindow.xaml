@@ -166,7 +166,7 @@
             </MenuItem>
         </Menu>
 
-        <controls:EntityToolbar Grid.Row="1"/>
+        <controls:EntityToolbar x:Name="EntityTools" Grid.Row="1"/>
 
         <TabControl x:Name="EntityTabs"
                     Grid.Row="2"
@@ -202,11 +202,31 @@
             </TabItem>
 
             <TabItem x:Name="AutoriTab" Header="{DynamicResource Authors}">
-                <authors:AutorGrid x:Name="AutoriGrid"/>
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0"
+                                HorizontalAlignment="Right" DataContext="{Binding Pages, ElementName=AutoriGrid}">
+                        <Button x:Name="PreviousAuthorPageButton" Content="{DynamicResource Previous}" Padding="10,4"
+                                Click="PreviousAuthorPage_Click" IsEnabled="{Binding CanGoPrevious}"/>
+                        <TextBlock Text="{Binding PageLabel}" Margin="12,0" VerticalAlignment="Center"/>
+                        <Button x:Name="NextAuthorPageButton" Content="{DynamicResource Next}" Padding="10,4"
+                                Click="NextAuthorPage_Click" IsEnabled="{Binding CanGoNext}"/>
+                    </StackPanel>
+                    <authors:AutorGrid x:Name="AutoriGrid"/>
+                </DockPanel>
             </TabItem>
 
             <TabItem x:Name="KnjigeTab" Header="{DynamicResource Books}">
-                <books:KnjigaGrid x:Name="KnjigeGrid"/>
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0"
+                                HorizontalAlignment="Right" DataContext="{Binding Pages, ElementName=KnjigeGrid}">
+                        <Button x:Name="PreviousBookPageButton" Content="{DynamicResource Previous}" Padding="10,4"
+                                Click="PreviousBookPage_Click" IsEnabled="{Binding CanGoPrevious}"/>
+                        <TextBlock Text="{Binding PageLabel}" Margin="12,0" VerticalAlignment="Center"/>
+                        <Button x:Name="NextBookPageButton" Content="{DynamicResource Next}" Padding="10,4"
+                                Click="NextBookPage_Click" IsEnabled="{Binding CanGoNext}"/>
+                    </StackPanel>
+                    <books:KnjigaGrid x:Name="KnjigeGrid"/>
+                </DockPanel>
             </TabItem>
         </TabControl>
 

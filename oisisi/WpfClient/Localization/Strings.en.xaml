@@ -214,4 +214,7 @@ Luka Gligorić - student at the Faculty of Technical Sciences in Novi Sad. Works
     <sys:String x:Key="RemoveSelectedAuthor" xml:space="preserve">Remove selected author</sys:String>
     <sys:String x:Key="SelectAuthor" xml:space="preserve">Select an author</sys:String>
     <sys:String x:Key="SelectAuthorTitle" xml:space="preserve">Select author</sys:String>
+    <sys:String x:Key="SearchVisitorsHint" xml:space="preserve">Surname | Surname, first name | Card number, first name, surname</sys:String>
+    <sys:String x:Key="SearchAuthorsHint" xml:space="preserve">Surname or surname, first name</sys:String>
+    <sys:String x:Key="SearchBooksHint" xml:space="preserve">Part of title or ISBN</sys:String>
 </ResourceDictionary>

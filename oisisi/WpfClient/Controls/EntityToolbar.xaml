@@ -29,5 +29,9 @@
     <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE721;" ToolTip="{DynamicResource Search}"
             Command="ApplicationCommands.Find" CommandParameter="{Binding Text, ElementName=SearchBox}"/>
     <TextBox x:Name="SearchBox" Width="200" HorizontalAlignment="Right" VerticalContentAlignment="Center"
-             ToolTip="{DynamicResource SearchActiveTable}" AutomationProperties.Name="{DynamicResource SearchActiveTable}"/>
+             ToolTip="{DynamicResource SearchVisitorsHint}" AutomationProperties.Name="{DynamicResource SearchActiveTable}">
+        <TextBox.InputBindings>
+            <KeyBinding Key="Enter" Command="ApplicationCommands.Find"/>
+        </TextBox.InputBindings>
+    </TextBox>
 </ToolBar>

@@ -214,4 +214,7 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="RemoveSelectedAuthor" xml:space="preserve">Ukloni izabranog autora</sys:String>
     <sys:String x:Key="SelectAuthor" xml:space="preserve">Izaberite autora</sys:String>
     <sys:String x:Key="SelectAuthorTitle" xml:space="preserve">Odaberi autora</sys:String>
+    <sys:String x:Key="SearchVisitorsHint" xml:space="preserve">Prezime | Prezime, ime | Broj kartice, ime, prezime</sys:String>
+    <sys:String x:Key="SearchAuthorsHint" xml:space="preserve">Prezime ili prezime, ime</sys:String>
+    <sys:String x:Key="SearchBooksHint" xml:space="preserve">Deo naziva ili ISBN broja</sys:String>
 </ResourceDictionary>

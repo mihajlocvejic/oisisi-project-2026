@@ -23,6 +23,7 @@ namespace WpfClient
         public static readonly RoutedUICommand CompareVisitorsCommand = new("Poredjenje posetilaca", nameof(CompareVisitorsCommand), typeof(MainWindow));
         private readonly ApplicationContext _context;
         private readonly DispatcherTimer _timer = new();
+        private readonly Dictionary<TabItem, string> _searchQueries = new();
 
         public MainWindow()
         {
@@ -61,6 +62,8 @@ namespace WpfClient
             L.SetLanguage(language);
             UpdateLanguage();
             PosetiociGrid.RefreshPageLabel();
+            AutoriGrid.Pages.RefreshPageLabel();
+            KnjigeGrid.Pages.RefreshPageLabel();
             UpdateActiveTabStatus();
         }
 
@@ -288,6 +291,14 @@ namespace WpfClient
             if (e.RemovedItems.Contains(PosetiociTab))
                 PosetiociGrid.UnselectAll();
 
+            if (EntityTabs.SelectedItem is TabItem active)
+            {
+                EntityTools.SearchBox.Text = _searchQueries.GetValueOrDefault(active, string.Empty);
+                EntityTools.SearchBox.SetResourceReference(FrameworkElement.ToolTipProperty,
+                    active == AutoriTab ? "SearchAuthorsHint"
+                    : active == KnjigeTab ? "SearchBooksHint"
+                    : "SearchVisitorsHint");
+            }
             UpdateActiveTabStatus();
         }
 
@@ -304,30 +315,17 @@ namespace WpfClient
 
         private void Search_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            string query = (e.Parameter as string)?.Trim() ?? string.Empty;
-            if (PosetiociTab.IsSelected)
-            {
+            if (EntityTabs.SelectedItem is not TabItem active)
+                return;
+
+            string query = (e.Parameter as string ?? EntityTools.SearchBox.Text).Trim();
+            _searchQueries[active] = query;
+            if (active == PosetiociTab)
                 PosetiociGrid.ApplySearch(query);
-                return;
-            }
-
-            if (EntityTabs.SelectedContent is not DataGrid grid ||
-                !grid.Items.CanFilter)
-                return;
-
-            var columns = grid.Columns
-                .OfType<DataGridBoundColumn>()
-                .Where(column => column.Visibility == Visibility.Visible)
-                .ToArray();
-
-            grid.Items.Filter = query.Length == 0
-                ? null
-                : item => columns.Any(column =>
-                    column.OnCopyingCellClipboardContent(item)?
-                        .ToString()?
-                        .Contains(
-                            query,
-                            StringComparison.CurrentCultureIgnoreCase) == true);
+            else if (active == AutoriTab)
+                AutoriGrid.ApplySearch(query);
+            else if (active == KnjigeTab)
+                KnjigeGrid.ApplySearch(query);
         }
 
         private void PreviousVisitorPage_Click(object sender, RoutedEventArgs e) =>
@@ -335,6 +333,18 @@ namespace WpfClient
 
         private void NextVisitorPage_Click(object sender, RoutedEventArgs e) =>
             PosetiociGrid.NextPage();
+
+        private void PreviousAuthorPage_Click(object sender, RoutedEventArgs e) =>
+            AutoriGrid.Pages.PreviousPage();
+
+        private void NextAuthorPage_Click(object sender, RoutedEventArgs e) =>
+            AutoriGrid.Pages.NextPage();
+
+        private void PreviousBookPage_Click(object sender, RoutedEventArgs e) =>
+            KnjigeGrid.Pages.PreviousPage();
+
+        private void NextBookPage_Click(object sender, RoutedEventArgs e) =>
+            KnjigeGrid.Pages.NextPage();
 
         private void OpenVisitors_Click(object sender, RoutedEventArgs e)
         {
