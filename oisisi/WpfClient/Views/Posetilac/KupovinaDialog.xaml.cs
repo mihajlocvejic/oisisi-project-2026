@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.Globalization;
 using System.IO;
 using System.Windows;
@@ -19,6 +20,7 @@ public partial class KupovinaDialog : Window
     public KupovinaDialog(PosetilacController controller, string brojClanskeKarte, ZeljenaKnjigaDTO knjiga)
     {
         InitializeComponent();
+        Datum.Language = L.DateLanguage;
         _controller = controller;
         _brojClanskeKarte = brojClanskeKarte;
         _isbn = knjiga.ISBN;
@@ -34,7 +36,7 @@ public partial class KupovinaDialog : Window
         if (e.OriginalSource is not DatePickerTextBox box)
             return;
 
-        DateTime.TryParseExact(box.Text.Replace(" ", ""), ["d.M.yyyy", "d.M.yyyy."],
+        DateTime.TryParseExact(box.Text.Replace(" ", ""), ["d.M.yyyy", "d.M.yyyy.", "d/M/yyyy"],
             CultureInfo.InvariantCulture, DateTimeStyles.None, out _datum);
         ValidateForm();
     }
@@ -49,7 +51,7 @@ public partial class KupovinaDialog : Window
     private void ValidateForm()
     {
         bool validDate = KupovinaValidator.IsValidPurchaseDate(_datum);
-        Feedback.Text = validDate ? "" : "Unesite datum do danas u formatu dd.MM.yyyy.";
+        Feedback.Text = validDate ? "" : L.Get("InvalidPurchaseDate");
         Potvrdi.IsEnabled = validDate && Ocena.SelectedItem is int ocena && KupovinaValidator.IsValidRating(ocena);
     }
 
@@ -63,13 +65,13 @@ public partial class KupovinaDialog : Window
             if (_controller.UpisiKupovinu(_brojClanskeKarte, _isbn, _datum, ocena))
                 DialogResult = true;
             else
-                Feedback.Text = "Proverite da li je knjiga još na listi želja i da li je već kupljena.";
+                Feedback.Text = L.Get("PurchaseUnavailable");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             Feedback.Text = ex.Data.Contains("RollbackError")
-                ? "Vraćanje liste želja nije uspelo. Proverite CSV datoteke."
-                : "Upis nije uspeo. Proverite pristup CSV datotekama i pokušajte ponovo.";
+                ? L.Get("WishlistRollbackFailed")
+                : L.Get("PurchaseSaveFailed");
         }
     }
 }

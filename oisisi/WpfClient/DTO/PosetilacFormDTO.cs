@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using Core.Models;
 using Core.Validation;
 
@@ -10,21 +11,21 @@ public record PosetilacFormDTO(string Ime, string Prezime, string BrojClanskeKar
     public string Validate()
     {
         if (!PosetilacValidator.IsValidText(Ime) || !PosetilacValidator.IsValidText(Prezime))
-            return "Unesite ime i prezime bez znaka |.";
+            return L.Get("InvalidName");
         if (!PosetilacValidator.IsValidMembershipCard(BrojClanskeKarte))
-            return "Broj članske karte mora biti u formatu SK-1-2026.";
+            return L.Get("InvalidCard");
         if (DatumRodjenja is not DateTime datum || !PosetilacValidator.IsValidBirthDate(datum))
-            return "Unesite ispravan datum rođenja, najkasnije današnji datum.";
+            return L.Get("InvalidVisitorBirthDate");
         if (!PosetilacValidator.IsValidPhone(Telefon))
-            return "Telefon mora imati 6–15 cifara i može početi znakom +.";
+            return L.Get("InvalidPhone");
         if (!PosetilacValidator.IsValidEmail(Email))
-            return "Unesite ispravnu e-mail adresu.";
+            return L.Get("InvalidEmail");
         if (!int.TryParse(GodinaClanstva, out int godina) || !PosetilacValidator.IsValidMembershipYear(godina))
-            return "Godina članstva mora biti pozitivan ceo broj.";
+            return L.Get("InvalidMembershipYear");
         if (Status is not StatusPosetioca status || !PosetilacValidator.IsValidStatus(status))
-            return "Izaberite status posetioca.";
+            return L.Get("SelectStatus");
         if (!AdresaValidator.IsValid(Adresa))
-            return "Izaberite adresu ili popunite sva polja nove adrese bez znaka |.";
+            return L.Get("InvalidAddress");
         return string.Empty;
     }
 

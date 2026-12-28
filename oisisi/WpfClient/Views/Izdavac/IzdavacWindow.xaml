@@ -1,7 +1,8 @@
 <Window x:Class="WpfClient.Views.Izdavac.IzdavacWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Izdavači"
+        xmlns:loc="clr-namespace:WpfClient.Localization"
+        Title="{DynamicResource Publishers}"
         Width="740" Height="440"
         MinWidth="560" MinHeight="280"
         WindowStartupLocation="CenterOwner"
@@ -20,19 +21,19 @@
                   HorizontalGridLinesBrush="#E2E6EB"
                   AlternatingRowBackground="#F5F8FB">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Šifra" Binding="{Binding Sifra}" Width="*"/>
-                <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*"/>
-                <DataGridTextColumn Header="Šef izdavača" Binding="{Binding SefIzdavaca}" Width="2*"/>
-                <DataGridTextColumn Header="Broj autora" Binding="{Binding BrojAutora}" Width="*"/>
-                <DataGridTextColumn Header="Broj knjiga" Binding="{Binding BrojKnjiga}" Width="*"/>
+                <DataGridTextColumn Header="{Binding [Code], Source={x:Static loc:L.Strings}}" Binding="{Binding Sifra}" Width="*"/>
+                <DataGridTextColumn Header="{Binding [PublisherName], Source={x:Static loc:L.Strings}}" Binding="{Binding Naziv}" Width="2*"/>
+                <DataGridTextColumn Header="{Binding [PublisherChief], Source={x:Static loc:L.Strings}}" Binding="{Binding SefIzdavaca}" Width="2*"/>
+                <DataGridTextColumn Header="{Binding [AuthorCount], Source={x:Static loc:L.Strings}}" Binding="{Binding BrojAutora}" Width="*"/>
+                <DataGridTextColumn Header="{Binding [BookCount], Source={x:Static loc:L.Strings}}" Binding="{Binding BrojKnjiga}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
 
         <DockPanel Grid.Row="1" Margin="0,14,0,0" LastChildFill="True">
-            <Button DockPanel.Dock="Right" Content="Zatvori" Width="95"
+            <Button DockPanel.Dock="Right" Content="{DynamicResource Close}" Width="95"
                     Padding="10,5" IsCancel="True" IsDefault="True"
                     Click="Close_Click"/>
-            <Button x:Name="PostaviSefaButton" DockPanel.Dock="Left" Content="Postavi sefa" Padding="10,5"
+            <Button x:Name="PostaviSefaButton" DockPanel.Dock="Left" Content="{DynamicResource AssignChief}" Padding="10,5"
                     Margin="0,0,12,0" IsEnabled="False" Click="PostaviSefa_Click"/>
             <TextBlock x:Name="BrojIzdavacaText" VerticalAlignment="Center"/>
         </DockPanel>

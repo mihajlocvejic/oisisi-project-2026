@@ -23,11 +23,11 @@
             <DockPanel/>
         </ItemsPanelTemplate>
     </ToolBar.ItemsPanel>
-    <Button Style="{StaticResource IconButton}" Content="&#xE710;" ToolTip="Dodaj" Command="ApplicationCommands.New"/>
-    <Button Style="{StaticResource IconButton}" Content="&#xE70F;" ToolTip="Izmeni" Command="ApplicationCommands.Properties"/>
-    <Button Style="{StaticResource IconButton}" Content="&#xE74D;" ToolTip="Obriši" Command="ApplicationCommands.Delete"/>
-    <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE721;" ToolTip="Pretraži"
+    <Button Style="{StaticResource IconButton}" Content="&#xE710;" ToolTip="{DynamicResource Add}" Command="ApplicationCommands.New"/>
+    <Button Style="{StaticResource IconButton}" Content="&#xE70F;" ToolTip="{DynamicResource Edit}" Command="ApplicationCommands.Properties"/>
+    <Button Style="{StaticResource IconButton}" Content="&#xE74D;" ToolTip="{DynamicResource Delete}" Command="ApplicationCommands.Delete"/>
+    <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE721;" ToolTip="{DynamicResource Search}"
             Command="ApplicationCommands.Find" CommandParameter="{Binding Text, ElementName=SearchBox}"/>
     <TextBox x:Name="SearchBox" Width="200" HorizontalAlignment="Right" VerticalContentAlignment="Center"
-             ToolTip="Pretraga aktivne tabele" AutomationProperties.Name="Pretraga aktivne tabele"/>
+             ToolTip="{DynamicResource SearchActiveTable}" AutomationProperties.Name="{DynamicResource SearchActiveTable}"/>
 </ToolBar>

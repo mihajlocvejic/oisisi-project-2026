@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.Globalization;
 using Core.Models;
 using Core.Validation;
@@ -12,20 +13,20 @@ public record KnjigaFormDTO(string ISBN, string Naziv, string Zanr, string Godin
     public string Validate()
     {
         if (!KnjigaValidator.IsValidISBN(ISBN))
-            return "Unesite ispravan ISBN-10 ili ISBN-13.";
+            return L.Get("InvalidIsbn");
         if (!KnjigaValidator.IsValidText(Naziv))
-            return "Unesite naziv knjige bez znaka |.";
+            return L.Get("InvalidTitle");
         if (!KnjigaValidator.IsValidText(Zanr))
-            return "Unesite žanr knjige bez znaka |.";
+            return L.Get("InvalidGenre");
         if (!int.TryParse(GodinaIzdanja, out int godina) || !KnjigaValidator.IsValidYear(godina))
-            return $"Godina izdanja mora biti između 1450. i {DateTime.Today.Year}.";
+            return L.Get("InvalidPublicationYear", DateTime.Today.Year);
         if (!decimal.TryParse(Cena, PriceStyles, CultureInfo.CurrentCulture, out decimal cena)
             || !KnjigaValidator.IsValidPrice(cena))
-            return $"Cena mora biti nenegativan broj, npr. {1200.50m.ToString("F2", CultureInfo.CurrentCulture)} (bez separatora hiljada).";
+            return L.Get("InvalidPrice", 1200.50m.ToString("F2", CultureInfo.CurrentCulture));
         if (!int.TryParse(BrojStrana, out int brojStrana) || !KnjigaValidator.IsValidPageCount(brojStrana))
-            return "Broj strana mora biti pozitivan ceo broj.";
+            return L.Get("InvalidPages");
         if (!KnjigaValidator.IsValidPublisherCode(SifraIzdavaca))
-            return "Izaberite izdavača.";
+            return L.Get("SelectPublisher");
         return string.Empty;
     }
 

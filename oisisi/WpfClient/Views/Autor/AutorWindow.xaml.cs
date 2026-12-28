@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.Globalization;
 using System.IO;
 using System.Windows;
@@ -22,6 +23,7 @@ public partial class AutorWindow : Window
         Core.Models.Autor? author = null)
     {
         InitializeComponent();
+        Birth.Language = L.DateLanguage;
         _authors = authors;
         _addresses = addresses;
         _books = books;
@@ -33,13 +35,13 @@ public partial class AutorWindow : Window
             ValidateForm();
         };
         AddHandler(TextBoxBase.TextChangedEvent, new TextChangedEventHandler(InputChanged), true);
-        Addresses.Items.Add("Unesi novu adresu");
+        Addresses.Items.Add(L.Get("NewAddress"));
         foreach (var address in addresses.GetAll())
             Addresses.Items.Add(address);
         Addresses.SelectedIndex = 0;
         if (author != null)
         {
-            Title = "Izmena autora";
+            Title = L.Get("EditAuthor");
             Card.IsReadOnly = true;
             Card.Text = author.BrojLicneKarte;
             FirstName.Text = author.Ime;
@@ -95,19 +97,19 @@ public partial class AutorWindow : Window
             if (_books.UkloniAutoraSaKnjige(_editingId, book.ISBN))
                 RefreshAuthorBooks();
             else
-                MessageBox.Show(this, "Veza autora i knjige ne postoji.", "Greska", MessageBoxButton.OK, MessageBoxImage.Warning);
+                LocalizedMessageBox.Show(this, L.Get("LinkMissing"), L.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            MessageBox.Show(this, "Uklanjanje nije uspelo. Proverite pristup CSV datotekama.",
-                "Greska", MessageBoxButton.OK, MessageBoxImage.Error);
+            LocalizedMessageBox.Show(this, L.Get("RemoveFailed"),
+                L.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
     private void InputChanged(object sender, TextChangedEventArgs e)
     {
         if (e.OriginalSource is DatePickerTextBox date)
-            DateTime.TryParseExact(date.Text, ["d.M.yyyy", "d.M.yyyy."], CultureInfo.InvariantCulture,
+            DateTime.TryParseExact(date.Text, ["d.M.yyyy", "d.M.yyyy.", "d/M/yyyy"], CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out _birthDate);
         ValidateForm();
     }
@@ -127,7 +129,7 @@ public partial class AutorWindow : Window
             _birthDate, Phone.Text.Trim(), Email.Text.Trim(), Experience.Text.Trim(), address);
         string error = form.Validate();
         if (_editingId == null && form.BrojLicneKarte.Length > 0 && _authors.GetById(form.BrojLicneKarte) != null)
-            error = "Autor sa tim brojem lične karte već postoji.";
+            error = L.Get("DuplicateAuthor");
 
         Feedback.Text = error;
         Confirm.IsEnabled = error.Length == 0;
@@ -151,7 +153,7 @@ public partial class AutorWindow : Window
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Feedback.Text = "Čuvanje nije uspelo. Proverite pristup CSV datotekama i pokušajte ponovo.";
+            Feedback.Text = L.Get("SaveRetry");
         }
     }
 }

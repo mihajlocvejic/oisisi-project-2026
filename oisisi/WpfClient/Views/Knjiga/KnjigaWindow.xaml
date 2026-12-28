@@ -1,7 +1,7 @@
 <Window x:Class="WpfClient.Views.Knjiga.KnjigaWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Dodavanje knjige"
+        Title="{DynamicResource NewBook}"
         Width="500" Height="550"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize">
@@ -9,9 +9,9 @@
         <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
             <TextBlock x:Name="Feedback" Foreground="DarkRed" TextWrapping="Wrap" Margin="0,0,0,8"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button x:Name="Confirm" Content="Potvrdi" Width="95" Margin="0,0,8,0"
+                <Button x:Name="Confirm" Content="{DynamicResource Confirm}" Width="95" Margin="0,0,8,0"
                         IsEnabled="False" IsDefault="True" Click="Save_Click"/>
-                <Button Content="Odustani" Width="95" IsCancel="True"/>
+                <Button Content="{DynamicResource Cancel}" Width="95" IsCancel="True"/>
             </StackPanel>
         </StackPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -31,37 +31,37 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Text="ISBN" VerticalAlignment="Center" Margin="0,4"/>
+                <TextBlock Grid.Row="0" Text="{DynamicResource ISBN}" VerticalAlignment="Center" Margin="0,4"/>
                 <TextBox x:Name="ISBNTextBox" Grid.Row="0" Grid.Column="1" Margin="0,4"
-                         AutomationProperties.Name="ISBN"/>
+                         AutomationProperties.Name="{DynamicResource ISBN}"/>
 
-                <TextBlock Grid.Row="1" Text="Naziv" VerticalAlignment="Center" Margin="0,4"/>
+                <TextBlock Grid.Row="1" Text="{DynamicResource Name}" VerticalAlignment="Center" Margin="0,4"/>
                 <TextBox x:Name="NazivTextBox" Grid.Row="1" Grid.Column="1" Margin="0,4"
-                         AutomationProperties.Name="Naziv"/>
+                         AutomationProperties.Name="{DynamicResource Name}"/>
 
-                <TextBlock Grid.Row="2" Text="Žanr" VerticalAlignment="Center" Margin="0,4"/>
+                <TextBlock Grid.Row="2" Text="{DynamicResource Genre}" VerticalAlignment="Center" Margin="0,4"/>
                 <TextBox x:Name="ZanrTextBox" Grid.Row="2" Grid.Column="1" Margin="0,4"
-                         AutomationProperties.Name="Žanr"/>
+                         AutomationProperties.Name="{DynamicResource Genre}"/>
 
-                <TextBlock Grid.Row="3" Text="Godina izdanja" VerticalAlignment="Center" Margin="0,4"/>
+                <TextBlock Grid.Row="3" Text="{DynamicResource PublicationYear}" VerticalAlignment="Center" Margin="0,4"/>
                 <TextBox x:Name="GodinaTextBox" Grid.Row="3" Grid.Column="1" Margin="0,4"
-                         AutomationProperties.Name="Godina izdanja"/>
+                         AutomationProperties.Name="{DynamicResource PublicationYear}"/>
 
-                <TextBlock Grid.Row="4" Text="Cena" VerticalAlignment="Center" Margin="0,4"/>
+                <TextBlock Grid.Row="4" Text="{DynamicResource Price}" VerticalAlignment="Center" Margin="0,4"/>
                 <TextBox x:Name="CenaTextBox" Grid.Row="4" Grid.Column="1" Margin="0,4"
-                         AutomationProperties.Name="Cena" ToolTip="Unesite cenu bez separatora hiljada"/>
+                         AutomationProperties.Name="{DynamicResource Price}" ToolTip="{DynamicResource PriceHint}"/>
 
-                <TextBlock Grid.Row="5" Text="Broj strana" VerticalAlignment="Center" Margin="0,4"/>
+                <TextBlock Grid.Row="5" Text="{DynamicResource Pages}" VerticalAlignment="Center" Margin="0,4"/>
                 <TextBox x:Name="BrojStranaTextBox" Grid.Row="5" Grid.Column="1" Margin="0,4"
-                         AutomationProperties.Name="Broj strana"/>
+                         AutomationProperties.Name="{DynamicResource Pages}"/>
 
-                <TextBlock Grid.Row="6" Text="Izdavač" VerticalAlignment="Center" Margin="0,4"/>
+                <TextBlock Grid.Row="6" Text="{DynamicResource Publisher}" VerticalAlignment="Center" Margin="0,4"/>
                 <ComboBox x:Name="IzdavacComboBox" Grid.Row="6" Grid.Column="1" Margin="0,4"
-                         AutomationProperties.Name="Izdavač" DisplayMemberPath="Naziv"/>
+                         AutomationProperties.Name="{DynamicResource Publisher}" DisplayMemberPath="Naziv"/>
 
-                <TextBlock x:Name="AutoriLabel" Grid.Row="7" Text="Autori (opciono)" Margin="0,6"/>
+                <TextBlock x:Name="AutoriLabel" Grid.Row="7" Text="{DynamicResource OptionalAuthors}" Margin="0,6"/>
                 <ListBox x:Name="AutoriListBox" Grid.Row="7" Grid.Column="1" Height="126" Margin="0,4"
-                         AutomationProperties.Name="Autori" SelectionMode="Multiple">
+                         AutomationProperties.Name="{DynamicResource Authors}" SelectionMode="Multiple">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock>

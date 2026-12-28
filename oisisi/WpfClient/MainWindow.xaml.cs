@@ -1,4 +1,5 @@
-﻿using Core;
+using WpfClient.Localization;
+using Core;
 using System;
 using System.ComponentModel;
 using System.IO;
@@ -26,6 +27,7 @@ namespace WpfClient
         public MainWindow()
         {
             InitializeComponent();
+            UpdateLanguage();
 
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
@@ -49,6 +51,29 @@ namespace WpfClient
             _timer.Start();
 
             Closed += (sender, e) => _timer.Stop();
+        }
+
+        private void SerbianLanguage_Click(object sender, RoutedEventArgs e) => ChangeLanguage("sr");
+        private void EnglishLanguage_Click(object sender, RoutedEventArgs e) => ChangeLanguage("en");
+
+        private void ChangeLanguage(string language)
+        {
+            L.SetLanguage(language);
+            UpdateLanguage();
+            PosetiociGrid.RefreshPageLabel();
+            UpdateActiveTabStatus();
+        }
+
+        private void UpdateLanguage()
+        {
+            SerbianLanguageMenu.IsChecked = L.Language == "sr";
+            EnglishLanguageMenu.IsChecked = L.Language == "en";
+            AuthorVisitorsCommand.Text = L.Get("AuthorVisitors");
+            OpenVisitorsCommand.Text = L.Get("Visitors");
+            OpenBooksCommand.Text = L.Get("Books");
+            OpenAuthorsCommand.Text = L.Get("Authors");
+            OpenPublishersCommand.Text = L.Get("Publishers");
+            CompareVisitorsCommand.Text = L.Get("CompareVisitorsCommand");
         }
 
         private void New_CanExecute(object sender, CanExecuteRoutedEventArgs e)
@@ -95,10 +120,10 @@ namespace WpfClient
                 PosetiociGrid.SelectedItem is PosetilacDTO visitor)
             {
                 ConfirmDelete(
-                    "Brisanje posetioca",
-                    $"Da li želite da obrišete posetioca {visitor.Ime} {visitor.Prezime} " +
-                    $"(broj članske karte: {visitor.BrojClanskeKarte})?\n\n" +
-                    "Povezane kupovine biće uklonjene.",
+                    L.Get("DeleteVisitor"),
+                    L.Get("DeleteVisitorQuestion", visitor.Ime, visitor.Prezime) +
+                    L.Get("VisitorCardQuestion", visitor.BrojClanskeKarte) +
+                    L.Get("RelatedPurchases"),
                     () => _context.PosetilacController.Remove(
                         visitor.BrojClanskeKarte),
                     PosetiociGrid.Update);
@@ -107,11 +132,11 @@ namespace WpfClient
                      KnjigeGrid.SelectedItem is KnjigaDTO book)
             {
                 ConfirmDelete(
-                    "Brisanje knjige",
-                    $"Da li želite da obrišete knjigu „{book.Naziv}“ " +
-                    $"(ISBN: {book.ISBN})?\n\n" +
-                    "Biće uklonjene i kupovine, unosi na listama želja i veze sa autorima. " +
-                    "Autori ostaju u sistemu.",
+                    L.Get("DeleteBook"),
+                    L.Get("DeleteBookQuestion", book.Naziv) +
+                    L.Get("BookIsbnQuestion", book.ISBN) +
+                    L.Get("BookRelations") +
+                    L.Get("AuthorsRemain"),
                     () => _context.KnjigaController.Remove(book.ISBN),
                     KnjigeGrid.Update);
             }
@@ -119,10 +144,10 @@ namespace WpfClient
                      AutoriGrid.SelectedItem is AutorDTO author)
             {
                 ConfirmDelete(
-                    "Brisanje autora",
-                    $"Da li želite da obrišete autora {author.Ime} {author.Prezime} " +
-                    $"(broj lične karte: {author.BrojLicneKarte})?\n\n" +
-                    "Veze sa knjigama i izdavačima biće uklonjene. Knjige ostaju u sistemu.",
+                    L.Get("DeleteAuthor"),
+                    L.Get("DeleteAuthorQuestion", author.Ime, author.Prezime) +
+                    L.Get("AuthorIdQuestion", author.BrojLicneKarte) +
+                    L.Get("AuthorRelations"),
                     () => _context.AutorController.Remove(author.BrojLicneKarte),
                     AutoriGrid.Update);
             }
@@ -134,7 +159,7 @@ namespace WpfClient
             Func<bool> remove,
             Action refresh)
         {
-            if (MessageBox.Show(
+            if (LocalizedMessageBox.Show(
                     this,
                     question,
                     title,
@@ -150,9 +175,9 @@ namespace WpfClient
                 if (!remove())
                 {
                     refresh();
-                    MessageBox.Show(
+                    LocalizedMessageBox.Show(
                         this,
-                        "Brisanje nije završeno. Proverite izabrani red.",
+                        L.Get("DeleteFailed"),
                         title,
                         MessageBoxButton.OK,
                         MessageBoxImage.Warning);
@@ -161,10 +186,10 @@ namespace WpfClient
             catch (Exception ex) when (
                 ex is IOException or UnauthorizedAccessException)
             {
-                MessageBox.Show(
+                LocalizedMessageBox.Show(
                     this,
-                    "Nisu sačuvane sve izmene. Proverite pristup CSV datotekama " +
-                    "i stanje povezanih podataka.",
+                    L.Get("SavePartial1") +
+                    L.Get("SavePartial2"),
                     title,
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
@@ -272,7 +297,8 @@ namespace WpfClient
                 MainStatusBar.Items.Count > 2 &&
                 MainStatusBar.Items[2] is StatusBarItem statusItem)
             {
-                statusItem.Content = tab.Header;
+                statusItem.SetBinding(ContentControl.ContentProperty,
+                    new System.Windows.Data.Binding(nameof(TabItem.Header)) { Source = tab });
             }
         }
 
@@ -363,19 +389,10 @@ namespace WpfClient
 
         private void About_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
+            LocalizedMessageBox.Show(
                 this,
-                "Informacioni sistem uprave sajma knjiga\n" +
-                "Verzija 1.0\n\n" +
-                "Aplikacija namenjena referentima sajma knjiga za upravljanje " +
-                "posetiocima, autorima, knjigama i izdavačima.\n\n" +
-                "Autori:\n\n" +
-                "Mihajlo Cvejić – student treće godine Računarstva i automatike " +
-                "na Fakultetu tehničkih nauka u Novom Sadu. U projektu radi na " +
-                "posetiocima, kupovinama, izdavačima i zajedničkoj serijalizaciji.\n\n" +
-                "Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. " +
-                "U projektu radi na autorima, knjigama, adresama i vezama autora i knjiga.",
-                "About",
+                L.Get("AboutText"),
+                L.Get("AboutTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
         }
@@ -383,7 +400,7 @@ namespace WpfClient
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             if (TrySaveAll())
-                MessageBox.Show(this, "Podaci su uspešno sačuvani.");
+                LocalizedMessageBox.Show(this, L.Get("Saved"));
         }
 
         protected override void OnClosing(CancelEventArgs e)
@@ -403,9 +420,9 @@ namespace WpfClient
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                MessageBox.Show(this,
-                    "Podaci nisu u potpunosti sacuvani. Proverite pristup CSV datotekama i pokusajte ponovo.",
-                    "Greska pri cuvanju", MessageBoxButton.OK, MessageBoxImage.Error);
+                LocalizedMessageBox.Show(this,
+                    L.Get("SaveFailed"),
+                    L.Get("SaveError"), MessageBoxButton.OK, MessageBoxImage.Error);
                 return false;
             }
         }
