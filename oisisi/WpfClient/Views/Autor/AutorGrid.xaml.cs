@@ -11,6 +11,7 @@ namespace WpfClient.Views.Autor;
 public partial class AutorGrid : DataGrid, IObserver
 {
     private AutorController? _controller;
+    private Predicate<AutorDTO> _filter = _ => true;
     public ObservableCollection<AutorDTO> Autori { get; } = new();
 
     public AutorGrid()
@@ -36,6 +37,21 @@ public partial class AutorGrid : DataGrid, IObserver
         Update();
     }
 
+    public void ApplySearch(string query)
+    {
+        var parts = query.Split(',', StringSplitOptions.TrimEntries);
+        _filter = parts switch
+        {
+            [""] => _ => true,
+            [var surname] => a => a.Prezime.Contains(surname, StringComparison.CurrentCultureIgnoreCase),
+            [var surname, var name] when surname.Length > 0 && name.Length > 0 =>
+                a => a.Prezime.Contains(surname, StringComparison.CurrentCultureIgnoreCase)
+                    && a.Ime.Contains(name, StringComparison.CurrentCultureIgnoreCase),
+            _ => _ => false
+        };
+        Update();
+    }
+
     public void Update()
     {
         if (_controller == null)
@@ -44,7 +60,11 @@ public partial class AutorGrid : DataGrid, IObserver
         string? selectedId = (SelectedItem as AutorDTO)?.BrojLicneKarte;
         Autori.Clear();
         foreach (var autor in _controller.GetAll())
-            Autori.Add(new AutorDTO(autor));
+        {
+            var dto = new AutorDTO(autor);
+            if (_filter(dto))
+                Autori.Add(dto);
+        }
 
         if (selectedId != null)
             SelectedItem = Autori.FirstOrDefault(a =>

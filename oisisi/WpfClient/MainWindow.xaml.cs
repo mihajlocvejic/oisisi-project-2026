@@ -285,6 +285,12 @@ namespace WpfClient
                 return;
             }
 
+            if (AutoriTab.IsSelected)
+            {
+                AutoriGrid.ApplySearch(query);
+                return;
+            }
+
             if (EntityTabs.SelectedContent is not DataGrid grid ||
                 !grid.Items.CanFilter)
                 return;
