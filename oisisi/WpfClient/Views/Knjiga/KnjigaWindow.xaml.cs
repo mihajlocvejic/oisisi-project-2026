@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using Core.Controllers;
+using Core.Observer;
 using Core.Utils;
 using WpfClient.DTO;
 using AutorModel = Core.Models.Autor;
@@ -12,7 +13,7 @@ using KnjigaModel = Core.Models.Knjiga;
 
 namespace WpfClient.Views.Knjiga;
 
-public partial class KnjigaWindow : Window
+public partial class KnjigaWindow : Window, IObserver
 {
     private readonly KnjigaController _knjigaController;
     private readonly IzdavacController _izdavacController;
@@ -45,15 +46,54 @@ public partial class KnjigaWindow : Window
             BrojStranaTextBox.Text = _postojeca.BrojStrana.ToString();
             IzdavacComboBox.SelectedItem = izdavaci.FirstOrDefault(i =>
                 EntityComparison.SameIdentifier(i.Sifra, _postojeca.SifraIzdavaca));
-            AutoriLabel.Text = "Autori";
-            AutoriListBox.ItemsSource = _knjigaController.GetAutoriKnjige(_postojeca.ISBN);
-            AutoriListBox.IsEnabled = false;
+            AutoriListBox.Visibility = Visibility.Collapsed;
+            AutorPanel.Visibility = Visibility.Visible;
+            _knjigaController.Subscribe(this);
+            Closed += (_, _) => _knjigaController.Unsubscribe(this);
+            Update();
         }
 
         AddHandler(TextBoxBase.TextChangedEvent, new TextChangedEventHandler((_, _) => ValidateForm()), true);
         IzdavacComboBox.SelectionChanged += (_, _) => ValidateForm();
         AutoriListBox.SelectionChanged += (_, _) => ValidateForm();
         ValidateForm();
+    }
+
+    public void Update()
+    {
+        if (_postojeca == null)
+            return;
+
+        var autori = _knjigaController.GetAutoriKnjige(_postojeca.ISBN)
+            .Select(a => new AutorDTO(a)).ToList();
+        AutoriLabel.Text = autori.Count > 1 ? $"Autori ({autori.Count})" : "Autor *";
+        PovezaniAutori.ItemsSource = autori;
+        PovezaniAutori.SelectedIndex = autori.Count == 0 ? -1 : 0;
+        PovezaniAutori.IsEnabled = autori.Count > 1;
+        DodajAutora.IsEnabled = autori.Count == 0;
+    }
+
+    private void DodajAutora_Click(object sender, RoutedEventArgs e)
+    {
+        if (_postojeca == null || !DodajAutora.IsEnabled)
+            return;
+
+        var dialog = new OdaberiAutoraDialog(_izdavacController.GetAllAutori()
+            .Select(a => new AutorDTO(a)).ToList()) { Owner = this };
+        if (dialog.ShowDialog() != true || dialog.IzabraniAutor is not AutorDTO autor)
+            return;
+
+        try
+        {
+            if (!_knjigaController.DodajAutoraNaKnjigu(autor.BrojLicneKarte, _postojeca.ISBN))
+                Feedback.Text = "Autor nije dodat. Proverite izabranu knjigu i autora.";
+            else
+                ValidateForm();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Feedback.Text = "Dodavanje autora nije uspelo. Proverite pristup CSV datoteci.";
+        }
     }
 
     private KnjigaFormDTO? ValidateForm()
