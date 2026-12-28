@@ -226,4 +226,8 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="NoWishlistAuthors" xml:space="preserve">Na listi želja nema knjiga sa dodeljenim autorima.</sys:String>
     <sys:String x:Key="AuthorCountValue" xml:space="preserve">Broj autora: {0}</sys:String>
     <sys:String x:Key="NoSearchResults" xml:space="preserve">Nema rezultata pretrage.</sys:String>
+    <sys:String x:Key="PublisherBooks" xml:space="preserve">Knjige izdavača</sys:String>
+    <sys:String x:Key="PublisherLabel" xml:space="preserve">Izdavač: {0} ({1})</sys:String>
+    <sys:String x:Key="NoPublisherBooks" xml:space="preserve">Izdavač nema izdatih knjiga.</sys:String>
+    <sys:String x:Key="BookCountValue" xml:space="preserve">Broj knjiga: {0}</sys:String>
 </ResourceDictionary>

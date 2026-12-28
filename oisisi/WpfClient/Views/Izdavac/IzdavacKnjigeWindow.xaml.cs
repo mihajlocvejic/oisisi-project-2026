@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.Windows;
 using WpfClient.DTO;
 
@@ -10,6 +11,6 @@ public partial class IzdavacKnjigeWindow : Window
         InitializeComponent();
         IzdavacText.Text = $"Izdavač: {izdavac.Naziv} ({izdavac.Sifra})";
         KnjigeGrid.ItemsSource = knjige;
-        BrojKnjiga.Text = knjige.Count == 0 ? "Izdavač nema izdatih knjiga." : $"Broj knjiga: {knjige.Count}";
+        BrojKnjiga.Text = knjige.Count == 0 ? "Izdavač nema izdatih knjiga." : L.Get("BookCountValue", knjige.Count);
     }
 }

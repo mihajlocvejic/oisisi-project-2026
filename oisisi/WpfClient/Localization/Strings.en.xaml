@@ -226,4 +226,8 @@ Luka Gligorić - student at the Faculty of Technical Sciences in Novi Sad. Works
     <sys:String x:Key="NoWishlistAuthors" xml:space="preserve">No books with assigned authors on the wishlist.</sys:String>
     <sys:String x:Key="AuthorCountValue" xml:space="preserve">Author count: {0}</sys:String>
     <sys:String x:Key="NoSearchResults" xml:space="preserve">No search results.</sys:String>
+    <sys:String x:Key="PublisherBooks" xml:space="preserve">Publisher books</sys:String>
+    <sys:String x:Key="PublisherLabel" xml:space="preserve">Publisher: {0} ({1})</sys:String>
+    <sys:String x:Key="NoPublisherBooks" xml:space="preserve">The publisher has no published books.</sys:String>
+    <sys:String x:Key="BookCountValue" xml:space="preserve">Book count: {0}</sys:String>
 </ResourceDictionary>
