@@ -110,6 +110,37 @@ namespace Core.DAO
                     p.BrojClanskeKarte, brojClanskeKarte));
         }
 
+        internal void StageBookRemoval(Storage.CsvBatch batch, string isbn)
+        {
+            bool Same(string value) => EntityComparison.SameISBN(value, isbn);
+            var rows = GetAll();
+            var changes = new List<(Posetilac Original, Posetilac Updated)>();
+            for (int i = 0; i < rows.Count; i++)
+            {
+                var p = rows[i];
+                if (!p.ListaZeljaISBN.Any(Same) && !p.Kupovine.Any(k => Same(k.ISBN))) continue;
+                var updated = new Posetilac(p.Ime, p.Prezime, p.DatumRodjenja, p.Adresa, p.KontaktTelefon,
+                    p.Email, p.BrojClanskeKarte, p.GodinaClanstva, p.Status)
+                {
+                    Kupovine = p.Kupovine.Where(k => !Same(k.ISBN)).ToList(),
+                    ListaZeljaISBN = p.ListaZeljaISBN.Where(i => !Same(i)).ToList()
+                };
+                updated.IzracunajProsecnuOcenu();
+                rows[i] = updated;
+                changes.Add((p, updated));
+            }
+            if (changes.Count == 0) return;
+            batch.Stage(_fileName, rows, () =>
+            {
+                foreach (var (original, updated) in changes)
+                {
+                    original.Kupovine = updated.Kupovine;
+                    original.ListaZeljaISBN = updated.ListaZeljaISBN;
+                    original.IzracunajProsecnuOcenu();
+                }
+            });
+        }
+
         public void Save()
         {
             _serializer.ToCSV(_fileName, _posetioci);

@@ -82,27 +82,10 @@ namespace Core.Services
             }
         }
 
-        public void ObrisiKnjigu(string isbn)
+        internal void StageBookRemoval(Storage.CsvBatch batch, Knjiga book)
         {
-            Knjiga knjiga = _knjigaDAO.GetByISBN(isbn)
-                ?? throw new InvalidOperationException("Knjiga ne postoji.");
-            List<AutorKnjiga> veze = _autorKnjigaDAO.GetAll()
-                .Where(v => EntityComparison.SameISBN(v.ISBN, knjiga.ISBN)).ToList();
-            List<Action> undo = new();
-            try
-            {
-                foreach (AutorKnjiga veza in veze)
-                {
-                    _autorKnjigaDAO.Remove(veza.BrojLicneKarte, veza.ISBN);
-                    undo.Add(() => _autorKnjigaDAO.Add(veza.BrojLicneKarte, veza.ISBN));
-                }
-                _knjigaDAO.Remove(knjiga.ISBN);
-            }
-            catch (Exception original)
-            {
-                Rollback(original, undo);
-                throw;
-            }
+            _autorKnjigaDAO.StageRemoval(batch, v => EntityComparison.SameISBN(v.ISBN, book.ISBN));
+            _knjigaDAO.StageRemoval(batch, book);
         }
 
         public List<Autor> GetAutoriKnjige(string isbn)
@@ -116,27 +99,11 @@ namespace Core.Services
             return autori;
         }
 
-        public void ObrisiAutora(string brojLicneKarte)
+        internal void StageAuthorRemoval(Storage.CsvBatch batch, Autor author)
         {
-            Autor autor = _autorDAO.GetById(brojLicneKarte)
-                ?? throw new InvalidOperationException("Autor ne postoji.");
-            List<AutorKnjiga> veze = _autorKnjigaDAO.GetAll()
-                .Where(v => EntityComparison.SameIdentifier(v.BrojLicneKarte, autor.BrojLicneKarte)).ToList();
-            List<Action> undo = new();
-            try
-            {
-                foreach (AutorKnjiga veza in veze)
-                {
-                    _autorKnjigaDAO.Remove(veza.BrojLicneKarte, veza.ISBN);
-                    undo.Add(() => _autorKnjigaDAO.Add(veza.BrojLicneKarte, veza.ISBN));
-                }
-                _autorDAO.Remove(autor.BrojLicneKarte);
-            }
-            catch (Exception original)
-            {
-                Rollback(original, undo);
-                throw;
-            }
+            _autorKnjigaDAO.StageRemoval(batch, v =>
+                EntityComparison.SameIdentifier(v.BrojLicneKarte, author.BrojLicneKarte));
+            _autorDAO.StageRemoval(batch, author);
         }
 
         private static void Rollback(Exception original, List<Action> undo)

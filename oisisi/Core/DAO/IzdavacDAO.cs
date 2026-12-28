@@ -97,6 +97,31 @@ namespace Core.DAO
                 EntityComparison.SameIdentifier(i.Sifra, sifra));
         }
 
+        internal void StageAuthorRemoval(Storage.CsvBatch batch, string id)
+        {
+            bool Same(Autor a) => EntityComparison.SameIdentifier(a.BrojLicneKarte, id);
+            var rows = GetAll();
+            var changes = new List<(Izdavac Original, Izdavac Updated)>();
+            for (int i = 0; i < rows.Count; i++)
+            {
+                var p = rows[i];
+                bool chief = p.SefIzdavaca != null && Same(p.SefIzdavaca);
+                if (!chief && !p.Autori.Any(Same)) continue;
+                rows[i] = new Izdavac(p.Sifra, p.Naziv, chief ? null : p.SefIzdavaca,
+                    p.Autori.Where(a => !Same(a)).ToList());
+                changes.Add((p, rows[i]));
+            }
+            if (changes.Count == 0) return;
+            batch.Stage(_fileName, rows, () =>
+            {
+                foreach (var (original, updated) in changes)
+                {
+                    original.Autori = updated.Autori;
+                    original.SefIzdavaca = updated.SefIzdavaca;
+                }
+            });
+        }
+
         public void Save()
         {
             _serializer.ToCSV(_fileName, _izdavaci);
