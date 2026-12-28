@@ -10,9 +10,10 @@ namespace Core.Models
         public DateTime DatumKupovine { get; set; }
         public int Ocena { get; set; }
         public string Komentar { get; set; }
-        // Older six-field CSV rows have no historical price. Keep null and use the
-        // current catalogue price only when calculating/displaying spending.
+        // Za stare zapise bez cene koristimo cenu iz kataloga do njene prve izmene.
         public decimal? CenaPriKupovini { get; private set; }
+
+        internal void DopuniCenu(decimal cena) => CenaPriKupovini ??= cena;
 
         public decimal EfektivnaCena(Knjiga? knjiga) => CenaPriKupovini ?? knjiga?.Cena ?? 0m;
 

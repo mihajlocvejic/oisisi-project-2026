@@ -58,6 +58,23 @@ namespace Core.DAO
             return true;
         }
 
+        internal void StageLegacyPrices(Storage.CsvBatch batch, Knjiga book)
+        {
+            var missing = GetByISBN(book.ISBN).Where(k => k.CenaPriKupovini == null).ToHashSet();
+            if (missing.Count == 0) return;
+
+            // Cuvamo procenu pre promene cene, bez menjanja zivih objekata do uspesnog upisa.
+            decimal price = book.Cena;
+            var rows = _kupovine.Select(k => missing.Contains(k)
+                ? new Kupovina(k.Id, k.BrojClanskeKarte, k.ISBN, k.DatumKupovine, k.Ocena, k.Komentar, price)
+                : k).ToList();
+            batch.Stage(_fileName, rows, () =>
+            {
+                foreach (var purchase in missing)
+                    purchase.DopuniCenu(price);
+            });
+        }
+
         internal void StageSnapshot(Storage.CsvBatch batch, List<Kupovina> rows)
         {
             batch.Stage(_fileName, rows, () =>
