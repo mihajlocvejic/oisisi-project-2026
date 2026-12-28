@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Net.Mail;
 using System.Text.RegularExpressions;
 using Core.Models;
@@ -7,13 +7,7 @@ namespace Core.Validation
 {
     public static class PosetilacValidator
     {
-        public static bool IsValidText(string value)
-        {
-            return !string.IsNullOrWhiteSpace(value)
-                && !value.Contains('|')
-                && !value.Contains('\n')
-                && !value.Contains('\r');
-        }
+        public static bool IsValidText(string value) => CsvFieldValidator.IsValidRequired(value);
 
         public static bool IsValidPhone(string phone)
         {

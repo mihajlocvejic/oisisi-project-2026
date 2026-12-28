@@ -25,6 +25,7 @@ public partial class PosetilacDialog : Window, IObserver
         PosetilacModel? postojeci = null)
     {
         InitializeComponent();
+        Language = L.DateLanguage;
         DatumRodjenjaPicker.Language = L.DateLanguage;
         _posetilacController = posetilacController;
         _adresaController = adresaController;
@@ -109,7 +110,7 @@ public partial class PosetilacDialog : Window, IObserver
         KupovineCount.Text = kupovine.Count == 0 ? L.Get("NoPurchases") : L.Get("PurchaseCount", kupovine.Count);
         ZeljeCount.Text = zelje.Count == 0 ? L.Get("EmptyWishlist") : L.Get("WishlistCount", zelje.Count);
         ProsecnaOcenaText.Text = L.Get("AverageRatingValue", posetilac.ProsecnaOcena);
-        decimal ukupnaPotrosnja = posetilac.Kupovine.Sum(k => _knjigaController.GetByISBN(k.ISBN)?.Cena ?? 0m);
+        decimal ukupnaPotrosnja = posetilac.Kupovine.Sum(k => k.EfektivnaCena(_knjigaController.GetByISBN(k.ISBN)));
         UkupnaPotrosnjaText.Text = L.Get("TotalSpent", ukupnaPotrosnja);
         PonistiKupovinuButton.IsEnabled = KupovineGrid.SelectedItem is KupljenaKnjigaDTO;
     }
@@ -188,7 +189,7 @@ public partial class PosetilacDialog : Window, IObserver
     {
         if (e.OriginalSource is DatePickerTextBox date)
         {
-            _datumRodjenja = DateTime.TryParseExact(date.Text.Trim(),
+            _datumRodjenja = DateTime.TryParseExact(date.Text.Replace(" ", ""),
                 ["d.M.yyyy", "d.M.yyyy.", "d/M/yyyy"], CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out DateTime datum) ? datum : null;
         }
@@ -238,7 +239,7 @@ public partial class PosetilacDialog : Window, IObserver
             if (saved)
                 DialogResult = true;
             else
-                Feedback.Text = error;
+                Feedback.Text = L.VisitorError(error);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

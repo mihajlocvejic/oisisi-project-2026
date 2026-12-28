@@ -1,4 +1,5 @@
-﻿using System;
+using System.IO;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Core.Controllers;
@@ -35,14 +36,9 @@ namespace ConsoleClient.Views
                 datumKupovine, ocena, komentar
             );
 
-            if (_controller.Add(kupovina))
-            {
-                Console.WriteLine("Kupovina je uspesno dodata.");
-            }
-            else
-            {
-                Console.WriteLine("Kupovina nije dodata. Podaci nisu validni.");
-            }
+            RunWrite(() => _controller.Add(kupovina),
+                "Kupovina je uspesno dodata.",
+                "Kupovina nije dodata. Podaci nisu validni ili kupovina vec postoji.");
         }
 
         public void UpdateKupovina()
@@ -76,14 +72,9 @@ namespace ConsoleClient.Views
                 datumKupovine, ocena, komentar
             );
 
-            if (_controller.Update(id, izmenjena))
-            {
-                Console.WriteLine("Kupovina je uspesno izmenjena.");
-            }
-            else
-            {
-                Console.WriteLine("Izmena kupovine nije uspela.");
-            }
+            RunWrite(() => _controller.Update(id, izmenjena),
+                "Kupovina je uspesno izmenjena.",
+                "Izmena kupovine nije uspela.");
         }
 
         public void RemoveKupovina()
@@ -96,13 +87,22 @@ namespace ConsoleClient.Views
                 return;
             }
 
-            if (_controller.Remove(id))
+            RunWrite(() => _controller.Remove(id),
+                "Kupovina je ponistena. Knjiga je vracena na listu zelja ako vise nije kupljena.",
+                "Kupovina nije pronadjena.");
+        }
+
+        private static void RunWrite(Func<bool> operation, string success, string failure)
+        {
+            try
             {
-                Console.WriteLine("Kupovina je uspesno obrisana.");
+                Console.WriteLine(operation() ? success : failure);
             }
-            else
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                Console.WriteLine("Kupovina nije pronadjena.");
+                Console.WriteLine(ex.Data.Contains("RollbackError")
+                    ? "Vracanje prethodnog stanja nije uspelo. Proverite CSV datoteke."
+                    : "Upis nije uspeo. Proverite pristup CSV datotekama i pokusajte ponovo.");
             }
         }
 
@@ -131,7 +131,7 @@ namespace ConsoleClient.Views
                 Console.WriteLine("\n--- Upravljanje kupovinama ---");
                 Console.WriteLine("1. Dodavanje kupovine");
                 Console.WriteLine("2. Izmena kupovine");
-                Console.WriteLine("3. Brisanje kupovine");
+                Console.WriteLine("3. Ponistavanje kupovine");
                 Console.WriteLine("4. Prikaz kupovina");
                 Console.WriteLine("0. Izlaz");
                 Console.Write("Izaberite opciju: ");

@@ -20,9 +20,9 @@ public record KnjigaFormDTO(string ISBN, string Naziv, string Zanr, string Godin
             return L.Get("InvalidGenre");
         if (!int.TryParse(GodinaIzdanja, out int godina) || !KnjigaValidator.IsValidYear(godina))
             return L.Get("InvalidPublicationYear", DateTime.Today.Year);
-        if (!decimal.TryParse(Cena, PriceStyles, CultureInfo.CurrentCulture, out decimal cena)
+        if (!decimal.TryParse(Cena, PriceStyles, L.DisplayCulture, out decimal cena)
             || !KnjigaValidator.IsValidPrice(cena))
-            return L.Get("InvalidPrice", 1200.50m.ToString("F2", CultureInfo.CurrentCulture));
+            return L.Get("InvalidPrice", 1200.50m.ToString("F2", L.DisplayCulture));
         if (!int.TryParse(BrojStrana, out int brojStrana) || !KnjigaValidator.IsValidPageCount(brojStrana))
             return L.Get("InvalidPages");
         if (!KnjigaValidator.IsValidPublisherCode(SifraIzdavaca))
@@ -31,7 +31,7 @@ public record KnjigaFormDTO(string ISBN, string Naziv, string Zanr, string Godin
     }
 
     public Knjiga ToKnjiga(Knjiga? postojeca = null) => new(ISBN, Naziv, Zanr,
-        int.Parse(GodinaIzdanja), decimal.Parse(Cena, PriceStyles, CultureInfo.CurrentCulture),
+        int.Parse(GodinaIzdanja), decimal.Parse(Cena, PriceStyles, L.DisplayCulture),
         int.Parse(BrojStrana), SifraIzdavaca!, postojeca?.KupciClanskeKarte ?? new(),
         postojeca?.ListaZeljaClanskeKarte ?? new());
 }

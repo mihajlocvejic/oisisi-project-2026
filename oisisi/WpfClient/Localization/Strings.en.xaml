@@ -156,6 +156,7 @@ Luka Gligorić - student at the Faculty of Technical Sciences in Novi Sad. Works
     <sys:String x:Key="Purchase" xml:space="preserve">Purchase</sys:String>
     <sys:String x:Key="PurchaseBook" xml:space="preserve">Buy book</sys:String>
     <sys:String x:Key="PurchaseCount" xml:space="preserve">Purchase count: {0}</sys:String>
+    <sys:String x:Key="LegacyPurchasePriceHint" xml:space="preserve">For older purchases without a recorded price, the current book price is used.</sys:String>
     <sys:String x:Key="PurchaseDate" xml:space="preserve">Purchase date</sys:String>
     <sys:String x:Key="PurchaseDateRequired" xml:space="preserve">Purchase date *</sys:String>
     <sys:String x:Key="PurchaseMissing" xml:space="preserve">Purchase not found.</sys:String>
@@ -234,5 +235,10 @@ Luka Gligorić - student at the Faculty of Technical Sciences in Novi Sad. Works
     <sys:String x:Key="PublisherAuthors" xml:space="preserve">Publisher authors</sys:String>
     <sys:String x:Key="SearchAllDisplayed" xml:space="preserve">Search all displayed fields</sys:String>
     <sys:String x:Key="NoPublisherAuthorsLinked" xml:space="preserve">The publisher has no linked authors.</sys:String>
+    <sys:String x:Key="StatusRegular" xml:space="preserve">Regular</sys:String>
+    <sys:String x:Key="StatusVip" xml:space="preserve">VIP</sys:String>
+    <sys:String x:Key="InvalidVisitor" xml:space="preserve">Check visitor information.</sys:String>
+    <sys:String x:Key="VisitorIdentityError" xml:space="preserve">Visitor not found or membership card number was changed.</sys:String>
+    <sys:String x:Key="VisitorSaveFailed" xml:space="preserve">Visitor was not saved. Check the information and address.</sys:String>
     <sys:String x:Key="ChiefRemovalWarning" xml:space="preserve">This is the chief's last book with this publisher. Confirming will also remove the chief from the role.</sys:String>
 </ResourceDictionary>

@@ -15,12 +15,12 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="AboutTitle" xml:space="preserve">O aplikaciji</sys:String>
     <sys:String x:Key="Add" xml:space="preserve">Dodaj</sys:String>
     <sys:String x:Key="AddBook" xml:space="preserve">Dodaj knjigu</sys:String>
-    <sys:String x:Key="AddWishTitle" xml:space="preserve">Dodavanje knjige na listu zelja</sys:String>
+    <sys:String x:Key="AddWishTitle" xml:space="preserve">Dodavanje knjige na listu želja</sys:String>
     <sys:String x:Key="Address" xml:space="preserve">Adresa</sys:String>
     <sys:String x:Key="AppTitle" xml:space="preserve">Sajam knjiga</sys:String>
-    <sys:String x:Key="AssignChief" xml:space="preserve">Postavi sefa</sys:String>
-    <sys:String x:Key="AssignChiefTitle" xml:space="preserve">Postavljanje sefa izdavaca</sys:String>
-    <sys:String x:Key="AssignPublisherChief" xml:space="preserve">Postavi za sefa izdavaca</sys:String>
+    <sys:String x:Key="AssignChief" xml:space="preserve">Postavi šefa</sys:String>
+    <sys:String x:Key="AssignChiefTitle" xml:space="preserve">Postavljanje šefa izdavača</sys:String>
+    <sys:String x:Key="AssignPublisherChief" xml:space="preserve">Postavi za šefa izdavača</sys:String>
     <sys:String x:Key="AuthorCount" xml:space="preserve">Broj autora</sys:String>
     <sys:String x:Key="AuthorIdQuestion" xml:space="preserve">(broj lične karte: {0})?
 
@@ -33,8 +33,8 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="Authors" xml:space="preserve">Autori</sys:String>
     <sys:String x:Key="AuthorsMenu" xml:space="preserve">_Autori</sys:String>
     <sys:String x:Key="AuthorsRemain" xml:space="preserve">Autori ostaju u sistemu.</sys:String>
-    <sys:String x:Key="AverageRating" xml:space="preserve">Prosecna ocena</sys:String>
-    <sys:String x:Key="AverageRatingValue" xml:space="preserve">Prosecna ocena: {0:F2}</sys:String>
+    <sys:String x:Key="AverageRating" xml:space="preserve">Prosečna ocena</sys:String>
+    <sys:String x:Key="AverageRatingValue" xml:space="preserve">Prosečna ocena: {0:F2}</sys:String>
     <sys:String x:Key="BirthDate" xml:space="preserve">Datum rođenja</sys:String>
     <sys:String x:Key="BookCount" xml:space="preserve">Broj knjiga</sys:String>
     <sys:String x:Key="BookIsbnQuestion" xml:space="preserve">(ISBN: {0})?
@@ -46,27 +46,27 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="BookUnavailable" xml:space="preserve">Knjiga nije dostupna za dodavanje.</sys:String>
     <sys:String x:Key="Books" xml:space="preserve">Knjige</sys:String>
     <sys:String x:Key="BooksMenu" xml:space="preserve">_Knjige</sys:String>
-    <sys:String x:Key="BothWished" xml:space="preserve">Obe knjige na listi zelja</sys:String>
+    <sys:String x:Key="BothWished" xml:space="preserve">Obe knjige na listi želja</sys:String>
     <sys:String x:Key="BoughtFirstNotSecond" xml:space="preserve">Kupili prvu, nisu drugu</sys:String>
     <sys:String x:Key="Cancel" xml:space="preserve">Odustani</sys:String>
-    <sys:String x:Key="CancelPurchase" xml:space="preserve">Ponisti kupovinu</sys:String>
-    <sys:String x:Key="CancelPurchaseFailed" xml:space="preserve">Ponistavanje kupovine nije uspelo. Proverite pristup CSV datotekama.</sys:String>
-    <sys:String x:Key="CancelPurchaseQuestion" xml:space="preserve">Da li zelite da ponistite kupovinu knjige "{0}"?</sys:String>
-    <sys:String x:Key="CancelPurchaseTitle" xml:space="preserve">Ponistavanje kupovine</sys:String>
+    <sys:String x:Key="CancelPurchase" xml:space="preserve">Poništi kupovinu</sys:String>
+    <sys:String x:Key="CancelPurchaseFailed" xml:space="preserve">Poništavanje kupovine nije uspelo. Proverite pristup CSV datotekama.</sys:String>
+    <sys:String x:Key="CancelPurchaseQuestion" xml:space="preserve">Da li želite da poništite kupovinu knjige „{0}“?</sys:String>
+    <sys:String x:Key="CancelPurchaseTitle" xml:space="preserve">Poništavanje kupovine</sys:String>
     <sys:String x:Key="CardNumber" xml:space="preserve">Broj članske karte</sys:String>
     <sys:String x:Key="ChiefExperience" xml:space="preserve">Šef izdavača mora imati najmanje 5 godina iskustva.</sys:String>
-    <sys:String x:Key="ChiefIneligible" xml:space="preserve">Izabrani autor nije izdavao knjige kod ovog izdavaca.</sys:String>
+    <sys:String x:Key="ChiefIneligible" xml:space="preserve">Izabrani autor nije izdavao knjige kod ovog izdavača.</sys:String>
     <sys:String x:Key="ChiefNotAssigned" xml:space="preserve">Nije postavljen</sys:String>
-    <sys:String x:Key="ChiefSaveFailed" xml:space="preserve">Sef izdavaca nije sacuvan.</sys:String>
+    <sys:String x:Key="ChiefSaveFailed" xml:space="preserve">Šef izdavača nije sačuvan.</sys:String>
     <sys:String x:Key="City" xml:space="preserve">Grad</sys:String>
     <sys:String x:Key="Close" xml:space="preserve">Zatvori</sys:String>
     <sys:String x:Key="CloseMenu" xml:space="preserve">_Zatvori</sys:String>
     <sys:String x:Key="Code" xml:space="preserve">Šifra</sys:String>
     <sys:String x:Key="Comment" xml:space="preserve">Komentar</sys:String>
     <sys:String x:Key="Compare" xml:space="preserve">Uporedi</sys:String>
-    <sys:String x:Key="CompareVisitors" xml:space="preserve">Poredjenje posetilaca po dve knjige</sys:String>
-    <sys:String x:Key="CompareVisitorsCommand" xml:space="preserve">Poredjenje posetilaca</sys:String>
-    <sys:String x:Key="CompareVisitorsMenu" xml:space="preserve">Po_redjenje posetilaca</sys:String>
+    <sys:String x:Key="CompareVisitors" xml:space="preserve">Poređenje posetilaca po dve knjige</sys:String>
+    <sys:String x:Key="CompareVisitorsCommand" xml:space="preserve">Poređenje posetilaca</sys:String>
+    <sys:String x:Key="CompareVisitorsMenu" xml:space="preserve">Po_ređenje posetilaca</sys:String>
     <sys:String x:Key="Confirm" xml:space="preserve">Potvrdi</sys:String>
     <sys:String x:Key="Country" xml:space="preserve">Država</sys:String>
     <sys:String x:Key="Delete" xml:space="preserve">Obriši</sys:String>
@@ -87,8 +87,8 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="EditMenu" xml:space="preserve">_Izmena</sys:String>
     <sys:String x:Key="EditVisitor" xml:space="preserve">Izmena posetioca</sys:String>
     <sys:String x:Key="Email" xml:space="preserve">E-mail</sys:String>
-    <sys:String x:Key="EmptyWishlist" xml:space="preserve">Lista zelja je prazna.</sys:String>
-    <sys:String x:Key="Error" xml:space="preserve">Greska</sys:String>
+    <sys:String x:Key="EmptyWishlist" xml:space="preserve">Lista želja je prazna.</sys:String>
+    <sys:String x:Key="Error" xml:space="preserve">Greška</sys:String>
     <sys:String x:Key="Experience" xml:space="preserve">Godine iskustva</sys:String>
     <sys:String x:Key="FileMenu" xml:space="preserve">_Datoteka</sys:String>
     <sys:String x:Key="FirstBook" xml:space="preserve">Prva knjiga</sys:String>
@@ -132,10 +132,10 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="Next" xml:space="preserve">Sledeća</sys:String>
     <sys:String x:Key="No" xml:space="preserve">Ne</sys:String>
     <sys:String x:Key="NoBooksToAdd" xml:space="preserve">Nema knjiga za dodavanje.</sys:String>
-    <sys:String x:Key="NoPublisherAuthors" xml:space="preserve">Izdavac nema autora izdatih knjiga.</sys:String>
+    <sys:String x:Key="NoPublisherAuthors" xml:space="preserve">Izdavač nema autora izdatih knjiga.</sys:String>
     <sys:String x:Key="NoPurchases" xml:space="preserve">Posetilac nema kupovina.</sys:String>
-    <sys:String x:Key="NoWishlistBooks" xml:space="preserve">Nema knjiga koje se mogu dodati na listu zelja.</sys:String>
-    <sys:String x:Key="Notice" xml:space="preserve">Obavestenje</sys:String>
+    <sys:String x:Key="NoWishlistBooks" xml:space="preserve">Nema knjiga koje se mogu dodati na listu želja.</sys:String>
+    <sys:String x:Key="Notice" xml:space="preserve">Obaveštenje</sys:String>
     <sys:String x:Key="OK" xml:space="preserve">U redu</sys:String>
     <sys:String x:Key="OpenMenu" xml:space="preserve">_Otvori</sys:String>
     <sys:String x:Key="OptionalAuthors" xml:space="preserve">Autori (opciono)</sys:String>
@@ -156,9 +156,10 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="Purchase" xml:space="preserve">Kupovina</sys:String>
     <sys:String x:Key="PurchaseBook" xml:space="preserve">Kupovina knjige</sys:String>
     <sys:String x:Key="PurchaseCount" xml:space="preserve">Broj kupovina: {0}</sys:String>
+    <sys:String x:Key="LegacyPurchasePriceHint" xml:space="preserve">Za ranije kupovine bez zabeležene cene koristi se trenutna cena knjige.</sys:String>
     <sys:String x:Key="PurchaseDate" xml:space="preserve">Datum kupovine</sys:String>
     <sys:String x:Key="PurchaseDateRequired" xml:space="preserve">Datum kupovine *</sys:String>
-    <sys:String x:Key="PurchaseMissing" xml:space="preserve">Kupovina nije pronadena.</sys:String>
+    <sys:String x:Key="PurchaseMissing" xml:space="preserve">Kupovina nije pronađena.</sys:String>
     <sys:String x:Key="PurchaseSaveFailed" xml:space="preserve">Upis nije uspeo. Proverite pristup CSV datotekama i pokušajte ponovo.</sys:String>
     <sys:String x:Key="PurchaseUnavailable" xml:space="preserve">Proverite da li je knjiga još na listi želja i da li je već kupljena.</sys:String>
     <sys:String x:Key="Purchased" xml:space="preserve">Kupljene</sys:String>
@@ -174,9 +175,9 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="RemoveWishHint" xml:space="preserve">Ukloni izabranu knjigu sa liste želja</sys:String>
     <sys:String x:Key="RemoveWishQuestion" xml:space="preserve">Ukloniti knjigu „{0}“ (ISBN {1}) sa liste želja?</sys:String>
     <sys:String x:Key="RemoveWishTitle" xml:space="preserve">Uklanjanje knjige sa liste želja</sys:String>
-    <sys:String x:Key="SaveCsvFailed" xml:space="preserve">Cuvanje nije uspelo. Proverite pristup CSV datotekama.</sys:String>
-    <sys:String x:Key="SaveError" xml:space="preserve">Greska pri cuvanju</sys:String>
-    <sys:String x:Key="SaveFailed" xml:space="preserve">Podaci nisu u potpunosti sacuvani. Proverite pristup CSV datotekama i pokusajte ponovo.</sys:String>
+    <sys:String x:Key="SaveCsvFailed" xml:space="preserve">Čuvanje nije uspelo. Proverite pristup CSV datotekama.</sys:String>
+    <sys:String x:Key="SaveError" xml:space="preserve">Greška pri čuvanju</sys:String>
+    <sys:String x:Key="SaveFailed" xml:space="preserve">Podaci nisu u potpunosti sačuvani. Proverite pristup CSV datotekama i pokušajte ponovo.</sys:String>
     <sys:String x:Key="SaveMenu" xml:space="preserve">_Sačuvaj</sys:String>
     <sys:String x:Key="SavePartial1" xml:space="preserve">Nisu sačuvane sve izmene. Proverite pristup CSV datotekama </sys:String>
     <sys:String x:Key="SavePartial2" xml:space="preserve">i stanje povezanih podataka.</sys:String>
@@ -191,15 +192,15 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="Status" xml:space="preserve">Status</sys:String>
     <sys:String x:Key="Street" xml:space="preserve">Ulica</sys:String>
     <sys:String x:Key="TitleRequired" xml:space="preserve">Naziv *</sys:String>
-    <sys:String x:Key="TotalSpent" xml:space="preserve">Ukupna potrosnja: {0:N2}</sys:String>
+    <sys:String x:Key="TotalSpent" xml:space="preserve">Ukupna potrošnja: {0:N2}</sys:String>
     <sys:String x:Key="VisitorCardQuestion" xml:space="preserve">(broj članske karte: {0})?
 
 </sys:String>
     <sys:String x:Key="Visitors" xml:space="preserve">Posetioci</sys:String>
     <sys:String x:Key="VisitorsMenu" xml:space="preserve">_Posetioci</sys:String>
-    <sys:String x:Key="WishUnavailable" xml:space="preserve">Izabrana knjiga vise nije dostupna za dodavanje.</sys:String>
+    <sys:String x:Key="WishUnavailable" xml:space="preserve">Izabrana knjiga više nije dostupna za dodavanje.</sys:String>
     <sys:String x:Key="Wishlist" xml:space="preserve">Želje</sys:String>
-    <sys:String x:Key="WishlistCount" xml:space="preserve">Broj knjiga na listi zelja: {0}</sys:String>
+    <sys:String x:Key="WishlistCount" xml:space="preserve">Broj knjiga na listi želja: {0}</sys:String>
     <sys:String x:Key="WishlistRollbackFailed" xml:space="preserve">Vraćanje liste želja nije uspelo. Proverite CSV datoteke.</sys:String>
     <sys:String x:Key="Yes" xml:space="preserve">Da</sys:String>
     <sys:String x:Key="AddAuthor" xml:space="preserve">Dodaj autora</sys:String>
@@ -234,5 +235,10 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="PublisherAuthors" xml:space="preserve">Autori izdavača</sys:String>
     <sys:String x:Key="SearchAllDisplayed" xml:space="preserve">Pretraga po svim prikazanim podacima</sys:String>
     <sys:String x:Key="NoPublisherAuthorsLinked" xml:space="preserve">Izdavač nema povezanih autora.</sys:String>
+    <sys:String x:Key="StatusRegular" xml:space="preserve">Redovan</sys:String>
+    <sys:String x:Key="StatusVip" xml:space="preserve">VIP</sys:String>
+    <sys:String x:Key="InvalidVisitor" xml:space="preserve">Proverite podatke posetioca.</sys:String>
+    <sys:String x:Key="VisitorIdentityError" xml:space="preserve">Posetilac nije pronađen ili je promenjen broj članske karte.</sys:String>
+    <sys:String x:Key="VisitorSaveFailed" xml:space="preserve">Posetilac nije sačuvan. Proverite podatke i adresu.</sys:String>
     <sys:String x:Key="ChiefRemovalWarning" xml:space="preserve">Ovo je poslednja knjiga šefa kod ovog izdavača. Potvrdom će izdavač ostati bez šefa.</sys:String>
 </ResourceDictionary>

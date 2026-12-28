@@ -20,6 +20,7 @@ public partial class KupovinaDialog : Window
     public KupovinaDialog(PosetilacController controller, string brojClanskeKarte, ZeljenaKnjigaDTO knjiga)
     {
         InitializeComponent();
+        Language = L.DateLanguage;
         Datum.Language = L.DateLanguage;
         _controller = controller;
         _brojClanskeKarte = brojClanskeKarte;

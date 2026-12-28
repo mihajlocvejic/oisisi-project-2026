@@ -11,8 +11,9 @@ public static class L
     // DataGridColumn does not participate in the visual tree's dynamic resource updates.
     public static TranslationSource Strings { get; } = new();
     public static string Language { get; private set; } = "sr";
-    public static XmlLanguage DateLanguage =>
-        XmlLanguage.GetLanguage(Language == "en" ? "en-GB" : "sr-Latn-RS");
+    public static CultureInfo DisplayCulture =>
+        CultureInfo.GetCultureInfo(Language == "en" ? "en-GB" : "sr-Latn-RS");
+    public static XmlLanguage DateLanguage => XmlLanguage.GetLanguage(DisplayCulture.IetfLanguageTag);
 
     private static ResourceDictionary Load(string language) => new()
     {
@@ -43,15 +44,24 @@ public static class L
         var value = Application.Current?.TryFindResource(key) as string
             ?? (_fallback ??= Load(Language))[key] as string
             ?? throw new InvalidOperationException($"Missing translation: {key}");
-        return arguments.Length == 0 ? value : string.Format(CultureInfo.CurrentCulture, value, arguments);
+        return arguments.Length == 0 ? value : string.Format(DisplayCulture, value, arguments);
     }
+
+    public static string VisitorError(string error) => error switch
+    {
+        "Proverite podatke posetioca." => Get("InvalidVisitor"),
+        "Posetilac sa tim brojem clanske karte vec postoji." => Get("DuplicateVisitor"),
+        "Posetilac nije pronaden ili je promenjen broj clanske karte." => Get("VisitorIdentityError"),
+        "Sva polja adrese su obavezna i ne smeju sadrzati | ili novi red." => Get("InvalidAddress"),
+        _ => Get("VisitorSaveFailed")
+    };
 
     public static string PublisherError(string error) => error switch
     {
         "Izabrani autor nije izdavao knjige kod ovog izdavaca." => Get("ChiefIneligible"),
         "Sef izdavaca mora imati najmanje 5 godina iskustva." => Get("ChiefExperience"),
         "Sef izdavaca nije sacuvan." => Get("ChiefSaveFailed"),
-        _ => error
+        _ => Get("ChiefSaveFailed")
     };
 }
 

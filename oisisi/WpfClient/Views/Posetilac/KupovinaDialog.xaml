@@ -27,7 +27,7 @@
                   AutomationProperties.Name="{DynamicResource Rating}" SelectionChanged="InputChanged"/>
         <TextBlock Grid.Row="3" Text="{DynamicResource PurchaseDateRequired}" VerticalAlignment="Center"/>
         <DatePicker x:Name="Datum" Grid.Row="3" Grid.Column="1" Margin="0,4"
-                    AutomationProperties.Name="{DynamicResource PurchaseDate}" SelectedDateChanged="InputChanged"/>
+                    AutomationProperties.Name="{DynamicResource PurchaseDate}" SelectedDateFormat="Short" SelectedDateChanged="InputChanged"/>
         <TextBlock x:Name="Feedback" Grid.Row="4" Grid.ColumnSpan="2" Margin="0,10,0,0"
                    TextWrapping="Wrap" Foreground="Firebrick"/>
         <StackPanel Grid.Row="5" Grid.ColumnSpan="2" HorizontalAlignment="Right"
