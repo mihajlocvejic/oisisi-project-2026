@@ -22,6 +22,7 @@ namespace WpfClient
         public static readonly RoutedUICommand CompareVisitorsCommand = new("Poredjenje posetilaca", nameof(CompareVisitorsCommand), typeof(MainWindow));
         private readonly ApplicationContext _context;
         private readonly DispatcherTimer _timer = new();
+        private readonly Dictionary<TabItem, string> _searchQueries = new();
 
         public MainWindow()
         {
@@ -263,6 +264,13 @@ namespace WpfClient
             if (e.RemovedItems.Contains(PosetiociTab))
                 PosetiociGrid.UnselectAll();
 
+            if (EntityTabs.SelectedItem is TabItem active)
+            {
+                EntityTools.SearchBox.Text = _searchQueries.GetValueOrDefault(active, string.Empty);
+                EntityTools.SearchBox.ToolTip = active == AutoriTab ? "Prezime ili prezime, ime"
+                    : active == KnjigeTab ? "Deo naziva ili ISBN broja"
+                    : "Prezime | Prezime, ime | Broj kartice, ime, prezime";
+            }
             UpdateActiveTabStatus();
         }
 
@@ -278,36 +286,17 @@ namespace WpfClient
 
         private void Search_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            string query = (e.Parameter as string)?.Trim() ?? string.Empty;
-            if (PosetiociTab.IsSelected)
-            {
+            if (EntityTabs.SelectedItem is not TabItem active)
+                return;
+
+            string query = (e.Parameter as string ?? EntityTools.SearchBox.Text).Trim();
+            _searchQueries[active] = query;
+            if (active == PosetiociTab)
                 PosetiociGrid.ApplySearch(query);
-                return;
-            }
-
-            if (AutoriTab.IsSelected)
-            {
+            else if (active == AutoriTab)
                 AutoriGrid.ApplySearch(query);
-                return;
-            }
-
-            if (EntityTabs.SelectedContent is not DataGrid grid ||
-                !grid.Items.CanFilter)
-                return;
-
-            var columns = grid.Columns
-                .OfType<DataGridBoundColumn>()
-                .Where(column => column.Visibility == Visibility.Visible)
-                .ToArray();
-
-            grid.Items.Filter = query.Length == 0
-                ? null
-                : item => columns.Any(column =>
-                    column.OnCopyingCellClipboardContent(item)?
-                        .ToString()?
-                        .Contains(
-                            query,
-                            StringComparison.CurrentCultureIgnoreCase) == true);
+            else if (active == KnjigeTab)
+                KnjigeGrid.ApplySearch(query);
         }
 
         private void PreviousVisitorPage_Click(object sender, RoutedEventArgs e) =>

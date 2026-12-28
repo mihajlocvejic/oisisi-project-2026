@@ -11,6 +11,7 @@ namespace WpfClient.Views.Knjiga;
 public partial class KnjigaGrid : DataGrid, IObserver
 {
     private KnjigaController? _controller;
+    private Predicate<KnjigaDTO> _filter = _ => true;
     public ObservableCollection<KnjigaDTO> Knjige { get; } = new();
 
     public KnjigaGrid()
@@ -36,6 +37,15 @@ public partial class KnjigaGrid : DataGrid, IObserver
         Update();
     }
 
+    public void ApplySearch(string query)
+    {
+        string title = query.Trim();
+        string isbn = title.Replace("-", "").Replace(" ", "");
+        _filter = book => book.Naziv.Contains(title, StringComparison.CurrentCultureIgnoreCase)
+            || (isbn.Length > 0 && book.ISBN.Replace("-", "").Contains(isbn, StringComparison.OrdinalIgnoreCase));
+        Update();
+    }
+
     public void Update()
     {
         if (_controller == null)
@@ -44,7 +54,11 @@ public partial class KnjigaGrid : DataGrid, IObserver
         string? selectedIsbn = (SelectedItem as KnjigaDTO)?.ISBN;
         Knjige.Clear();
         foreach (var knjiga in _controller.GetAll())
-            Knjige.Add(new KnjigaDTO(knjiga));
+        {
+            var dto = new KnjigaDTO(knjiga);
+            if (_filter(dto))
+                Knjige.Add(dto);
+        }
 
         if (selectedIsbn != null)
             SelectedItem = Knjige.FirstOrDefault(book =>

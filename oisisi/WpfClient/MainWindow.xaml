@@ -162,7 +162,7 @@
             </MenuItem>
         </Menu>
 
-        <controls:EntityToolbar Grid.Row="1"/>
+        <controls:EntityToolbar x:Name="EntityTools" Grid.Row="1"/>
 
         <TabControl x:Name="EntityTabs"
                     Grid.Row="2"
