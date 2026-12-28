@@ -93,7 +93,8 @@ public partial class KnjigaWindow : Window, IObserver
         if (_postojeca == null || PovezaniAutori.SelectedItem is not AutorDTO autor)
             return;
 
-        var dialog = new UkloniAutoraDialog(autor, _postojeca.Naziv) { Owner = this };
+        var dialog = new UkloniAutoraDialog(autor, _postojeca.Naziv,
+            _knjigaController.RemovesChief(_postojeca.ISBN, autor.BrojLicneKarte)) { Owner = this };
         if (dialog.ShowDialog() == true)
             SacuvajVezu(() => _knjigaController.UkloniAutoraSaKnjige(autor.BrojLicneKarte, _postojeca.ISBN));
     }
@@ -142,6 +143,10 @@ public partial class KnjigaWindow : Window, IObserver
         try
         {
             var knjiga = form.ToKnjiga(_postojeca);
+            if (_postojeca != null && _knjigaController.RemovesChief(_postojeca.ISBN, newPublisher: knjiga.SifraIzdavaca)
+                && LocalizedMessageBox.Show(this, L.Get("ChiefRemovalWarning"), Title,
+                    MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+                return;
             bool saved = _postojeca == null
                 ? _knjigaController.Add(knjiga, AutoriListBox.SelectedItems
                     .Cast<AutorModel>().Select(a => a.BrojLicneKarte).ToList())

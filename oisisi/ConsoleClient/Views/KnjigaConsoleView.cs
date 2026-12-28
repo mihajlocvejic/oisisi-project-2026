@@ -65,6 +65,7 @@ namespace ConsoleClient.Views
             Console.WriteLine($"ISBN ostaje: {existing.ISBN}");
             Knjiga? edited = ReadBook(existing.ISBN);
             if (edited == null) { Console.WriteLine("Izmena otkazana."); return; }
+            if (!ConfirmChiefChange(existing.ISBN, newPublisher: edited.SifraIzdavaca)) return;
             Console.WriteLine(_controller.Update(existing.ISBN, edited)
                 ? "Knjiga je uspesno izmenjena." : "Knjiga nije izmenjena. Proverite podatke.");
         }
@@ -73,6 +74,7 @@ namespace ConsoleClient.Views
         {
             Knjiga? knjiga = ReadExistingBook();
             if (knjiga == null) { Console.WriteLine("Brisanje otkazano."); return; }
+            if (!ConfirmChiefChange(knjiga.ISBN)) return;
             Console.WriteLine(_controller.Remove(knjiga.ISBN) ? "Knjiga je uspesno obrisana." : "Knjiga nije obrisana.");
         }
 
@@ -133,8 +135,16 @@ namespace ConsoleClient.Views
             string? id = ReadText("Licna karta autora za uklanjanje", value =>
                 autori.Any(existing => EntityComparison.SameIdentifier(existing, value)));
             if (id == null) return;
+            if (!ConfirmChiefChange(knjiga.ISBN, id)) return;
             Console.WriteLine(_controller.UkloniAutoraSaKnjige(id, knjiga.ISBN)
                 ? "Autor je uspesno uklonjen sa knjige." : "Uklanjanje veze nije uspelo.");
+        }
+
+        private bool ConfirmChiefChange(string isbn, string? authorId = null, string? newPublisher = null)
+        {
+            if (!_controller.RemovesChief(isbn, authorId, newPublisher)) return true;
+            Console.Write("Ovo je poslednja knjiga sefa kod izdavaca. Ukloniti i zaduzenje sefa? (da/ne): ");
+            return string.Equals(Console.ReadLine()?.Trim(), "da", StringComparison.OrdinalIgnoreCase);
         }
 
         private static string? ReadText(string label, Func<string, bool> validate)

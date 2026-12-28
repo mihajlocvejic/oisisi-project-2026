@@ -234,4 +234,5 @@ Luka Gligorić - student at the Faculty of Technical Sciences in Novi Sad. Works
     <sys:String x:Key="PublisherAuthors" xml:space="preserve">Publisher authors</sys:String>
     <sys:String x:Key="SearchAllDisplayed" xml:space="preserve">Search all displayed fields</sys:String>
     <sys:String x:Key="NoPublisherAuthorsLinked" xml:space="preserve">The publisher has no linked authors.</sys:String>
+    <sys:String x:Key="ChiefRemovalWarning" xml:space="preserve">This is the chief's last book with this publisher. Confirming will also remove the chief from the role.</sys:String>
 </ResourceDictionary>

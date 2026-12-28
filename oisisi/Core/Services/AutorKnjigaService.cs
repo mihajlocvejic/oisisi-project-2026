@@ -36,7 +36,7 @@ namespace Core.Services
             _autorKnjigaDAO.Add(autor.BrojLicneKarte, knjiga.ISBN);
         }
 
-        public void UkloniAutoraSaKnjige(string brojLicneKarte, string isbn)
+        internal void StageUnlink(Storage.CsvBatch batch, string brojLicneKarte, string isbn)
         {
             AutorKnjigaValidator.Validate(new AutorKnjiga(brojLicneKarte, isbn));
             Knjiga knjiga = _knjigaDAO.GetByISBN(isbn)
@@ -44,7 +44,8 @@ namespace Core.Services
             if (!_autorKnjigaDAO.Exists(brojLicneKarte, knjiga.ISBN))
                 throw new InvalidOperationException("Veza autora i knjige ne postoji.");
             // Knjiga moze ostati bez autora.
-            _autorKnjigaDAO.Remove(brojLicneKarte, knjiga.ISBN);
+            _autorKnjigaDAO.StageRemoval(batch, v => EntityComparison.SameISBN(v.ISBN, knjiga.ISBN)
+                && EntityComparison.SameIdentifier(v.BrojLicneKarte, brojLicneKarte));
         }
 
         public List<string> GetAutoriZaKnjigu(string isbn) => _autorKnjigaDAO.GetAutoriZaKnjigu(isbn);

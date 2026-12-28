@@ -39,6 +39,14 @@ namespace Core.DAO
 
         public void Update(Knjiga knjiga)
         {
+            using var batch = new Storage.CsvBatch();
+            StageUpdate(batch, knjiga);
+            batch.Commit();
+            KnjigaSubject.NotifyObservers();
+        }
+
+        internal void StageUpdate(Storage.CsvBatch batch, Knjiga knjiga)
+        {
             KnjigaValidator.Validate(knjiga);
             Knjiga existing = GetByISBN(knjiga.ISBN)
                 ?? throw new InvalidOperationException("Knjiga ne postoji.");
@@ -47,14 +55,15 @@ namespace Core.DAO
             int index = _knjige.IndexOf(existing);
             List<Knjiga> updated = new(_knjige);
             updated[index] = stored;
-            Save(updated);
-            existing.Naziv = stored.Naziv;
-            existing.Zanr = stored.Zanr;
-            existing.GodinaIzdanja = stored.GodinaIzdanja;
-            existing.Cena = stored.Cena;
-            existing.BrojStrana = stored.BrojStrana;
-            existing.SifraIzdavaca = stored.SifraIzdavaca;
-            KnjigaSubject.NotifyObservers();
+            batch.Stage(_filePath, updated, () =>
+            {
+                existing.Naziv = stored.Naziv;
+                existing.Zanr = stored.Zanr;
+                existing.GodinaIzdanja = stored.GodinaIzdanja;
+                existing.Cena = stored.Cena;
+                existing.BrojStrana = stored.BrojStrana;
+                existing.SifraIzdavaca = stored.SifraIzdavaca;
+            });
         }
 
         private static Knjiga Copy(Knjiga data, Knjiga relatedData) => new(
