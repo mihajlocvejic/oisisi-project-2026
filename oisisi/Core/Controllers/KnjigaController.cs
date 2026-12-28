@@ -61,7 +61,7 @@ namespace Core.Controllers
             if (!KnjigaValidator.IsValidISBN(isbn)
                 || !KnjigaValidator.IsValid(knjiga)
                 || !EntityComparison.SameISBN(isbn, knjiga!.ISBN)
-                || _dao.GetByISBN(isbn) == null)
+                || _dao.GetByISBN(isbn) is not Knjiga original)
                 return false;
 
             if (_izdavacDAO.GetById(knjiga!.SifraIzdavaca) == null)
@@ -70,6 +70,8 @@ namespace Core.Controllers
             try
             {
                 using var batch = new Storage.CsvBatch();
+                if (original.Cena != knjiga.Cena)
+                    _kupovinaDAO.StageLegacyPrices(batch, original);
                 _dao.StageUpdate(batch, knjiga);
                 StageChiefChange(batch, isbn, newPublisher: knjiga.SifraIzdavaca);
                 batch.Commit();

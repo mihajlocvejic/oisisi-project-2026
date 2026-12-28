@@ -19,9 +19,7 @@ namespace Core.DAO
             _fileName = fileName;
             _autorDAO = autorDAO;
             _serializer = new Serializer<Izdavac>();
-            _izdavaci = _serializer.FromCSV(_fileName);
-
-            foreach (Izdavac izdavac in _izdavaci)
+            _izdavaci = _serializer.FromCSV(_fileName, izdavac =>
             {
                 if (izdavac.SefIzdavaca != null)
                 {
@@ -34,7 +32,7 @@ namespace Core.DAO
                     .Select(a => _autorDAO.GetById(a.BrojLicneKarte)
                         ?? throw new FormatException("Povezani autor ne postoji."))
                     .ToList();
-            }
+            });
         }
 
         public bool Add(Izdavac izdavac)

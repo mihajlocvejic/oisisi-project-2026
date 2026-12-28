@@ -23,10 +23,9 @@ namespace ConsoleClient.Views
             string naziv = ReadRequiredString("Naziv izdavaca: ");
 
             List<Autor> autori = ReadAutori();
-            Autor? sef = ReadSefIzdavaca(autori);
 
             Izdavac izdavac = new Izdavac(
-                sifra, naziv, sef, autori
+                sifra, naziv, null, autori
             );
 
             if (_controller.Add(izdavac))
@@ -56,7 +55,7 @@ namespace ConsoleClient.Views
             string naziv = ReadRequiredString("Novi naziv izdavaca: ");
 
             List<Autor> autori = ReadAutori();
-            Autor? sef = ReadSefIzdavaca(autori);
+            Autor? sef = ReadSefIzdavaca(_controller.GetKandidatiZaSefa(postojeci.Sifra));
 
             Izdavac izmenjeni = new Izdavac(
                 postojeci.Sifra, naziv, sef, autori

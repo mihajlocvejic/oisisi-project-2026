@@ -1,5 +1,4 @@
-using System.Configuration;
-using System.Data;
+using System.IO;
 using System.Windows;
 
 namespace WpfClient
@@ -13,6 +12,16 @@ namespace WpfClient
         {
             Localization.L.SetLanguage("sr");
             base.OnStartup(e);
+            try
+            {
+                new MainWindow().Show();
+            }
+            catch (Exception ex) when (ex is FormatException or IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(ex.Message, "Učitavanje podataka nije uspelo",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                Shutdown(1);
+            }
         }
     }
 

@@ -51,21 +51,33 @@ namespace Core.Serialization
             }
         }
 
-        public List<T> FromCSV(string fileName)
+        public List<T> FromCSV(string fileName, Action<T>? resolve = null)
         {
             List<T> objects = new List<T>();
 
             if (!File.Exists(fileName))
                 return objects;
 
+            int lineNumber = 0;
             foreach (string line in File.ReadLines(fileName))
             {
+                lineNumber++;
                 if (string.IsNullOrWhiteSpace(line))
                     continue;
 
-                T obj = new T();
-                obj.FromCSV(line.Split(Delimiter));
-                objects.Add(obj);
+                try
+                {
+                    T obj = new T();
+                    obj.FromCSV(line.Split(Delimiter));
+                    resolve?.Invoke(obj);
+                    objects.Add(obj);
+                }
+                catch (Exception ex) when (ex is FormatException or ArgumentException
+                    or OverflowException or InvalidOperationException or IndexOutOfRangeException)
+                {
+                    throw new FormatException(
+                        $"Datoteka {Path.GetFileName(fileName)}, red {lineNumber}: {ex.Message}", ex);
+                }
             }
 
             return objects;

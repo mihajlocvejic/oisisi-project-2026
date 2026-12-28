@@ -21,13 +21,11 @@ namespace Core.DAO
             _fileName = fileName;
             _serializer = new Serializer<Posetilac>();
             _adresaDAO = adresaDAO;
-            _posetioci = _serializer.FromCSV(_fileName);
-
-            foreach (Posetilac posetilac in _posetioci)
+            _posetioci = _serializer.FromCSV(_fileName, posetilac =>
             {
                 posetilac.Adresa = _adresaDAO.GetById(posetilac.Adresa.Id)
                     ?? throw new FormatException("Povezana adresa ne postoji.");
-            }
+            });
         }
 
         public bool Add(Posetilac posetilac)
