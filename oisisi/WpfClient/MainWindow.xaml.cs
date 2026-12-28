@@ -141,7 +141,8 @@ namespace WpfClient
                     L.Get("DeleteBookQuestion", book.Naziv) +
                     L.Get("BookIsbnQuestion", book.ISBN) +
                     L.Get("BookRelations") +
-                    L.Get("AuthorsRemain"),
+                    L.Get("AuthorsRemain") + (_context.KnjigaController.RemovesChief(book.ISBN)
+                        ? "\n\n" + L.Get("ChiefRemovalWarning") : string.Empty),
                     () => _context.KnjigaController.Remove(book.ISBN),
                     KnjigeGrid.Update);
             }
