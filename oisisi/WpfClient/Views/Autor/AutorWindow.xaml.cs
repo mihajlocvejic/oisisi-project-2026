@@ -13,15 +13,18 @@ public partial class AutorWindow : Window
 {
     private readonly AutorController _authors;
     private readonly AdresaController _addresses;
+    private readonly KnjigaController _books;
     private DateTime _birthDate;
 
     private readonly string? _editingId;
 
-    public AutorWindow(AutorController authors, AdresaController addresses, Core.Models.Autor? author = null)
+    public AutorWindow(AutorController authors, AdresaController addresses, KnjigaController books,
+        Core.Models.Autor? author = null)
     {
         InitializeComponent();
         _authors = authors;
         _addresses = addresses;
+        _books = books;
         _editingId = author?.BrojLicneKarte;
         Birth.DisplayDateEnd = DateTime.Today;
         Birth.SelectedDateChanged += (_, _) =>
@@ -46,7 +49,58 @@ public partial class AutorWindow : Window
             Email.Text = author.Email;
             Experience.Text = author.GodineIskustva.ToString();
             Addresses.SelectedItem = author.Adresa;
+            InitializeEditTabs();
             ValidateForm();
+        }
+    }
+
+    private void InitializeEditTabs()
+    {
+        AddFormHost.Content = null;
+        AddFormHost.Visibility = Visibility.Collapsed;
+        InformationForm.MaxWidth = 440;
+        InformationTab.Content = InformationForm;
+        EditTabs.Visibility = Visibility.Visible;
+        EditTabs.SelectedItem = InformationTab;
+        Width = 760;
+        RefreshAuthorBooks();
+    }
+
+    private void RefreshAuthorBooks()
+    {
+        if (_editingId != null)
+            AuthorBooksGrid.ItemsSource = _books.GetKnjigeAutora(_editingId).Select(k => new KnjigaDTO(k)).ToList();
+    }
+
+    private void AddBook_Click(object sender, RoutedEventArgs e)
+    {
+        if (_editingId == null) return;
+        var dialog = new DodajKnjiguAutoruDialog(_books, _editingId) { Owner = this };
+        if (dialog.ShowDialog() == true)
+            RefreshAuthorBooks();
+    }
+
+    private void AuthorBooksGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) =>
+        RemoveBookButton.IsEnabled = AuthorBooksGrid.SelectedItem is KnjigaDTO;
+
+    private void RemoveBook_Click(object sender, RoutedEventArgs e)
+    {
+        if (_editingId == null || AuthorBooksGrid.SelectedItem is not KnjigaDTO book) return;
+
+        var dialog = new UkloniKnjiguAutoraDialog(book.Naziv) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+
+        try
+        {
+            if (_books.UkloniAutoraSaKnjige(_editingId, book.ISBN))
+                RefreshAuthorBooks();
+            else
+                MessageBox.Show(this, "Veza autora i knjige ne postoji.", "Greska", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show(this, "Uklanjanje nije uspelo. Proverite pristup CSV datotekama.",
+                "Greska", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 

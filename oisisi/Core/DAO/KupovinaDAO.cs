@@ -75,8 +75,10 @@ namespace Core.DAO
             if (kupovina == null)
                 return false;
 
+            var updated = new List<Kupovina>(_kupovine);
+            updated.Remove(kupovina);
+            _serializer.ToCSV(_fileName, updated);
             _kupovine.Remove(kupovina);
-            Save();
 
             return true;
         }
