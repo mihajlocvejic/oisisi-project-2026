@@ -254,6 +254,13 @@ namespace Core.Controllers
             return true;
         }
 
+        public List<Posetilac> GetPosetiociSaZeljama(IEnumerable<string> isbns)
+        {
+            var trazeneKnjige = isbns.ToList();
+            return _dao.GetAll().Where(p => p.ListaZeljaISBN.Any(zelja =>
+                trazeneKnjige.Any(isbn => EntityComparison.SameISBN(zelja, isbn)))).ToList();
+        }
+
         public Posetilac? GetById(string brojClanskeKarte)
         {
             return _dao.GetById(brojClanskeKarte);
