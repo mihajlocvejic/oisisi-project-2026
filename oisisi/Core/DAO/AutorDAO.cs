@@ -20,10 +20,11 @@ namespace Core.DAO
             ArgumentNullException.ThrowIfNull(adresaDAO);
             _filePath = filePath;
             _adresaDAO = adresaDAO;
-            _autori = _serializer.FromCSV(filePath);
-            foreach (Autor item in _autori)
+            _autori = _serializer.FromCSV(filePath, item =>
+            {
                 item.Adresa = _adresaDAO.GetById(item.Adresa.Id)
                     ?? throw new FormatException("Povezana adresa ne postoji.");
+            });
         }
 
         public List<Autor> GetAll() => new(_autori);

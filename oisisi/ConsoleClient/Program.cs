@@ -1,7 +1,17 @@
 ﻿using ConsoleClient.Views;
 using Core;
 
-ApplicationContext context = new ApplicationContext();
+ApplicationContext context;
+try
+{
+    context = new ApplicationContext();
+}
+catch (Exception ex) when (ex is FormatException or IOException or UnauthorizedAccessException)
+{
+    Console.Error.WriteLine($"Ucitavanje podataka nije uspelo. {ex.Message}");
+    Environment.ExitCode = 1;
+    return;
+}
 
 AdresaConsoleView adresaView = new(
     context.AdresaController);
