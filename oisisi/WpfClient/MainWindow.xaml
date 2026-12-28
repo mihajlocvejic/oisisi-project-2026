@@ -159,6 +159,9 @@
             </MenuItem>
 
             <MenuItem Header="{DynamicResource LanguageMenu}">
+                <MenuItem.Icon>
+                    <TextBlock Style="{StaticResource MenuIconStyle}" Text="&#xE774;"/>
+                </MenuItem.Icon>
                 <MenuItem x:Name="SerbianLanguageMenu" Header="Srpski" IsCheckable="True" Click="SerbianLanguage_Click"/>
                 <MenuItem x:Name="EnglishLanguageMenu" Header="English" IsCheckable="True" Click="EnglishLanguage_Click"/>
             </MenuItem>
