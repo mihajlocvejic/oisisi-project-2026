@@ -80,6 +80,30 @@ public partial class AutorWindow : Window
             RefreshAuthorBooks();
     }
 
+    private void AuthorBooksGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) =>
+        RemoveBookButton.IsEnabled = AuthorBooksGrid.SelectedItem is KnjigaDTO;
+
+    private void RemoveBook_Click(object sender, RoutedEventArgs e)
+    {
+        if (_editingId == null || AuthorBooksGrid.SelectedItem is not KnjigaDTO book) return;
+
+        var dialog = new UkloniKnjiguAutoraDialog(book.Naziv) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+
+        try
+        {
+            if (_books.UkloniAutoraSaKnjige(_editingId, book.ISBN))
+                RefreshAuthorBooks();
+            else
+                MessageBox.Show(this, "Veza autora i knjige ne postoji.", "Greska", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show(this, "Uklanjanje nije uspelo. Proverite pristup CSV datotekama.",
+                "Greska", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
     private void InputChanged(object sender, TextChangedEventArgs e)
     {
         if (e.OriginalSource is DatePickerTextBox date)
