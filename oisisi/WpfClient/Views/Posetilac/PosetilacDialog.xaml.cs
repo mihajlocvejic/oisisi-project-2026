@@ -109,7 +109,7 @@ public partial class PosetilacDialog : Window, IObserver
         KupovineCount.Text = kupovine.Count == 0 ? L.Get("NoPurchases") : L.Get("PurchaseCount", kupovine.Count);
         ZeljeCount.Text = zelje.Count == 0 ? L.Get("EmptyWishlist") : L.Get("WishlistCount", zelje.Count);
         ProsecnaOcenaText.Text = L.Get("AverageRatingValue", posetilac.ProsecnaOcena);
-        decimal ukupnaPotrosnja = posetilac.Kupovine.Sum(k => _knjigaController.GetByISBN(k.ISBN)?.Cena ?? 0m);
+        decimal ukupnaPotrosnja = posetilac.Kupovine.Sum(k => k.EfektivnaCena(_knjigaController.GetByISBN(k.ISBN)));
         UkupnaPotrosnjaText.Text = L.Get("TotalSpent", ukupnaPotrosnja);
         PonistiKupovinuButton.IsEnabled = KupovineGrid.SelectedItem is KupljenaKnjigaDTO;
     }

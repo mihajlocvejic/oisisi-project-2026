@@ -118,6 +118,35 @@ namespace Core.DAO
             batch.Stage(_fileName, remaining, () => _posetioci.Remove(posetilac));
         }
 
+        internal void StagePurchaseChanges(Storage.CsvBatch batch,
+            IReadOnlyDictionary<Posetilac, (List<Kupovina> Kupovine, List<string> Zelje)> changes)
+        {
+            var rows = GetAll();
+            for (int i = 0; i < rows.Count; i++)
+            {
+                var p = rows[i];
+                if (!changes.TryGetValue(p, out var change)) continue;
+                var updated = new Posetilac(p.Ime, p.Prezime, p.DatumRodjenja, p.Adresa,
+                    p.KontaktTelefon, p.Email, p.BrojClanskeKarte, p.GodinaClanstva, p.Status)
+                {
+                    Kupovine = change.Kupovine,
+                    ListaZeljaISBN = change.Zelje
+                };
+                updated.IzracunajProsecnuOcenu();
+                rows[i] = updated;
+            }
+
+            batch.Stage(_fileName, rows, () =>
+            {
+                foreach (var (visitor, change) in changes)
+                {
+                    visitor.Kupovine = change.Kupovine;
+                    visitor.ListaZeljaISBN = change.Zelje;
+                    visitor.IzracunajProsecnuOcenu();
+                }
+            });
+        }
+
         internal void StageBookRemoval(Storage.CsvBatch batch, string isbn)
         {
             bool Same(string value) => EntityComparison.SameISBN(value, isbn);

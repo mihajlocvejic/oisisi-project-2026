@@ -12,15 +12,17 @@ namespace Core.Controllers
         private readonly PosetilacDAO _dao;
         private readonly KupovinaDAO _kupovinaDAO;
         private readonly KnjigaDAO _knjigaDAO;
+        private readonly KupovinaController _kupovine;
 
         public PosetilacController(
             PosetilacDAO dao,
             KupovinaDAO kupovinaDAO,
-            KnjigaDAO knjigaDAO)
+            KnjigaDAO knjigaDAO, KupovinaController? kupovine = null)
         {
             _dao = dao;
             _kupovinaDAO = kupovinaDAO;
             _knjigaDAO = knjigaDAO;
+            _kupovine = kupovine ?? new KupovinaController(kupovinaDAO, dao, knjigaDAO);
         }
 
         public bool Add(Posetilac posetilac)
@@ -123,116 +125,10 @@ namespace Core.Controllers
         }
 
         public bool UpisiKupovinu(string brojClanskeKarte, string isbn, DateTime datum, int ocena)
-        {
-            var kupovina = new Kupovina(0, brojClanskeKarte, isbn, datum.Date, ocena, string.Empty);
-            if (!KupovinaValidator.IsValid(kupovina))
-                return false;
-
-            var posetilac = _dao.GetById(brojClanskeKarte);
-            var knjiga = _knjigaDAO.GetByISBN(isbn);
-            if (posetilac == null || knjiga == null ||
-                !posetilac.ListaZeljaISBN.Any(i => EntityComparison.SameISBN(i, knjiga.ISBN)))
-                return false;
-
-            kupovina.BrojClanskeKarte = posetilac.BrojClanskeKarte;
-            kupovina.ISBN = knjiga.ISBN;
-            var kupovine = _kupovinaDAO.GetByPosetilac(posetilac.BrojClanskeKarte);
-            if (kupovine.Any(k => EntityComparison.SameISBN(k.ISBN, knjiga.ISBN)))
-                return false;
-
-            var stareZelje = posetilac.ListaZeljaISBN;
-            var stareKupovine = posetilac.Kupovine;
-            posetilac.ListaZeljaISBN = stareZelje.Where(i => !EntityComparison.SameISBN(i, knjiga.ISBN)).ToList();
-            kupovine.Add(kupovina);
-            posetilac.Kupovine = kupovine;
-            posetilac.IzracunajProsecnuOcenu();
-            bool sacuvan = false;
-            try
-            {
-                _dao.Save();
-                sacuvan = true;
-                _kupovinaDAO.Add(kupovina);
-            }
-            catch (Exception error)
-            {
-                posetilac.ListaZeljaISBN = stareZelje;
-                posetilac.Kupovine = stareKupovine;
-                posetilac.IzracunajProsecnuOcenu();
-                if (sacuvan)
-                {
-                    try { _dao.Save(); }
-                    catch (Exception rollbackError) { error.Data["RollbackError"] = rollbackError; }
-                }
-                throw;
-            }
-
-            // DAO dodeljuje ID prilikom upisa.
-            posetilac.Kupovine = _kupovinaDAO.GetByPosetilac(posetilac.BrojClanskeKarte);
-            knjiga.ListaZeljaClanskeKarte.RemoveAll(id => EntityComparison.SameIdentifier(id, posetilac.BrojClanskeKarte));
-            if (!knjiga.KupciClanskeKarte.Any(id => EntityComparison.SameIdentifier(id, posetilac.BrojClanskeKarte)))
-                knjiga.KupciClanskeKarte.Add(posetilac.BrojClanskeKarte);
-            _dao.PosetilacSubject.NotifyObservers();
-            return true;
-        }
+            => _kupovine.AddFromWishlist(new Kupovina(0, brojClanskeKarte, isbn, datum.Date, ocena, string.Empty));
 
         public bool PonistiKupovinu(string brojClanskeKarte, int kupovinaId)
-        {
-            Posetilac? posetilac = _dao.GetById(brojClanskeKarte);
-            Kupovina? kupovina = _kupovinaDAO.GetById(kupovinaId);
-            if (posetilac == null || kupovina == null ||
-                !EntityComparison.SameIdentifier(kupovina.BrojClanskeKarte, posetilac.BrojClanskeKarte))
-                return false;
-
-            Knjiga? knjiga = _knjigaDAO.GetByISBN(kupovina.ISBN);
-            if (knjiga == null)
-                return false;
-
-            var stareKupovine = posetilac.Kupovine;
-            var stareZelje = posetilac.ListaZeljaISBN;
-            posetilac.Kupovine = _kupovinaDAO.GetByPosetilac(posetilac.BrojClanskeKarte)
-                .Where(k => k.Id != kupovinaId).ToList();
-            posetilac.ListaZeljaISBN = new(stareZelje);
-            // Ako postoji jos jedna kupovina iste knjige, ona je i dalje kupljena.
-            if (!posetilac.Kupovine.Any(k => EntityComparison.SameISBN(k.ISBN, knjiga.ISBN)) &&
-                !posetilac.ListaZeljaISBN.Any(isbn => EntityComparison.SameISBN(isbn, knjiga.ISBN)))
-                posetilac.ListaZeljaISBN.Add(knjiga.ISBN);
-            posetilac.IzracunajProsecnuOcenu();
-
-            bool posetilacSacuvan = false;
-            try
-            {
-                _dao.Save();
-                posetilacSacuvan = true;
-                if (!_kupovinaDAO.Remove(kupovinaId))
-                {
-                    posetilac.Kupovine = stareKupovine;
-                    posetilac.ListaZeljaISBN = stareZelje;
-                    posetilac.IzracunajProsecnuOcenu();
-                    _dao.Save();
-                    return false;
-                }
-            }
-            catch (Exception error)
-            {
-                posetilac.Kupovine = stareKupovine;
-                posetilac.ListaZeljaISBN = stareZelje;
-                posetilac.IzracunajProsecnuOcenu();
-                if (posetilacSacuvan)
-                {
-                    try { _dao.Save(); }
-                    catch (Exception rollbackError) { error.Data["RollbackError"] = rollbackError; }
-                }
-                throw;
-            }
-
-            knjiga.KupciClanskeKarte = _kupovinaDAO.GetByISBN(knjiga.ISBN)
-                .Select(k => k.BrojClanskeKarte).Distinct().ToList();
-            knjiga.ListaZeljaClanskeKarte = _dao.GetAll()
-                .Where(p => p.ListaZeljaISBN.Any(isbn => EntityComparison.SameISBN(isbn, knjiga.ISBN)))
-                .Select(p => p.BrojClanskeKarte).ToList();
-            _dao.PosetilacSubject.NotifyObservers();
-            return true;
-        }
+            => _kupovine.Cancel(kupovinaId, brojClanskeKarte);
 
         public bool CanAddZelja()
         {

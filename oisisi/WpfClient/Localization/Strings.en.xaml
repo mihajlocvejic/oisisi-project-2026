@@ -156,6 +156,7 @@ Luka Gligorić - student at the Faculty of Technical Sciences in Novi Sad. Works
     <sys:String x:Key="Purchase" xml:space="preserve">Purchase</sys:String>
     <sys:String x:Key="PurchaseBook" xml:space="preserve">Buy book</sys:String>
     <sys:String x:Key="PurchaseCount" xml:space="preserve">Purchase count: {0}</sys:String>
+    <sys:String x:Key="LegacyPurchasePriceHint" xml:space="preserve">For older purchases without a recorded price, the current book price is used.</sys:String>
     <sys:String x:Key="PurchaseDate" xml:space="preserve">Purchase date</sys:String>
     <sys:String x:Key="PurchaseDateRequired" xml:space="preserve">Purchase date *</sys:String>
     <sys:String x:Key="PurchaseMissing" xml:space="preserve">Purchase not found.</sys:String>

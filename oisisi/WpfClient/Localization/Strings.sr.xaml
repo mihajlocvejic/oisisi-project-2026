@@ -156,6 +156,7 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="Purchase" xml:space="preserve">Kupovina</sys:String>
     <sys:String x:Key="PurchaseBook" xml:space="preserve">Kupovina knjige</sys:String>
     <sys:String x:Key="PurchaseCount" xml:space="preserve">Broj kupovina: {0}</sys:String>
+    <sys:String x:Key="LegacyPurchasePriceHint" xml:space="preserve">Za ranije kupovine bez zabeležene cene koristi se trenutna cena knjige.</sys:String>
     <sys:String x:Key="PurchaseDate" xml:space="preserve">Datum kupovine</sys:String>
     <sys:String x:Key="PurchaseDateRequired" xml:space="preserve">Datum kupovine *</sys:String>
     <sys:String x:Key="PurchaseMissing" xml:space="preserve">Kupovina nije pronadena.</sys:String>
