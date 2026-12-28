@@ -242,14 +242,26 @@ namespace Core.Controllers
             if (posetilac == null || knjiga == null)
                 return false;
 
+            var prethodneZelje = posetilac.ListaZeljaISBN.ToList();
             if (posetilac.ListaZeljaISBN.RemoveAll(k =>
                 EntityComparison.SameISBN(k, knjiga.ISBN)) == 0)
                 return false;
 
+            try
+            {
+                _dao.Save();
+            }
+            catch
+            {
+                posetilac.ListaZeljaISBN.Clear();
+                posetilac.ListaZeljaISBN.AddRange(prethodneZelje);
+                throw;
+            }
+
             knjiga.ListaZeljaClanskeKarte.RemoveAll(k =>
                 EntityComparison.SameIdentifier(k, posetilac.BrojClanskeKarte));
 
-            _dao.Save();
+            _dao.PosetilacSubject.NotifyObservers();
 
             return true;
         }

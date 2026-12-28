@@ -5,12 +5,13 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using Core.Controllers;
 using Core.Models;
+using Core.Observer;
 using WpfClient.DTO;
 using PosetilacModel = Core.Models.Posetilac;
 
 namespace WpfClient.Views.Posetilac;
 
-public partial class PosetilacDialog : Window
+public partial class PosetilacDialog : Window, IObserver
 {
     private readonly PosetilacController _posetilacController;
     private readonly AdresaController _adresaController;
@@ -49,7 +50,7 @@ public partial class PosetilacDialog : Window
             GodinaClanstvaTextBox.Text = postojeci.GodinaClanstva.ToString();
             StatusComboBox.SelectedItem = postojeci.Status;
             AdresaComboBox.SelectedItem = postojeci.Adresa;
-            InitializeEditTabs(postojeci);
+            InitializeEditTabs();
         }
 
         _datumRodjenja = DatumRodjenjaPicker.SelectedDate;
@@ -70,7 +71,7 @@ public partial class PosetilacDialog : Window
         AddressChanged();
     }
 
-    private void InitializeEditTabs(PosetilacModel posetilac)
+    private void InitializeEditTabs()
     {
         // Ista forma se koristi za dodavanje i za tab Informacije pri izmeni.
         AddFormHost.Content = null;
@@ -81,6 +82,15 @@ public partial class PosetilacDialog : Window
         EditTabs.SelectedItem = InformationTab;
         Width = 900;
         MinWidth = 700;
+        _posetilacController.Subscribe(this);
+        Closed += (_, _) => _posetilacController.Unsubscribe(this);
+        Update();
+    }
+
+    public void Update()
+    {
+        if (_editingId == null || _posetilacController.GetById(_editingId) is not { } posetilac)
+            return;
 
         RefreshBookLists(posetilac);
     }
@@ -118,10 +128,7 @@ public partial class PosetilacDialog : Window
 
         try
         {
-            if (_posetilacController.PonistiKupovinu(_editingId, kupovina.Id) &&
-                _posetilacController.GetById(_editingId) is PosetilacModel posetilac)
-                RefreshBookLists(posetilac);
-            else
+            if (!_posetilacController.PonistiKupovinu(_editingId, kupovina.Id))
                 MessageBox.Show(this, "Kupovina nije pronadena.", "Greska", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -137,9 +144,33 @@ public partial class PosetilacDialog : Window
             return;
 
         var dialog = new DodajZeljuDialog(_posetilacController, _editingId) { Owner = this };
-        if (dialog.ShowDialog() == true &&
-            _posetilacController.GetById(_editingId) is PosetilacModel posetilac)
-            RefreshBookLists(posetilac);
+        dialog.ShowDialog();
+    }
+
+    private void RemoveWish_Click(object sender, RoutedEventArgs e)
+    {
+        if (_editingId == null || ZeljeGrid.SelectedItem is not ZeljenaKnjigaDTO knjiga)
+            return;
+
+        const string title = "Uklanjanje knjige sa liste želja";
+        if (MessageBox.Show(this, $"Ukloniti knjigu „{knjiga.Naziv}“ (ISBN {knjiga.ISBN}) sa liste želja?",
+                title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
+            return;
+
+        try
+        {
+            if (!_posetilacController.RemoveZelja(_editingId, knjiga.ISBN))
+            {
+                Update();
+                MessageBox.Show(this, "Knjigu nije moguće ukloniti sa liste želja.", title,
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show(this, "Čuvanje nije uspelo. Proverite pristup CSV datotekama i pokušajte ponovo.",
+                title, MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     private void InputChanged(object sender, TextChangedEventArgs e)
