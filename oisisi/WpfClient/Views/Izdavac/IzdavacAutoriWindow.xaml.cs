@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using System.Windows;
 using System.Windows.Controls;
 using WpfClient.DTO;
@@ -9,10 +10,10 @@ public partial class IzdavacAutoriWindow : Window
     public IzdavacAutoriWindow(IzdavacDTO izdavac, List<AutorDTO> autori)
     {
         InitializeComponent();
-        IzdavacText.Text = $"Izdavač: {izdavac.Naziv} ({izdavac.Sifra})";
+        IzdavacText.Text = L.Get("PublisherLabel", izdavac.Naziv, izdavac.Sifra);
         AutoriGrid.ItemsSource = autori;
         SearchText.IsEnabled = autori.Count > 0;
-        BrojAutora.Text = autori.Count == 0 ? "Izdavač nema povezanih autora." : $"Broj autora: {autori.Count}";
+        BrojAutora.Text = autori.Count == 0 ? L.Get("NoPublisherAuthorsLinked") : L.Get("AuthorCountValue", autori.Count);
     }
 
     private void SearchText_Changed(object sender, TextChangedEventArgs e)
@@ -23,7 +24,7 @@ public partial class IzdavacAutoriWindow : Window
             (Contains($"{a.Ime} {a.Prezime}") || Contains(a.DatumRodjenja.ToString("dd.MM.yyyy")) ||
              Contains(a.Adresa) || Contains(a.Telefon) || Contains(a.Email));
         BrojAutora.Text = AutoriGrid.Items.Count == 0
-            ? "Nema rezultata pretrage."
-            : $"Broj autora: {AutoriGrid.Items.Count}";
+            ? L.Get("NoSearchResults")
+            : L.Get("AuthorCountValue", AutoriGrid.Items.Count);
     }
 }

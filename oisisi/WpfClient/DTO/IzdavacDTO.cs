@@ -1,3 +1,4 @@
+using WpfClient.Localization;
 using Core.Models;
 
 namespace WpfClient.DTO;
@@ -10,7 +11,7 @@ public class IzdavacDTO
         Naziv = izdavac.Naziv;
         SefIzdavaca = izdavac.SefIzdavaca is Autor sef
             ? $"{sef.Ime} {sef.Prezime}"
-            : "Nije postavljen";
+            : L.Get("ChiefNotAssigned");
         BrojAutora = brojAutora;
         BrojKnjiga = izdavac.Knjige.Count;
     }
