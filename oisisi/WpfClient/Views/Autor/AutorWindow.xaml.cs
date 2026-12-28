@@ -89,7 +89,8 @@ public partial class AutorWindow : Window
     {
         if (_editingId == null || AuthorBooksGrid.SelectedItem is not KnjigaDTO book) return;
 
-        var dialog = new UkloniKnjiguAutoraDialog(book.Naziv) { Owner = this };
+        var dialog = new UkloniKnjiguAutoraDialog(book.Naziv,
+            _books.RemovesChief(book.ISBN, _editingId)) { Owner = this };
         if (dialog.ShowDialog() != true) return;
 
         try

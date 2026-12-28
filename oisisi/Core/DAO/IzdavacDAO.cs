@@ -97,6 +97,13 @@ namespace Core.DAO
                 EntityComparison.SameIdentifier(i.Sifra, sifra));
         }
 
+        internal void StageChiefRemoval(Storage.CsvBatch batch, Izdavac publisher)
+        {
+            var rows = GetAll();
+            rows[rows.IndexOf(publisher)] = new Izdavac(publisher.Sifra, publisher.Naziv, null, publisher.Autori);
+            batch.Stage(_fileName, rows, () => publisher.SefIzdavaca = null);
+        }
+
         internal void StageAuthorRemoval(Storage.CsvBatch batch, string id)
         {
             bool Same(Autor a) => EntityComparison.SameIdentifier(a.BrojLicneKarte, id);
