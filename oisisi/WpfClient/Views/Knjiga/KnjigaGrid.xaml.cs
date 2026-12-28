@@ -5,17 +5,19 @@ using Core.Controllers;
 using Core.Observer;
 using Core.Utils;
 using WpfClient.DTO;
+using WpfClient.Utils;
 
 namespace WpfClient.Views.Knjiga;
 
 public partial class KnjigaGrid : DataGrid, IObserver
 {
     private KnjigaController? _controller;
-    private Predicate<KnjigaDTO> _filter = _ => true;
+    public GridPages<KnjigaDTO> Pages { get; }
     public ObservableCollection<KnjigaDTO> Knjige { get; } = new();
 
     public KnjigaGrid()
     {
+        Pages = new(this, Knjige, (left, right) => EntityComparison.SameISBN(left.ISBN, right.ISBN));
         InitializeComponent();
         Loaded += OnLoaded;
         Unloaded += (_, _) => _controller?.Unsubscribe(this);
@@ -41,9 +43,8 @@ public partial class KnjigaGrid : DataGrid, IObserver
     {
         string title = query.Trim();
         string isbn = title.Replace("-", "").Replace(" ", "");
-        _filter = book => book.Naziv.Contains(title, StringComparison.CurrentCultureIgnoreCase)
-            || (isbn.Length > 0 && book.ISBN.Replace("-", "").Contains(isbn, StringComparison.OrdinalIgnoreCase));
-        Update();
+        Pages.ApplySearch(book => book.Naziv.Contains(title, StringComparison.CurrentCultureIgnoreCase)
+            || (isbn.Length > 0 && book.ISBN.Replace("-", "").Contains(isbn, StringComparison.OrdinalIgnoreCase)));
     }
 
     public void Update()
@@ -51,17 +52,6 @@ public partial class KnjigaGrid : DataGrid, IObserver
         if (_controller == null)
             return;
 
-        string? selectedIsbn = (SelectedItem as KnjigaDTO)?.ISBN;
-        Knjige.Clear();
-        foreach (var knjiga in _controller.GetAll())
-        {
-            var dto = new KnjigaDTO(knjiga);
-            if (_filter(dto))
-                Knjige.Add(dto);
-        }
-
-        if (selectedIsbn != null)
-            SelectedItem = Knjige.FirstOrDefault(book =>
-                EntityComparison.SameISBN(book.ISBN, selectedIsbn));
+        Pages.SetRows(_controller.GetAll().Select(knjiga => new KnjigaDTO(knjiga)));
     }
 }

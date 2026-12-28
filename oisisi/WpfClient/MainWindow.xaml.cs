@@ -305,6 +305,18 @@ namespace WpfClient
         private void NextVisitorPage_Click(object sender, RoutedEventArgs e) =>
             PosetiociGrid.NextPage();
 
+        private void PreviousAuthorPage_Click(object sender, RoutedEventArgs e) =>
+            AutoriGrid.Pages.PreviousPage();
+
+        private void NextAuthorPage_Click(object sender, RoutedEventArgs e) =>
+            AutoriGrid.Pages.NextPage();
+
+        private void PreviousBookPage_Click(object sender, RoutedEventArgs e) =>
+            KnjigeGrid.Pages.PreviousPage();
+
+        private void NextBookPage_Click(object sender, RoutedEventArgs e) =>
+            KnjigeGrid.Pages.NextPage();
+
         private void OpenVisitors_Click(object sender, RoutedEventArgs e)
         {
             EntityTabs.SelectedItem = PosetiociTab;
