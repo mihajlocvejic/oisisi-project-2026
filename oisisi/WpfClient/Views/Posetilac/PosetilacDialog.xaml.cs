@@ -5,13 +5,15 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using Core.Controllers;
 using Core.Models;
+using Core.Observer;
 using WpfClient.DTO;
 using PosetilacModel = Core.Models.Posetilac;
 
 namespace WpfClient.Views.Posetilac;
 
-public partial class PosetilacDialog : Window
+public partial class PosetilacDialog : Window, IObserver
 {
+    private readonly KnjigaController _knjigaController;
     private readonly PosetilacController _posetilacController;
     private readonly AdresaController _adresaController;
     private readonly string? _editingId;
@@ -24,6 +26,7 @@ public partial class PosetilacDialog : Window
         InitializeComponent();
         _posetilacController = posetilacController;
         _adresaController = adresaController;
+        _knjigaController = knjigaController;
         _editingId = postojeci?.BrojClanskeKarte;
 
         AdresaComboBox.Items.Add("Unesi novu adresu");
@@ -47,7 +50,7 @@ public partial class PosetilacDialog : Window
             GodinaClanstvaTextBox.Text = postojeci.GodinaClanstva.ToString();
             StatusComboBox.SelectedItem = postojeci.Status;
             AdresaComboBox.SelectedItem = postojeci.Adresa;
-            InitializeEditTabs(postojeci, knjigaController);
+            InitializeEditTabs();
         }
 
         _datumRodjenja = DatumRodjenjaPicker.SelectedDate;
@@ -68,7 +71,7 @@ public partial class PosetilacDialog : Window
         AddressChanged();
     }
 
-    private void InitializeEditTabs(PosetilacModel posetilac, KnjigaController knjigaController)
+    private void InitializeEditTabs()
     {
         // Ista forma se koristi za dodavanje i za tab Informacije pri izmeni.
         AddFormHost.Content = null;
@@ -79,16 +82,51 @@ public partial class PosetilacDialog : Window
         EditTabs.SelectedItem = InformationTab;
         Width = 900;
         MinWidth = 700;
+        _posetilacController.Subscribe(this);
+        Closed += (_, _) => _posetilacController.Unsubscribe(this);
+        Update();
+    }
+
+    public void Update()
+    {
+        if (_editingId == null || _posetilacController.GetById(_editingId) is not { } posetilac)
+            return;
 
         var kupovine = posetilac.Kupovine.Select(kupovina =>
-            new KupljenaKnjigaDTO(kupovina, knjigaController.GetByISBN(kupovina.ISBN))).ToList();
+            new KupljenaKnjigaDTO(kupovina, _knjigaController.GetByISBN(kupovina.ISBN))).ToList();
         var zelje = posetilac.ListaZeljaISBN.Select(isbn =>
-            new ZeljenaKnjigaDTO(isbn, knjigaController.GetByISBN(isbn))).ToList();
+            new ZeljenaKnjigaDTO(isbn, _knjigaController.GetByISBN(isbn))).ToList();
 
         KupovineGrid.ItemsSource = kupovine;
         ZeljeGrid.ItemsSource = zelje;
         KupovineCount.Text = kupovine.Count == 0 ? "Posetilac nema kupovina." : $"Broj kupovina: {kupovine.Count}";
         ZeljeCount.Text = zelje.Count == 0 ? "Lista želja je prazna." : $"Broj knjiga na listi želja: {zelje.Count}";
+    }
+
+    private void RemoveWish_Click(object sender, RoutedEventArgs e)
+    {
+        if (_editingId == null || ZeljeGrid.SelectedItem is not ZeljenaKnjigaDTO knjiga)
+            return;
+
+        const string title = "Uklanjanje knjige sa liste želja";
+        if (MessageBox.Show(this, $"Ukloniti knjigu „{knjiga.Naziv}“ (ISBN {knjiga.ISBN}) sa liste želja?",
+                title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
+            return;
+
+        try
+        {
+            if (!_posetilacController.RemoveZelja(_editingId, knjiga.ISBN))
+            {
+                Update();
+                MessageBox.Show(this, "Knjigu nije moguće ukloniti sa liste želja.", title,
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show(this, "Čuvanje nije uspelo. Proverite pristup CSV datotekama i pokušajte ponovo.",
+                title, MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     private void InputChanged(object sender, TextChangedEventArgs e)
