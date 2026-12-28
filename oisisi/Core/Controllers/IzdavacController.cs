@@ -42,7 +42,7 @@ namespace Core.Controllers
             if (!IzdavacValidator.IsValid(izdavac))
                 return false;
 
-            if (!ValidateRelations(izdavac))
+            if (!EntityComparison.SameIdentifier(sifra, izdavac.Sifra) || !ValidateRelations(izdavac))
                 return false;
 
             return _dao.Update(sifra, izdavac);
@@ -85,8 +85,12 @@ namespace Core.Controllers
                 if (sef == null || sef.GodineIskustva < 5)
                     return false;
 
-                if (!autori.Contains(sef))
+                if (!GetKandidatiZaSefa(izdavac.Sifra).Any(a =>
+                    EntityComparison.SameIdentifier(a.BrojLicneKarte, sef.BrojLicneKarte)))
                     return false;
+
+                if (!autori.Contains(sef))
+                    autori.Add(sef);
             }
 
             izdavac.Autori = autori;
