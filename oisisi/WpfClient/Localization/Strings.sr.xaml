@@ -54,7 +54,7 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="CancelPurchaseQuestion" xml:space="preserve">Da li zelite da ponistite kupovinu knjige "{0}"?</sys:String>
     <sys:String x:Key="CancelPurchaseTitle" xml:space="preserve">Ponistavanje kupovine</sys:String>
     <sys:String x:Key="CardNumber" xml:space="preserve">Broj članske karte</sys:String>
-    <sys:String x:Key="ChiefExperience" xml:space="preserve">Sef izdavaca mora imati najmanje 5 godina iskustva.</sys:String>
+    <sys:String x:Key="ChiefExperience" xml:space="preserve">Šef izdavača mora imati najmanje 5 godina iskustva.</sys:String>
     <sys:String x:Key="ChiefIneligible" xml:space="preserve">Izabrani autor nije izdavao knjige kod ovog izdavaca.</sys:String>
     <sys:String x:Key="ChiefNotAssigned" xml:space="preserve">Nije postavljen</sys:String>
     <sys:String x:Key="ChiefSaveFailed" xml:space="preserve">Sef izdavaca nije sacuvan.</sys:String>
@@ -106,7 +106,8 @@ Luka Gligorić – student Fakulteta tehničkih nauka u Novom Sadu. U projektu r
     <sys:String x:Key="InvalidEmail" xml:space="preserve">Unesite ispravnu e-mail adresu.</sys:String>
     <sys:String x:Key="InvalidExperience" xml:space="preserve">Unesite broj godina iskustva od 0 do {0}.</sys:String>
     <sys:String x:Key="InvalidGenre" xml:space="preserve">Unesite žanr knjige bez znaka |.</sys:String>
-    <sys:String x:Key="InvalidId" xml:space="preserve">Unesite broj lične karte bez znaka |.</sys:String>
+    <sys:String x:Key="InvalidId" xml:space="preserve">Unesite broj lične karte bez znakova | i ; i bez novih redova.</sys:String>
+    <sys:String x:Key="AuthorSaveFailed" xml:space="preserve">Autor nije sačuvan. Proverite podatke autora i adresu.</sys:String>
     <sys:String x:Key="InvalidIsbn" xml:space="preserve">Unesite ispravan ISBN-10 ili ISBN-13.</sys:String>
     <sys:String x:Key="InvalidMembershipYear" xml:space="preserve">Godina članstva mora biti pozitivan ceo broj.</sys:String>
     <sys:String x:Key="InvalidName" xml:space="preserve">Unesite ime i prezime bez znaka |.</sys:String>

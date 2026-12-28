@@ -144,7 +144,7 @@ namespace Core.Controllers
 
         public List<Autor> GetAll() => _dao.GetAll();
 
-        private bool IsPublisherChief(string brojLicneKarte)
+        public bool IsPublisherChief(string brojLicneKarte)
         {
             return _izdavacDAO.GetAll().Any(i =>
                 i.SefIzdavaca != null &&

@@ -106,7 +106,8 @@ Luka Gligorić - student at the Faculty of Technical Sciences in Novi Sad. Works
     <sys:String x:Key="InvalidEmail" xml:space="preserve">Enter a valid email address.</sys:String>
     <sys:String x:Key="InvalidExperience" xml:space="preserve">Enter years of experience from 0 to {0}.</sys:String>
     <sys:String x:Key="InvalidGenre" xml:space="preserve">Enter a genre without the | character.</sys:String>
-    <sys:String x:Key="InvalidId" xml:space="preserve">Enter ID card number without the | character.</sys:String>
+    <sys:String x:Key="InvalidId" xml:space="preserve">Enter an ID card number without |, ; or line breaks.</sys:String>
+    <sys:String x:Key="AuthorSaveFailed" xml:space="preserve">The author could not be saved. Check the author details and address.</sys:String>
     <sys:String x:Key="InvalidIsbn" xml:space="preserve">Enter a valid ISBN-10 or ISBN-13.</sys:String>
     <sys:String x:Key="InvalidMembershipYear" xml:space="preserve">Membership year must be a positive integer.</sys:String>
     <sys:String x:Key="InvalidName" xml:space="preserve">Enter first and last name without the | character.</sys:String>

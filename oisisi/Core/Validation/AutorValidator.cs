@@ -7,13 +7,20 @@ namespace Core.Validation
     public static class AutorValidator
     {
         public static bool IsValidText(string? value) => CsvFieldValidator.IsValidRequired(value);
-        public static bool IsValidIdentityCard(string? value) => IsValidText(value);
+        public static bool IsValidIdentityCard(string? value) => CsvFieldValidator.IsValidListItem(value);
+
+        public static void ValidateIdentityCard(string? value)
+        {
+            if (!IsValidIdentityCard(value))
+                throw new ArgumentException("Broj lične karte je obavezan i ne sme sadržati |, ; ili novi red.");
+        }
 
         public static bool IsValidPhone(string? phone) => IsValidText(phone)
             && Regex.IsMatch(phone!, @"^\+?[0-9]{6,15}$");
 
         public static bool IsValidEmail(string? email) => IsValidText(email)
-            && MailAddress.TryCreate(email, out var address) && address.Address == email;
+            && MailAddress.TryCreate(email, out var address) && address.Address == email
+            && address.Host.Contains('.');
 
         public static bool IsValidBirthDate(DateTime date) =>
             date != DateTime.MinValue && date.Date <= DateTime.Today;
@@ -45,7 +52,7 @@ namespace Core.Validation
             CsvFieldValidator.ValidateRequired(autor.Prezime, "Prezime autora");
             CsvFieldValidator.ValidateRequired(autor.Telefon, "Telefon autora");
             CsvFieldValidator.ValidateRequired(autor.Email, "Email autora");
-            CsvFieldValidator.ValidateRequired(autor.BrojLicneKarte, "Broj licne karte");
+            ValidateIdentityCard(autor.BrojLicneKarte);
             if (!IsValidBirthDate(autor.DatumRodjenja))
                 throw new ArgumentException("Datum rodjenja nije ispravan.");
             AdresaValidator.Validate(autor.Adresa);

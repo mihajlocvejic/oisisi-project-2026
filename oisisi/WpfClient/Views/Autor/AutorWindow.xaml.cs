@@ -128,6 +128,9 @@ public partial class AutorWindow : Window
         var form = new AutorFormDTO(FirstName.Text.Trim(), LastName.Text.Trim(), Card.Text.Trim(),
             _birthDate, Phone.Text.Trim(), Email.Text.Trim(), Experience.Text.Trim(), address);
         string error = form.Validate();
+        if (error.Length == 0 && _editingId != null && int.TryParse(form.Iskustvo, out int years)
+            && years < 5 && _authors.IsPublisherChief(_editingId))
+            error = L.Get("ChiefExperience");
         if (_editingId == null && form.BrojLicneKarte.Length > 0 && _authors.GetById(form.BrojLicneKarte) != null)
             error = L.Get("DuplicateAuthor");
 
@@ -142,14 +145,13 @@ public partial class AutorWindow : Window
         if (form == null) return;
         try
         {
-            string error;
             bool saved = _editingId == null
-                ? _authors.AddWithAddress(form.ToAutor(), _addresses, out error)
-                : _authors.UpdateWithAddress(_editingId, form.ToAutor(), _addresses, out error);
+                ? _authors.AddWithAddress(form.ToAutor(), _addresses, out _)
+                : _authors.UpdateWithAddress(_editingId, form.ToAutor(), _addresses, out _);
             if (saved)
                 DialogResult = true;
             else
-                Feedback.Text = error;
+                Feedback.Text = L.Get("AuthorSaveFailed");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

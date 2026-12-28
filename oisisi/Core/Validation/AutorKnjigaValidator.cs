@@ -4,7 +4,7 @@ namespace Core.Validation
 {
     public static class AutorKnjigaValidator
     {
-        public static bool IsValidIdentityCard(string? value) => CsvFieldValidator.IsValidRequired(value);
+        public static bool IsValidIdentityCard(string? value) => AutorValidator.IsValidIdentityCard(value);
 
         public static bool IsValidISBN(string? isbn) => CsvFieldValidator.IsValidRequired(isbn)
             && ISBNValidator.IsValid(isbn!);
@@ -15,7 +15,7 @@ namespace Core.Validation
         public static void Validate(AutorKnjiga? veza)
         {
             ArgumentNullException.ThrowIfNull(veza);
-            CsvFieldValidator.ValidateRequired(veza.BrojLicneKarte, "Broj licne karte autora");
+            AutorValidator.ValidateIdentityCard(veza.BrojLicneKarte);
             CsvFieldValidator.ValidateRequired(veza.ISBN, "ISBN");
             if (!IsValidISBN(veza.ISBN))
                 throw new ArgumentException("ISBN veze mora biti ispravan ISBN-10 ili ISBN-13.");
