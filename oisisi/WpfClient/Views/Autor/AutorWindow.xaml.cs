@@ -13,15 +13,18 @@ public partial class AutorWindow : Window
 {
     private readonly AutorController _authors;
     private readonly AdresaController _addresses;
+    private readonly KnjigaController _books;
     private DateTime _birthDate;
 
     private readonly string? _editingId;
 
-    public AutorWindow(AutorController authors, AdresaController addresses, Core.Models.Autor? author = null)
+    public AutorWindow(AutorController authors, AdresaController addresses, KnjigaController books,
+        Core.Models.Autor? author = null)
     {
         InitializeComponent();
         _authors = authors;
         _addresses = addresses;
+        _books = books;
         _editingId = author?.BrojLicneKarte;
         Birth.DisplayDateEnd = DateTime.Today;
         Birth.SelectedDateChanged += (_, _) =>
@@ -46,8 +49,27 @@ public partial class AutorWindow : Window
             Email.Text = author.Email;
             Experience.Text = author.GodineIskustva.ToString();
             Addresses.SelectedItem = author.Adresa;
+            InitializeEditTabs();
             ValidateForm();
         }
+    }
+
+    private void InitializeEditTabs()
+    {
+        AddFormHost.Content = null;
+        AddFormHost.Visibility = Visibility.Collapsed;
+        InformationForm.MaxWidth = 440;
+        InformationTab.Content = InformationForm;
+        EditTabs.Visibility = Visibility.Visible;
+        EditTabs.SelectedItem = InformationTab;
+        Width = 760;
+        RefreshAuthorBooks();
+    }
+
+    private void RefreshAuthorBooks()
+    {
+        if (_editingId != null)
+            AuthorBooksGrid.ItemsSource = _books.GetKnjigeAutora(_editingId).Select(k => new KnjigaDTO(k)).ToList();
     }
 
     private void InputChanged(object sender, TextChangedEventArgs e)

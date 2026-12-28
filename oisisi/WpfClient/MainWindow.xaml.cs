@@ -219,6 +219,7 @@ namespace WpfClient
             var dialog = new Views.Autor.AutorWindow(
                 _context.AutorController,
                 _context.AdresaController,
+                _context.KnjigaController,
                 author)
             {
                 Owner = this
